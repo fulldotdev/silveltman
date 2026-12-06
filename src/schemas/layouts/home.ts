@@ -20,7 +20,8 @@ export const homeSchema = (ctx: SchemaContext) =>
         title: z.string(),
         description: z.string(),
         button: linkSchema,
-        // Shorts, newest first. The thumbnail is the Short's own frame.
+        // YouTube Shorts and Instagram reels, newest first. The thumbnail is
+        // the video's own frame.
         items: z
           .object({
             title: z.string(),

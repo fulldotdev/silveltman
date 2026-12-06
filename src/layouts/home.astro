@@ -67,7 +67,7 @@ const { hero, videos } = page
         <SectionTitle>{videos.title}</SectionTitle>
         <SectionDescription>{videos.description}</SectionDescription>
       </div>
-      {/* A centred last row, so fourteen Shorts still sit evenly. */}
+      {/* A centred last row, so any number of videos sits evenly. */}
       <ul class="mt-16 flex flex-wrap justify-center gap-x-5 gap-y-8">
         {videos.items.map((video) => (
           <li class="w-[calc((100%-1.25rem)/2)] sm:w-[calc((100%-2.5rem)/3)] lg:w-[calc((100%-3.75rem)/4)]">
