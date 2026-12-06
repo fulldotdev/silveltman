@@ -33,8 +33,8 @@ function checkContent() {
   const pagesDir = "src/content/pages"
   // Each language has a globals file; astro.config.ts names the default.
   const locales = readdirSync("src/content/globals")
-    .filter((file) => file.endsWith(".yaml"))
-    .map((file) => file.slice(0, -".yaml".length))
+    .filter((file) => file.endsWith(".json"))
+    .map((file) => file.slice(0, -".json".length))
   if (locales.length < 2) return
   const defaultLocale = readFileSync("astro.config.ts", "utf8").match(
     /defaultLocale:\s*["']([^"']+)["']/

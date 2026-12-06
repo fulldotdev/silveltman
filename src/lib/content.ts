@@ -27,7 +27,7 @@ export async function getTranslations(key?: string) {
 
 export async function getGlobal(locale = defaultLocale) {
   const global = await getEntry("globals", locale)
-  if (!global) throw new Error(`Add src/content/globals/${locale}.yaml`)
+  if (!global) throw new Error(`Add src/content/globals/${locale}.json`)
   return global.data
 }
 

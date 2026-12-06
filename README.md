@@ -18,6 +18,6 @@ vp run ui:add @fulldev/<component>
 
 - The page is `src/content/pages/index.md`: the hero and the list of videos. Add a Short with its title, link and frame in `src/assets/videos`.
 - The contact page is `src/content/pages/contact.md`: the contact buttons and the Cal.com booking link.
-- Name, the header button and the footer are in `src/content/globals/nl.yaml`.
+- Name, the header button and the footer are in `src/content/globals/nl.json`.
 
 Netlify builds `main` to silveltman.nl and every PR to a Deploy Preview.

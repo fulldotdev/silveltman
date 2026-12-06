@@ -10,9 +10,9 @@ export const collections = {
     loader: glob({ pattern: "**/*.md", base: "src/content/pages" }),
     schema: pageSchema,
   }),
-  // One file per locale, such as nl.yaml.
+  // One file per locale, such as nl.json.
   globals: defineCollection({
-    loader: glob({ pattern: "*.yaml", base: "src/content/globals" }),
+    loader: glob({ pattern: "*.json", base: "src/content/globals" }),
     schema: globalSchema,
   }),
 }

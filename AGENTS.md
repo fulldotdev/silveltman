@@ -12,7 +12,7 @@ Sil Veltman's personal one-page site, a static, content-driven Astro site built 
 
 - `src/content/pages/<path>.md` renders at `/<path>/`; `index.md` is the homepage and `<folder>/index.md` the folder's page.
 - Languages: the default locale (`nl`) lives at the root, other locales in `src/content/pages/<locale>/` under `/<locale>/`. Each language has its own pages with freely translated slugs. Pages with the same `translationKey` are translations of each other: when both are indexed, they get `hreflang` links and the language switch goes to them, otherwise to the home of that language.
-- `src/content/globals/<locale>.yaml`: site name, labels, contact details, header and footer per language.
+- `src/content/globals/<locale>.json`: site name, labels, contact details, header and footer per language.
 - `src/schemas/page.ts` is the union of page types, chosen by frontmatter `type`; each type has a schema in `src/schemas/layouts/<type>.ts` and a layout in `src/layouts/<type>.astro`, which maps content to block props. `base.astro` is the shared shell.
 - `src/components/ui` and `src/components/blocks`: unchanged [Fulldev UI](https://ui.full.dev) copies. Other files in `src/components` are site components.
 
@@ -22,7 +22,7 @@ Sil Veltman's personal one-page site, a static, content-driven Astro site built 
 - Content owns copy and semantic values; frontmatter never holds classes, HTML or component details.
 - A new page type: add its schema to `src/schemas/layouts/` and `src/schemas/page.ts`, create its layout, and use `type: <type>` in content. `src/pages/[...page].astro` stays generic; do not branch in it.
 - Use an existing Fulldev UI component or block before writing one. Install with `pnpm ui:add @fulldev/<name>`, which also formats the project. Import a component through its index. Do not edit installed copies: fix the library in `fulldotdev/ui`, release, and reinstall.
-- Add a language: add it to `i18n.locales` in `astro.config.ts`, add `src/content/globals/<locale>.yaml` with its `languageName` and `src/content/pages/<locale>/`, and in `netlify.toml` add a 404 rule, a homepage `Language` rule and the language to the `Netlify-Vary` header of `/`. Remove one the same way. A site with one language keeps only the default locale and has no language switch, cookie or redirect.
+- Add a language: add it to `i18n.locales` in `astro.config.ts`, add `src/content/globals/<locale>.json` with its `languageName` and `src/content/pages/<locale>/`, and in `netlify.toml` add a 404 rule, a homepage `Language` rule and the language to the `Netlify-Vary` header of `/`. Remove one the same way. A site with one language keeps only the default locale and has no language switch, cookie or redirect.
 - Translations: the page in the default locale is the source. Give it and each translation the same `translationKey`; every locale then needs that page. A translation sets `translatedFrom` to the fingerprint `vp run check` reports. When the source changes, the check names the translations to update and their new value. Links in a translation go to pages in its own language.
 - The functional `nf_lang` cookie keeps a chosen language. Mention it in the privacy statement.
 - Never add a site-wide `noindex`, as an `X-Robots-Tag` header or a robots meta tag. Netlify already noindexes Deploy Previews and branch deploys, and a site-wide one also reaches production and takes it out of Google. Use `seo.noindex` for a single page; it also keeps the page out of the sitemap, `llms.txt` and the Markdown versions.
