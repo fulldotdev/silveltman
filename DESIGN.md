@@ -24,8 +24,17 @@ How silveltman.nl looks and reads. Follow it for every section, component or cop
 - `/meeting/`: Cal.com's own booking page in a frame across the viewport, without header and footer, as full.dev/meeting/.
 - Photos are real: the studio portrait from full.dev's team row and the videos' own frames, saved in `src/assets/videos`. No stock.
 
+## Lint
+
+`vp run check` runs the template's `@shadcn/lint` rules on site code, outside `src/components/ui`: theme colours and scale values only, classes instead of style attributes, static class strings, and only layout and spacing classes on Fulldev UI components. Each exception is also in `eslint.site.js`, with its file and reason:
+
+- `cal-embed.astro`: `min-h-[calc(85vw+50rem)]` while the booking loads, the height Cal.com stacks it to up to a 768px frame; and `text-muted-foreground` on `Spinner`, which has no colour variant.
+- `home.astro`: the video widths, a share of the row less the gaps (two, three or four per row), so the last row can be centred.
+- `page.astro`: one reading measure plus the gutters as the text page's width, and `site-prose` on `Typography` for the body.
+
 ## Library gaps
 
 - The registry `Video` embeds YouTube's player at load. Fourteen players would load YouTube on every visit, so `video-tile.astro` shows the frame and loads the player on click, from youtube-nocookie.com.
 - Simple Icons and Lucide have no LinkedIn logo, so `site-footer.astro` draws it inline.
 - The registry header and footer blocks have navigation and page columns this site does not need, so `site-header.astro` and `site-footer.astro` are the site's own.
+- The registry `header` item installs `sheet` and `dialog` for its mobile menu. This header has no menu, so remove both, and `@data-slot/dialog`, after `update-site.mjs` adds them back.

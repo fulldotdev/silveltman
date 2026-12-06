@@ -5,12 +5,12 @@ The personal website of Sil Veltman at [silveltman.nl](https://silveltman.nl): a
 ## Commands
 
 ```sh
-vp run dev                # local server
-vp run check       # format, types, ESLint, knip, photos, translations
-vp run build              # build
-vp run a11y               # build and scan every page with axe
-BASE_URL=<url> vp run test:browser  # Playwright smoke, see tests/browser/README.md
-vp run images             # convert new photos in src to the WebP standard
+vp run dev        # local server
+vp run check      # format, types, ESLint, knip, photos
+vp run build      # build, then check redirects, HTML, links and SEO
+vp run fix        # format and lint fixes, before a commit
+vp run a11y       # build and scan every page with axe
+vp run images     # convert new photos in src to the WebP standard
 vp run ui:add @fulldev/<component>
 ```
 

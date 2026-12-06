@@ -4,7 +4,7 @@ import { getCollection, getEntry, type CollectionEntry } from "astro:content"
 type Page = CollectionEntry<"pages">
 
 export const defaultLocale = i18n?.defaultLocale ?? "nl"
-export const locales = i18n?.locales.map((locale) =>
+const locales = i18n?.locales.map((locale) =>
   typeof locale === "string" ? locale : locale.path
 ) ?? [defaultLocale]
 
@@ -15,12 +15,18 @@ function getPageLocale(page: Page) {
     : defaultLocale
 }
 
-// The pages that share a translation key, by locale.
+// Pages for search engines and agents: all except those marked seo.noindex,
+// such as the 404 and /meeting/.
+const isIndexed = (page: Page) => !page.data.seo?.noindex
+
+export const getIndexedPages = () => getCollection("pages", isIndexed)
+
+// The indexed pages that share a translation key, by locale.
 export async function getTranslations(key?: string) {
   if (!key) return new Map<string, Page>()
   const pages = await getCollection(
     "pages",
-    (page) => page.data.translationKey === key
+    (page) => isIndexed(page) && page.data.translationKey === key
   )
   return new Map(pages.map((page) => [getPageLocale(page), page]))
 }
@@ -38,8 +44,3 @@ export const getPageHref = (page: Page) =>
 // for the others.
 export const getMarkdownHref = (href: string) =>
   href === "/" ? "/index.md" : `${href.replace(/\/$/, "")}.md`
-
-// Pages for search engines and agents: all except those marked seo.noindex,
-// such as 404 and bedankt.
-export const getIndexedPages = () =>
-  getCollection("pages", (page) => !page.data.seo?.noindex)

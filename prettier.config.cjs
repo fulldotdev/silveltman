@@ -1,6 +1,6 @@
 /** @type {import("prettier").Config} */
-// shadcn/ui's prettier.config.cjs, plus Astro support and the astro, schemas,
-// layouts, blocks and catch-all "@/" import groups.
+// shadcn/ui's prettier.config.cjs with Astro support, sorting imports in the
+// groups this project has.
 module.exports = {
   endOfLine: "lf",
   semi: false,
@@ -9,27 +9,16 @@ module.exports = {
   trailingComma: "es5",
   printWidth: 80,
   importOrder: [
-    "^(react/(.*)$)|^(react$)",
-    "^(next/(.*)$)|^(next$)",
     "^(astro/(.*)$)|^(astro:.*$)|^(astro$)",
     "<THIRD_PARTY_MODULES>",
     "",
-    "^@workspace/(.*)$",
-    "",
-    "^types$",
-    "^@/types/(.*)$",
-    "^@/config/(.*)$",
     "^@/schemas/(.*)$",
     "^@/lib/(.*)$",
-    "^@/hooks/(.*)$",
     "^@/layouts/(.*)$",
     "^@/components/blocks/(.*)$",
     "^@/components/ui/(.*)$",
     "^@/components/(.*)$",
-    "^@/registry/(.*)$",
     "^@/styles/(.*)$",
-    "^@/app/(.*)$",
-    "^@/www/(.*)$",
     "^@/(.*)$",
     "",
     "^[./]",

@@ -1,8 +1,7 @@
 ---
 import { Picture } from "astro:assets"
 
-import type { GlobalSchema } from "@/schemas/global"
-import type { HomeSchema } from "@/schemas/layouts/home"
+import type { HomeSchema } from "@/schemas/pages/home"
 import Base from "@/layouts/base.astro"
 import { Button } from "@/components/ui/button"
 import {
@@ -12,18 +11,17 @@ import {
   SectionTitle,
 } from "@/components/ui/section"
 import { TypographyH1, TypographyLead } from "@/components/ui/typography"
-import VideoTile from "@/components/video-tile.astro"
+import VideoTile from "@/components/elements/video-tile.astro"
 
 type Props = {
-  global: GlobalSchema
   page: HomeSchema
 }
 
-const { global, page } = Astro.props
+const { page } = Astro.props
 const { hero, videos } = page
 ---
 
-<Base global={global} page={page}>
+<Base page={page}>
   <Section class="pt-16! pb-0! sm:pt-24!">
     <SectionContainer class="flex flex-col items-center text-center">
       <TypographyH1 size="lg" class="max-w-(--fd-measure)">

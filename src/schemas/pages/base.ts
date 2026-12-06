@@ -10,11 +10,9 @@ export const baseSchema = (ctx: SchemaContext) =>
     description: z.string(),
     seo: seoSchema(ctx).optional(),
     // Pages with the same key are translations of each other. The language
-    // switch and hreflang links follow it, and the default-locale page is the
-    // source every translation must exist for.
+    // switch and hreflang links follow it.
     translationKey: z.string().optional(),
-    // On a translation: the fingerprint of the source page it was translated
-    // from. `pnpm check` reports the value to set after translating.
+    // The current site builder still emits this field.
     translatedFrom: z.string().optional(),
   })
 

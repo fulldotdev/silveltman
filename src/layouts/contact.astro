@@ -1,23 +1,21 @@
 ---
-import type { GlobalSchema } from "@/schemas/global"
-import type { ContactSchema } from "@/schemas/layouts/contact"
+import type { ContactSchema } from "@/schemas/pages/contact"
 import Base from "@/layouts/base.astro"
 import { Button } from "@/components/ui/button"
 import { Icon } from "@/components/ui/icon"
 import { Section, SectionContainer } from "@/components/ui/section"
 import { TypographyH1, TypographyLead } from "@/components/ui/typography"
-import CalEmbed from "@/components/cal-embed.astro"
+import CalEmbed from "@/components/elements/cal-embed.astro"
 
 type Props = {
-  global: GlobalSchema
   page: ContactSchema
 }
 
-const { global, page } = Astro.props
+const { page } = Astro.props
 const { options, booking } = page
 ---
 
-<Base global={global} page={page}>
+<Base page={page}>
   <Section class="pt-16! sm:pt-24!">
     <SectionContainer class="flex flex-col items-center">
       <header class="section-head">

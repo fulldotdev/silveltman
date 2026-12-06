@@ -1,10 +1,7 @@
 ---
-// Keep this route generic. A new page type needs a schema in
-// src/schemas/layouts, an entry in src/schemas/page.ts and a layout in
-// src/layouts with the same name, not a branch here.
 import { getCollection, render } from "astro:content"
 
-import { getGlobal } from "@/lib/content"
+import ContentLayout from "@/layouts/content.astro"
 
 export async function getStaticPaths() {
   const pages = await getCollection("pages")
@@ -13,18 +10,10 @@ export async function getStaticPaths() {
     props: { page },
   }))
 }
-
 const { page } = Astro.props
-const { Content, headings } = await render(page)
-const global = await getGlobal(Astro.currentLocale)
-
-const layouts = import.meta.glob<{ default: any }>("../layouts/*.astro", {
-  eager: true,
-})
-const Layout = layouts[`../layouts/${page.data.type}.astro`]?.default
-if (!Layout) throw new Error(`Add src/layouts/${page.data.type}.astro`)
+const { Content } = await render(page)
 ---
 
-<Layout global={global} page={page.data} entry={page} headings={headings}>
+<ContentLayout entry={page}>
   <Content />
-</Layout>
+</ContentLayout>

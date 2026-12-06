@@ -1,7 +1,7 @@
 pnpm-lock.yaml
 
 # Fulldev UI copies, kept as the registry installs them. React components
-# from the shadcn registry are formatted by `pnpm ui:add`.
+# from the shadcn registry are formatted by `vp run fix`.
 src/components/ui/**/*.astro
 src/components/ui/**/*.ts
 src/components/ui/**/*.css

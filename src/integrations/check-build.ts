@@ -17,7 +17,7 @@ export default function checkBuild(): AstroIntegration {
       // Keep this integration last so every generated file is checked.
       "astro:build:done": () => {
         execSync(
-          "node --test scripts/redirects.test.ts && node scripts/translations.ts dist && fulldev-check dist",
+          "node --test scripts/redirects.test.ts && fulldev-check dist",
           { stdio: "inherit" }
         )
       },

@@ -1,7 +1,7 @@
 import { type SchemaContext } from "astro:content"
 import { z } from "astro/zod"
 
-import { baseSchema } from "@/schemas/layouts/base"
+import { baseSchema } from "@/schemas/pages/base"
 
 // Sil's Cal.com booking page across the viewport, as full.dev/meeting/.
 export const meetingSchema = (ctx: SchemaContext) =>
