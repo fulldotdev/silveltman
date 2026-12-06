@@ -12,7 +12,7 @@ Sil Veltman's personal one-page site, a static, content-driven Astro site built 
 
 - `src/content/pages/<path>.md` renders at `/<path>/`; `index.md` is the homepage and `<folder>/index.md` the folder's page.
 - Languages: the default locale (`nl`) lives at the root, other locales in `src/content/pages/<locale>/` under `/<locale>/`. Each language has its own pages with freely translated slugs. Pages with the same `translationKey` are translations of each other: when both are indexed, they get `hreflang` links and the language switch goes to them, otherwise to the home of that language.
-- `src/content/globals/<locale>.json`: site name, labels, contact details, header and footer per language.
+- `src/content/globals/<locale>.json`: site name, labels, contact details, header and footer per language. `src/content/redirects.json`: the site's redirects.
 - `src/schemas/page.ts` is the union of page types, chosen by frontmatter `type`; each type has a schema in `src/schemas/layouts/<type>.ts` and a layout in `src/layouts/<type>.astro`, which maps content to block props. `base.astro` is the shared shell.
 - `src/components/ui` and `src/components/blocks`: unchanged [Fulldev UI](https://ui.full.dev) copies. Other files in `src/components` are site components.
 
@@ -43,6 +43,7 @@ Sil Veltman's personal one-page site, a static, content-driven Astro site built 
   ```
 
 - Logos and icons are SVG where possible. A logo or icon input that accepts raster files uses the same options with `width: 800` and `height: 800`, twice the largest size a logo is shown at.
+- Redirects go in `src/content/redirects.json`, as `[{ "from": "/old/", "to": "/new/" }]` with an optional `status` (301 or 302); the build writes them to Netlify's `_redirects`. It fails on a path with a space, two redirects from the same path, a redirect that starts at a page, which Netlify would serve instead, a full URL to the site itself instead of a path, or a redirect to a page of the site that does not exist. Keep no `public/_redirects`.
 - Give each Netlify form a unique `name`.
 - Fonts: configure them in `astro.config.ts` with a `cssVariable` (`--font-sans`, `--font-heading` or `--font-mono`) and load each with `<Font>` in the head of `src/layouts/base.astro`. Fulldev UI loads no fonts itself.
 - Page-specific structured data goes in the layout, through the `head` slot of `base.astro`.
