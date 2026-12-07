@@ -3,6 +3,7 @@
   "style": "base-vega",
   "rsc": false,
   "tsx": true,
+  "iconLibrary": "lucide",
   "tailwind": {
     "config": "",
     "css": "src/styles/global.css",

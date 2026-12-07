@@ -51,5 +51,3 @@ export const globalSchema = ({ image }: SchemaContext) =>
       }),
     })
     .strict()
-
-export type GlobalSchema = z.infer<ReturnType<typeof globalSchema>>

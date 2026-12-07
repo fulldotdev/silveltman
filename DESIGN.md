@@ -18,14 +18,23 @@ How silveltman.nl looks and reads. Follow it for every section, component or cop
 ## The page
 
 - Hero: centred title, lead and two actions (contact, the videos), with the studio portrait below it at 20rem wide, 4:5.
-- Videos: every Short, newest first, as 9:16 frames with a play button and the title below; four per row from `lg`, three from `sm`, two on phones, with a centred last row. A click swaps the frame for YouTube's player.
+- Videos: every Short and every reel that is only on Instagram, newest first, as 9:16 frames with a play button and the title below; four per row from `lg`, three from `sm`, two on phones, with a centred last row. A click on a Short swaps the frame for YouTube's player; a reel opens on Instagram.
 - Footer: the dark end, centred, as above.
 - `/contact/`: a centred head, the contact buttons, then the Cal.com booking inline (`cal-embed.astro`, as on full.dev's contact page), at most 896px wide, without a box or a heading of its own: Cal.com shows the meeting itself. It loads the way Cal.com does: Cal.com's own skeleton at once in the space the booking takes, then the calendar with the times sliding in (owner decision, 12 October 2026). A spinner shows only until that skeleton is there. From 809px wide the footer stays put; narrower, the booking grows below the fold. The frame never shows a scrollbar, also not while Cal.com moves. A direct link to the calendar shows when Cal.com fails or is blocked.
 - `/meeting/`: Cal.com's own booking page in a frame across the viewport, without header and footer, as full.dev/meeting/.
-- Photos are real: the studio portrait from full.dev's team row and the Shorts' own frames, saved in `src/assets/videos`. No stock.
+- Photos are real: the studio portrait from full.dev's team row and the videos' own frames, saved in `src/assets/videos`. No stock.
+
+## Lint
+
+`vp run check` runs the template's `@shadcn/lint` rules on site code, outside `src/components/ui`: theme colours and scale values only, classes instead of style attributes, static class strings, and only layout and spacing classes on Fulldev UI components. Each exception is also in `eslint.site.js`, with its file and reason:
+
+- `cal-embed.astro`: `min-h-[calc(85vw+50rem)]` while the booking loads, the height Cal.com stacks it to up to a 768px frame; and `text-muted-foreground` on `Spinner`, which has no colour variant.
+- `home.astro`: the video widths, a share of the row less the gaps (two, three or four per row), so the last row can be centred.
+- `page.astro`: one reading measure plus the gutters as the text page's width, and `site-prose` on `Typography` for the body.
 
 ## Library gaps
 
 - The registry `Video` embeds YouTube's player at load. Fourteen players would load YouTube on every visit, so `video-tile.astro` shows the frame and loads the player on click, from youtube-nocookie.com.
 - Simple Icons and Lucide have no LinkedIn logo, so `site-footer.astro` draws it inline.
 - The registry header and footer blocks have navigation and page columns this site does not need, so `site-header.astro` and `site-footer.astro` are the site's own.
+- The registry `header` item installs `sheet` and `dialog` for its mobile menu. This header has no menu, so remove both, and `@data-slot/dialog`, after `update-site.mjs` adds them back.

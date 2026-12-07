@@ -2,14 +2,13 @@
 import { Font, getImage } from "astro:assets"
 import type { Person, WebSite, WithContext } from "schema-dts"
 
-import type { GlobalSchema } from "@/schemas/global"
-import type { BaseSchema } from "@/schemas/layouts/base"
+import type { BaseSchema } from "@/schemas/pages/base"
 import {
   defaultLocale,
+  getGlobal,
   getMarkdownHref,
   getPageHref,
   getTranslations,
-  locales,
 } from "@/lib/content"
 import {
   Layout,
@@ -17,19 +16,19 @@ import {
   LayoutHead,
   LayoutMain,
 } from "@/components/ui/layout"
-import Posthog from "@/components/posthog.astro"
-import SiteFooter from "@/components/site-footer.astro"
-import SiteHeader from "@/components/site-header.astro"
+import Posthog from "@/components/elements/posthog.astro"
+import SiteFooter from "@/components/elements/site-footer.astro"
+import SiteHeader from "@/components/elements/site-header.astro"
 
 type Props = {
-  global: GlobalSchema
   page: BaseSchema
   // Only the page itself, without the header and footer.
   bare?: boolean
 }
 
-const { global, page, bare } = Astro.props
+const { page, bare } = Astro.props
 const locale = Astro.currentLocale ?? defaultLocale
+const global = await getGlobal(locale)
 
 const site = Astro.site?.href
 const markdown = !page.seo?.noindex && getMarkdownHref(Astro.url.pathname)
@@ -39,9 +38,9 @@ const markdown = !page.seo?.noindex && getMarkdownHref(Astro.url.pathname)
 const translations = new Map(
   page.seo?.noindex
     ? []
-    : [...(await getTranslations(page.translationKey))]
-        .filter(([, translation]) => !translation.data.seo?.noindex)
-        .map(([language, translation]) => [language, getPageHref(translation)])
+    : [...(await getTranslations(page.translationKey))].map(
+        ([language, translation]) => [language, getPageHref(translation)]
+      )
 )
 const alternates = translations.size > 1 ? [...translations] : []
 const defaultHref = alternates.length && translations.get(defaultLocale)
@@ -115,33 +114,6 @@ const jsonLd: WithContext<WebSite | Person>[] = [
     {alternates.map(([language, href]) => (
       <link rel="alternate" hreflang={language} href={new URL(href, site)} />
     ))}
-    {locales.length > 1 && <script
-      is:inline
-      define:vars={{ locale, locales, defaultLocale }}
-    >
-      // Netlify sends a first visit to the homepage to the visitor's
-      // browser language (netlify.toml). The nf_lang cookie overrides
-      // that: it holds the language of the last page a visitor saw, and
-      // follows a link to another language, such as the switch, before it
-      // opens, also in a new tab.
-      const remember = (language) =>
-        (document.cookie = `nf_lang=${language}; path=/; max-age=31536000; samesite=lax`)
-      remember(locale)
-      const follow = (event) => {
-        const link = event.target.closest?.("a[href]")
-        if (!link || link.origin !== location.origin) return
-        // Files such as a PDF have no language.
-        if (link.pathname.split("/").pop().includes(".")) return
-        const folder = link.pathname.split("/")[1]
-        const language =
-          folder !== defaultLocale && locales.includes(folder)
-            ? folder
-            : defaultLocale
-        if (language !== locale) remember(language)
-      }
-      for (const type of ["click", "auxclick", "contextmenu"])
-        document.addEventListener(type, follow)
-    </script>}
     <script
       type="application/ld+json"
       set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}

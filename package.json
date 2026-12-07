@@ -5,13 +5,11 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "a11y": "pnpm build && playwright install chromium --only-shell && node scripts/a11y.mjs",
-    "test:browser": "playwright test --config tests/browser/playwright.config.ts",
-    "preview": "vp dlx --package=netlify-cli@27.12.1 netlify serve --context deploy-preview",
-    "check": "prettier --check . && tsc --noEmit --noCheck && astro check --minimumFailingSeverity hint && eslint . && knip && node scripts/images.ts --check && node scripts/translations.ts",
-    "fix": "prettier --write . && eslint . --fix",
+    "fix": "knip --fix && vp install --lockfile-only && node scripts/images.ts && prettier --write . && eslint . --fix",
+    "check": "prettier --check . && tsc --noEmit --noCheck && astro check --minimumFailingSeverity hint && eslint . && knip && node scripts/images.ts --check",
     "images": "node scripts/images.ts",
-    "ui:add": "node scripts/ui-add.ts"
+    "ui:add": "shadcn add",
+    "a11y": "vp run build && playwright install chromium --only-shell && node scripts/a11y.mjs"
   },
   "packageManager": "pnpm@12.14.0",
   "engines": {
@@ -24,7 +22,7 @@
     "@fulldotdev/check": "0.4.0",
     "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
     "@netlify/vite-plugin": "3.0.1",
-    "@playwright/test": "1.64.0",
+    "@shadcn/lint": "^0.2.5",
     "@types/node": "^24.19.0",
     "astro-favicons": "^3.1.8",
     "eslint": "^10.11.0",

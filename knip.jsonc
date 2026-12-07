@@ -1,11 +1,11 @@
 {
-  "ignoreBinaries": ["vp"],
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  // The page route loads layouts through import.meta.glob.
-  "entry": ["src/layouts/*.astro"],
-  "playwright": { "config": ["tests/browser/playwright.config.ts"] },
+  // src/integrations/check-build.ts runs the build's tests.
+  "entry": ["scripts/*.test.ts"],
   // Fulldev UI components export every part; an unused component still fails.
   "ignoreIssues": { "src/components/ui/**": ["exports", "types"] },
+  // Vite+ is installed globally; `fix` updates the lockfile with it.
+  "ignoreBinaries": ["vp"],
   "ignoreDependencies": [
     // Read from node_modules by the Icon component.
     "lucide-static",

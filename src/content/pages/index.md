@@ -24,6 +24,18 @@ videos:
     label: Naar mijn YouTube
     href: https://www.youtube.com/@silveltm
   items:
+    - title: Als je jouw creativiteit uit AI haalt zul je nooit creatiever worden dan AI
+      href: https://www.instagram.com/reel/DgnLjQltfDR/
+      thumbnail: ../../assets/videos/creativiteit-uit-ai.webp
+    - title: Wat maakt werk betekenisvol?
+      href: https://www.instagram.com/reel/DgkRKmotkw0/
+      thumbnail: ../../assets/videos/betekenisvol-werk.webp
+    - title: Als ik vandaag opnieuw moest beginnen als web developer, is dit wat ik zou doen
+      href: https://www.instagram.com/reel/DgfAkJKtwD8/
+      thumbnail: ../../assets/videos/opnieuw-beginnen-als-web-developer.webp
+    - title: Het meest waardevolle in softwareontwikkeling heeft op dit moment niet met AI te maken
+      href: https://www.instagram.com/reel/Dgc2hiuo5zV/
+      thumbnail: ../../assets/videos/waardevolste-in-softwareontwikkeling.webp
     - title: AI fomo vs Token anxiety
       href: https://www.youtube.com/shorts/CoJswwdEx0A
       thumbnail: ../../assets/videos/ai-fomo-vs-token-anxiety.webp
