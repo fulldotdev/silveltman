@@ -48,7 +48,7 @@ const linkedin =
               target="_blank"
               rel="noreferrer"
               variant="outline"
-              size="icon-lg"
+              size="icon"
               aria-label={social.label}
             >
               {social.label === "LinkedIn" ? (
@@ -62,12 +62,12 @@ const linkedin =
           </li>
         ))}
       </ul>
-      <div class="text-muted-foreground mt-14 flex w-full flex-wrap justify-center gap-x-5 gap-y-2 border-t pt-8 text-sm">
-        <p>{copyright}</p>
+      <div class="text-muted-foreground mt-14 flex w-full flex-wrap items-center justify-center gap-x-2 border-t pt-6 text-sm">
+        <p class="px-3">{copyright}</p>
         {legal.map((link) => (
-          <a href={link.href} class="hover:text-foreground transition-colors">
+          <Button as="a" href={link.href} variant="ghost" size="sm">
             {link.label}
-          </a>
+          </Button>
         ))}
       </div>
     </SectionContainer>

@@ -28,15 +28,22 @@ export default defineConfig({
   },
   fonts: [
     {
-      provider: fontProviders.fontsource(),
+      // full.dev's Geist 1.7.2, cut to Latin and the weights 400 to 600,
+      // with its single-storey a, straight l, alternate G and round dots,
+      // which Fontsource's Geist lacks (DESIGN.md, "Brand").
+      provider: fontProviders.local(),
       name: "Geist",
       cssVariable: "--font-sans",
-      weights: ["300 700"],
-    },
-    {
-      provider: fontProviders.fontsource(),
-      name: "Geist Mono",
-      cssVariable: "--font-mono",
+      featureSettings: '"ss02" 1, "ss03" 1, "ss06" 1, "ss08" 1',
+      options: {
+        variants: [
+          {
+            src: ["./src/assets/fonts/geist-latin-variable.woff2"],
+            weight: "400 600",
+            style: "normal",
+          },
+        ],
+      },
     },
   ],
   integrations: [

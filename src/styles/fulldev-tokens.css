@@ -2,12 +2,14 @@
    (./globals.css) and the app (apps/app/src/ui/styles/globals.css) share.
    CSS only, no Tailwind. Each stylesheet imports this file and maps the
    tokens onto its own semantic names (--background, --primary, ...) for
-   light and dark; what only one of them uses stays in its own file.
-   DESIGN.md ("Tokens") has the roles and contrast. */
+   light and dark. The brand's colours, glass, lines and corners live here
+   even where one of them uses a value today; what is not the brand stays
+   in its own file. scripts/design-tokens.ts writes them into DESIGN.md's
+   front matter; run it after a change here. */
 :root {
-  /* Light: a warm stone page with white cards; blue is the action, a
+  /* Light: a light warm stone page with white cards; blue is the action, a
      calm blue of lower chroma than a pure screen blue. */
-  --fd-brand-page-light: #f8f7f4;
+  --fd-brand-page-light: #fbfaf8;
   --fd-brand-text-light: #1d1f24;
   --fd-brand-card-light: #ffffff;
   --fd-brand-muted-light: #efeee9;
@@ -16,15 +18,13 @@
   --fd-brand-action-hover-light: #0d32c3;
   /* Control edges at 3:1: buttons, selects and text fields. */
   --fd-brand-control-edge-light: #8a867d;
-  --fd-brand-control-edge-hover-light: #61646d;
-  /* The floor shadow of a block and of every lifted face; the primary's
-     mixes in the dark end of the lit side. */
+  /* The floor shadow of a block and of every lifted face. */
   --fd-brand-shadow-light: rgb(40 32 20 / 0.24);
-  --fd-brand-primary-shadow-light: color-mix(
-    in oklab,
-    #082590 60%,
-    var(--fd-brand-shadow-light)
-  );
+  /* The panel behind illustrations, on the hue of the blue; light only. */
+  --fd-brand-soft-blue: #e5ecfa;
+  /* The app icon's glass, around the website's soft blue. */
+  --fd-brand-app-icon-top: #f6f9ff;
+  --fd-brand-app-icon-bottom: #cadcf6;
 
   /* Dark: a warm near black; orange is the action. */
   --fd-brand-page-dark: #0c0b09;
@@ -33,22 +33,32 @@
   --fd-brand-muted-text-dark: #aaa59c;
   --fd-brand-action-dark: #d34110;
   --fd-brand-action-hover-dark: #bc390d;
-  /* The raised face of buttons, with a white edge. */
+  /* The solid face of the dark glass under Reduce Transparency, and the
+     edges at 3:1 of checkboxes and of the glass under Increase Contrast. */
   --fd-brand-control-face-dark: #2e2c27;
   --fd-brand-control-edge-dark: rgb(255 255 255 / 40%);
-  --fd-brand-control-edge-hover-dark: rgb(255 255 255 / 62%);
   --fd-brand-shadow-dark: rgb(0 0 0 / 0.6);
-  --fd-brand-primary-shadow-dark: var(--fd-brand-shadow-dark);
 
   /* Text and the mark on the action, in both modes. */
   --fd-brand-action-text: #ffffff;
 
-  --fd-brand-font-sans:
-    "Geist Variable", Geist, ui-sans-serif, system-ui, sans-serif;
+  --fd-brand-font-sans: var(
+    --fd-font-geist,
+    "Fulldev Geist",
+    ui-sans-serif,
+    system-ui,
+    sans-serif
+  );
+  /* Website headings; the wordmark shares their tracking. */
+  --fd-brand-font-weight-heading: 600;
+  --fd-brand-tracking-heading: -0.01em;
   /* The one menu shadow. */
   --fd-brand-shadow-sheet: 0 24px 48px -12px rgb(40 32 20 / 0.18);
-  /* Controls change state quickly. */
-  --fd-brand-duration-control: 0.18s;
+  /* Motion is short and quiet: hovers, presses, the links' lens, menus and
+     dialogs ease out in 0.12s without overshoot or a spring, as in the app
+     (Sil, 18 October 2026). */
+  --fd-brand-duration-control: 0.12s;
+  --fd-brand-ease-control: cubic-bezier(0.25, 1, 0.5, 1);
 
   /* Corners: buttons and fields, and tags (6px in both). Squircles need a
      larger radius for the same look; browsers without corner-shape keep
@@ -59,5 +69,158 @@
 @supports (corner-shape: squircle) {
   :root {
     --fd-brand-r-control: 16px;
+  }
+}
+
+/* ===========================================================================
+   Glass: the faces of what can be clicked, on light and on dark, the
+   glass of what floats over the page, the lines and fields of full.dev,
+   its corners and its dark panel. The same values as
+   ./globals.css and full.dev (apps/website) draw them; the app's kit
+   (apps/app/src/ui/styles/globals.css) takes the whole style from them.
+   ======================================================================== */
+:root {
+  /* The white face pressed. */
+  --fd-brand-control-face-press: #f7f6f3;
+  /* The sheen of coloured glass, of app tiles and coloured buttons, from
+     the top. On a button it ends above its line of text, so white keeps
+     4.5:1. */
+  --fd-brand-tile-sheen: linear-gradient(
+    rgb(255 255 255 / 0.17),
+    rgb(255 255 255 / 0) 55%
+  );
+  --fd-brand-button-sheen: linear-gradient(
+    rgb(255 255 255 / 0.17),
+    rgb(255 255 255 / 0) 22%
+  );
+  /* Liquid Glass (15 October 2026): iOS 27's glass at the slider's most
+     tinted, for what can be clicked or floats on a light surface. A face
+     over a blur that lets colour through, a fine darker edge instead of a
+     drawn line, a bright specular rim lit from the top left and a soft
+     shadow. Controls are 76% white, the primary's blue 90%, with a fainter
+     rim and a fine edge in the blue; surfaces with text to read (menus,
+     dialogs, the mega menu, notes) are the raised glass, denser at 88%, as
+     Apple's large glass. Buttons that float over the page in the header
+     are clearer, 60%. */
+  --fd-brand-glass-opacity: 76%;
+  --fd-brand-glass-clear-opacity: 60%;
+  --fd-brand-glass-raised-opacity: 88%;
+  --fd-brand-glass-raised: color-mix(
+    in oklab,
+    var(--fd-brand-card-light) var(--fd-brand-glass-raised-opacity),
+    transparent
+  );
+  --fd-brand-glass-blur: blur(14px) saturate(1.8);
+  /* What lies on glass, such as the phone menu's groups, is a thin white
+     fill without an edge, as Apple puts fills on Liquid Glass. */
+  --fd-brand-glass-fill: rgb(255 255 255 / 0.72);
+  /* The lens that marks a link or row: the control face at half. */
+  --fd-brand-glass-lens-opacity: 50%;
+  /* The phone's menu is glass of the page colour at 84%, as much as lets
+     its quiet words keep 4.5:1 over the darkest content. */
+  --fd-brand-glass-sheet: color-mix(
+    in oklab,
+    var(--fd-brand-page-light) 84%,
+    transparent
+  );
+  --fd-brand-glass-rim:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.6),
+    inset 1.5px 1.5px 1px -1px #ffffff,
+    inset -1.5px -1.5px 1px -1px rgb(255 255 255 / 0.75);
+  --fd-brand-glass-edge: 0 0 0 1px rgb(20 16 10 / 0.2);
+  --fd-brand-glass-lift: 0 8px 24px -12px rgb(20 16 10 / 0.3);
+  --fd-brand-glass-lift-hover: 0 10px 28px -12px rgb(20 16 10 / 0.36);
+  --fd-brand-glass-lift-press: 0 3px 10px -6px rgb(20 16 10 / 0.3);
+  --fd-brand-glass-primary-opacity: 90%;
+  --fd-brand-glass-primary-rim:
+    inset 1.5px 1.5px 1px -1px rgb(255 255 255 / 0.55),
+    inset -1.5px -1.5px 1px -1px rgb(255 255 255 / 0.2);
+  --fd-brand-glass-primary-edge: 0 0 0 0.5px rgb(20 66 233 / 0.3);
+  --fd-brand-glass-primary-lift: 0 8px 20px -10px rgb(20 66 233 / 0.55);
+  --fd-brand-glass-primary-lift-hover: 0 10px 24px -10px rgb(20 66 233 / 0.6);
+  --fd-brand-glass-primary-lift-press: 0 3px 8px -5px rgb(20 66 233 / 0.5);
+  /* The same glass on a dark surface (the app's sidebar; the websites'
+     dark end takes its face and edge, with a quieter rim and shadow), as
+     Apple's glass over dark content: a light face at 10%,
+     the specular rim dimmer, a fine light edge and a black shadow. The
+     coloured faces keep 90% with a faint light edge. */
+  --fd-brand-glass-dark-face: rgb(255 255 255 / 0.1);
+  --fd-brand-glass-dark-face-press: rgb(255 255 255 / 0.06);
+  --fd-brand-glass-dark-rim:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.1),
+    inset 1.5px 1.5px 1px -1px rgb(255 255 255 / 0.5),
+    inset -1.5px -1.5px 1px -1px rgb(255 255 255 / 0.18);
+  --fd-brand-glass-dark-edge: 0 0 0 1px rgb(255 255 255 / 0.12);
+  --fd-brand-glass-dark-primary-edge: 0 0 0 0.5px rgb(255 255 255 / 0.2);
+  --fd-brand-glass-dark-lift: 0 8px 24px -12px rgb(0 0 0 / 0.7);
+  --fd-brand-glass-dark-lift-hover: 0 10px 28px -12px rgb(0 0 0 / 0.75);
+  --fd-brand-glass-dark-lift-press: 0 3px 10px -6px rgb(0 0 0 / 0.7);
+  /* Lines on light surfaces: dividers, the fine outline of a card that
+     cannot be clicked, and the 0.5px hairline where parts of a page meet. */
+  --fd-brand-border-light: #e4e2dd;
+  --fd-brand-card-edge: rgb(40 32 20 / 0.12);
+  --fd-brand-hairline: rgb(40 32 20 / 0.16);
+  /* Text fields share the glass's edge, rim and small shadow, so a form
+     reads as one; their face stays solid, as text is typed on it. */
+  --fd-brand-field-ring:
+    var(--fd-brand-glass-rim), var(--fd-brand-glass-edge),
+    var(--fd-brand-glass-lift-press);
+  /* The soft fill of ghost buttons and menu rows: this ink mixed into the
+     surface under them, 8% on hover and 15% pressed. */
+  --fd-brand-fill-ink: #2f281d;
+  /* Avatars are people: round, on a fine ring and a soft shadow. */
+  --fd-brand-avatar-shadow:
+    0 0 0 1px rgb(40 32 20 / 0.1), 0 6px 14px -6px rgb(40 32 20 / 0.35);
+  /* full.dev's corners (apps/website): buttons and fields, cards, and the
+     panels set into the page; browsers without corner-shape take 9/16. */
+  --fd-brand-r-face: 11px;
+  --fd-brand-r-card: 18px;
+  --fd-brand-r-panel: 22px;
+
+  /* Warm greys on the dark: the face of the glass over a dark image and
+     the app's fills in the dark. Lines on the dark are white at 14%, its
+     fields white at 6%. */
+  --fd-brand-smoke: #1c1b19;
+  --fd-brand-smoke-top: #2a2927;
+  --fd-brand-hairline-dark: rgb(255 255 255 / 0.14);
+  --fd-brand-field-face-dark: rgb(255 255 255 / 0.06);
+  --fd-brand-field-blur-dark: blur(8px);
+  /* The focus ring on the dark panel: the orange a step lighter, the lit
+     block's face, so it reaches 3:1 also on a field's glass under the
+     sheen (the action orange is 2.6:1 there). */
+  --fd-brand-focus-dark: #e2582a;
+}
+/* The system's settings, as Apple's glass follows them: Reduce
+   Transparency makes the glass solid without a blur,
+   Increase Contrast too, with a darker edge. Only the tokens change, so a
+   state's own edge, such as an invalid field's, stays. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root {
+    --fd-brand-glass-opacity: 100%;
+    --fd-brand-glass-clear-opacity: 100%;
+    --fd-brand-glass-raised-opacity: 100%;
+    --fd-brand-glass-primary-opacity: 100%;
+    --fd-brand-glass-sheet: var(--fd-brand-page-light);
+    --fd-brand-glass-fill: var(--fd-brand-card-light);
+    --fd-brand-glass-lens-opacity: 100%;
+    --fd-brand-glass-dark-face: var(--fd-brand-control-face-dark);
+    --fd-brand-glass-dark-face-press: var(--fd-brand-control-face-dark);
+    --fd-brand-field-face-dark: var(--fd-brand-control-face-dark);
+    --fd-brand-field-blur-dark: none;
+    --fd-brand-glass-blur: none;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --fd-brand-glass-edge: 0 0 0 1px rgb(20 16 10 / 0.55);
+    --fd-brand-glass-primary-edge: 0 0 0 1px rgb(20 66 233 / 0.9);
+    --fd-brand-glass-dark-edge: 0 0 0 1px var(--fd-brand-control-edge-dark);
+  }
+}
+@supports (corner-shape: squircle) {
+  :root {
+    --fd-brand-r-face: 20px;
+    --fd-brand-r-card: 32px;
+    --fd-brand-r-panel: 40px;
   }
 }

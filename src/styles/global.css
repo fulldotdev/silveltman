@@ -9,6 +9,8 @@
 
 @theme inline {
   --font-heading: var(--font-sans);
+  /* No monospace font: what `font-mono` sets is Geist too. */
+  --font-mono: var(--font-sans);
   /* Preset compatibility, not brand: the sidebar and chart colours of the
      shadcn preset, kept so `shadcn apply` stays a no-op. No page uses them. */
   --color-sidebar-ring: var(--sidebar-ring);
@@ -53,25 +55,31 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Site tokens for values that markup repeats. Also listed in the cn()
-   merge config in src/lib/utils.ts. */
+/* Site tokens for values that markup repeats, at full.dev's sizes. Also
+   listed in the cn() merge config in src/lib/utils.ts. */
 @theme {
-  --text-ui: 0.9375rem; /* 15px: buttons, links and interface copy */
-  --text-copy: 1.0625rem; /* 17px: body copy, answers and quotes */
+  --tracking-tight: var(--fd-brand-tracking-heading);
+  --text-ui: 0.875rem; /* 14px: buttons, links and interface copy */
+  --text-copy: 1rem; /* 16px: body copy */
   --text-copy--line-height: 1.6;
-  /* The footer title, which the registry has no part for. */
-  --text-closing: clamp(2.25rem, 1.2rem + 3.4vw, 3.5rem); /* 36 to 56px */
-  --text-closing--line-height: 0.95;
+  /* The closing title of the dark end. */
+  --text-closing: clamp(1.875rem, 1.2rem + 2.2vw, 2.5rem); /* 30 to 40px */
+  --text-closing--line-height: 1.05;
   --text-closing--letter-spacing: var(--tracking-tight);
-  --text-closing--font-weight: 500;
-  /* Every title is semibold (the registry's `font-semibold`) at 550. */
-  --font-weight-semibold: 550;
-  /* The one settling curve: video frames on hover. */
+  --text-closing--font-weight: var(--font-weight-semibold);
+  /* Titles share the brand's semibold weight and tight tracking. */
+  --font-weight-semibold: var(--fd-brand-font-weight-heading);
+  /* The settling curve of art: video frames on hover. */
   --ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* The interface's curve, an ease-out without overshoot, also in the
+     registry components' own transitions. */
+  --ease-control: var(--fd-brand-ease-control);
+  --default-transition-duration: var(--fd-duration-control);
+  --default-transition-timing-function: var(--ease-control);
 }
 
-/* Light is the default: a warm stone page with white cards. Blue is the
-   one action colour. */
+/* Light is the default: a light warm stone page with white cards. Blue is
+   the one action colour. */
 :root {
   --background: var(--fd-brand-page-light);
   --foreground: var(--fd-brand-text-light);
@@ -80,6 +88,7 @@
   --popover: var(--fd-brand-card-light);
   --popover-foreground: var(--fd-brand-text-light);
   --primary: var(--fd-brand-action-light);
+  /* The primary a step darker on hover and pressed. */
   --fd-primary-hover: var(--fd-brand-action-hover-light);
   --primary-foreground: var(--fd-brand-action-text);
   --muted: var(--fd-brand-muted-light);
@@ -90,20 +99,28 @@
   --accent-foreground: var(--foreground);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: #ffffff;
-  --border: #e4e2dd;
-  /* Edges of registry fields. Buttons use --fd-control-edge. */
+  --border: var(--fd-brand-border-light);
   --input: #cdc9c0;
-  --fd-field: var(--fd-brand-control-edge-light);
-  --fd-field-hover: var(--fd-brand-control-edge-hover-light);
-  /* Buttons: a white face with the field edge (3.4:1 on stone). The
-     primary's floor shadow mixes the block shadow with the dark end of the
-     lit side. */
-  --fd-control-face: var(--card);
-  --fd-control-edge: var(--fd-field);
-  --fd-control-edge-hover: var(--fd-field-hover);
-  --fd-primary-shadow: var(--fd-brand-primary-shadow-light);
+  /* What can be clicked is quiet glass, as full.dev's and the app's: a
+     face that lets a little of the page through, a fine darker edge, a
+     hairline rim and a hairline shadow. The white and the blue button are
+     built the same way. */
+  --fd-glass-opacity: var(--fd-brand-glass-opacity);
+  --fd-glass-rim: inset 0 0 0 0.5px rgb(255 255 255 / 0.6);
+  --fd-glass-edge: 0 0 0 1px rgb(20 16 10 / 0.14);
+  --fd-glass-lift: 0 1px 2px rgb(20 16 10 / 0.08);
+  --fd-glass-lift-press: 0 1px 1px rgb(20 16 10 / 0.05);
+  --fd-glass-primary-opacity: var(--fd-brand-glass-primary-opacity);
+  --fd-glass-primary-rim: inset 0 1px 0 rgb(255 255 255 / 0.16);
+  --fd-glass-primary-edge: var(--fd-brand-glass-primary-edge);
+  --fd-glass-primary-lift: 0 1px 2px rgb(20 66 233 / 0.3);
+  --fd-glass-primary-lift-press: 0 1px 1px rgb(20 66 233 / 0.25);
+  /* The white button: white glass, a step darker when pressed. */
+  --fd-control-face: #ffffff;
+  --fd-control-face-press: var(--fd-brand-control-face-press);
+  /* Avatars are people: round, on a fine ring and a soft shadow. */
+  --fd-avatar-shadow: var(--fd-brand-avatar-shadow);
   --ring: var(--primary);
-  --fd-block-shadow: var(--fd-brand-shadow-light);
   --radius: 0.75rem;
   /* Preset compatibility, not brand. */
   --chart-1: oklch(0.809 0.105 251.813);
@@ -121,7 +138,8 @@
   --sidebar-ring: var(--primary);
 }
 
-/* The dark end is a warm near black with one orange accent. */
+/* The dark end is the app's warm near black with the same blue as the
+   accent, glowing up from below. */
 .dark {
   --background: var(--fd-brand-page-dark);
   --foreground: var(--fd-brand-text-dark);
@@ -129,9 +147,9 @@
   --card-foreground: var(--fd-brand-text-dark);
   --popover: var(--fd-brand-card-dark);
   --popover-foreground: var(--fd-brand-text-dark);
-  /* The one orange: white text on it is 4.66:1, on hover 5.6:1. */
-  --primary: var(--fd-brand-action-dark);
-  --fd-primary-hover: var(--fd-brand-action-hover-dark);
+  /* The blue, as on the light page: white text on it is 7:1. */
+  --primary: var(--fd-brand-action-light);
+  --fd-primary-hover: var(--fd-brand-action-hover-light);
   --primary-foreground: var(--fd-brand-action-text);
   --muted: #1a1814;
   --muted-foreground: var(--fd-brand-muted-text-dark); /* 8.0:1 on the panel */
@@ -143,15 +161,30 @@
   --destructive-foreground: #ffffff;
   --border: #221f1a;
   --input: rgb(255 255 255 / 20%);
-  /* The raised face of buttons on the dark end. */
-  --fd-face-raised: var(--fd-brand-control-face-dark);
-  --fd-control-face: var(--fd-face-raised);
-  --fd-control-edge: var(--fd-brand-control-edge-dark);
-  --fd-control-edge-hover: var(--fd-brand-control-edge-hover-dark);
-  /* A tinted shadow reads as a glow on the dark panel. */
-  --fd-primary-shadow: var(--fd-brand-primary-shadow-dark);
-  --ring: var(--primary);
-  --fd-block-shadow: var(--fd-brand-shadow-dark);
+  /* Buttons are the dark glass: a light face at 10%, a hairline rim, a
+     fine light edge and a small black shadow. */
+  --fd-control-face: var(--fd-brand-glass-dark-face);
+  --fd-control-face-press: var(--fd-brand-glass-dark-face-press);
+  --fd-glass-opacity: 100%;
+  --fd-glass-rim: inset 0 0 0 0.5px rgb(255 255 255 / 0.1);
+  --fd-glass-edge: var(--fd-brand-glass-dark-edge);
+  --fd-glass-lift: 0 1px 2px rgb(0 0 0 / 0.4);
+  --fd-glass-lift-press: 0 1px 1px rgb(0 0 0 / 0.3);
+  --fd-glass-primary-edge: var(--fd-brand-glass-dark-primary-edge);
+  --fd-glass-primary-lift: var(--fd-glass-lift);
+  --fd-glass-primary-lift-press: var(--fd-glass-lift-press);
+  /* The panel with a light rim and the blue glowing up from below. */
+  --fd-tail-glass: radial-gradient(
+      110% 60% at 50% 112%,
+      color-mix(in srgb, var(--primary) 26%, transparent),
+      transparent 62%
+    )
+    var(--background);
+  --fd-tail-rim: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  /* The focus ring a lighter blue, as the action blue is 2.8:1 on the
+     panel: this one is 5.4:1. */
+  --ring: #5c7cfa;
+  /* Preset compatibility, not brand. */
   --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -164,7 +197,7 @@
 
 /* Layout and role radii. Squircle corners need a larger radius for the
    same visual rounding; browsers without corner-shape keep the smaller
-   plain radius, about 0.56 of the squircle one. */
+   plain radius, 9/16 of the squircle one. */
 :root {
   /* Read by the Fulldev UI section and header: content width with gutters,
      the side gutter, and the vertical section padding. */
@@ -172,25 +205,29 @@
   --gutter: 1.25rem;
   --section-padding: clamp(5.5rem, 9vw, 8rem);
   --fd-header-h: 4rem;
-  --fd-r-button: var(--fd-brand-r-control);
-  --fd-r-panel: 18px;
-  --fd-r-avatar: 9px;
+  /* One family of corners: buttons 20px, the video frames, the portrait
+     and the dark end 32px. */
+  --fd-r-button: var(--fd-brand-r-face);
+  --fd-r-panel: var(--fd-brand-r-card);
+  --fd-tail-inset: 0.5rem;
   /* Text measures: leads beside art, reading text, centred section heads. */
   --fd-measure-narrow: 32.5rem;
   --fd-measure: 45rem;
   --fd-measure-wide: 47.5rem;
+  /* The white band every other part of a page lies on. */
+  --fd-band: var(--fd-brand-card-light);
   --fd-duration-control: var(--fd-brand-duration-control);
-  --fd-tail-inset: 0.5rem;
+  --fd-glass-blur: var(--fd-brand-glass-blur);
 }
-@supports (corner-shape: squircle) {
+/* Increase Contrast keeps the brand's darker edge on the quiet glass. */
+@media (prefers-contrast: more) {
   :root {
-    --fd-r-panel: 32px;
+    --fd-glass-edge: var(--fd-brand-glass-edge);
   }
 }
 @media (width >= 64rem) {
   :root {
     --gutter: 2.5rem;
-    --fd-tail-inset: 0.75rem;
   }
 }
 
@@ -235,6 +272,14 @@
   outline: none;
 }
 
+/* Going to another page of the site cross-fades the two pages instead of
+   showing a blank one in between. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 /* Every animation stops under reduced motion. A near-zero duration instead
    of none keeps the animationend and transitionend events that scripts may
    wait for. */
@@ -260,14 +305,24 @@
   color: var(--foreground);
 }
 
+/* Bands: the parts of a page alternate between the page colour and a
+   white band over the full width, flat, and meet in a hard cut without a
+   line. A part is a direct child of <main>. */
+main > [data-slot="section"]:nth-child(even of :not(script, style, template)) {
+  --background: var(--fd-band);
+}
+
 /* The dark end of every page is one rounded panel set into the stone page:
-   the footer. */
+   the footer, with a light rim and the blue glowing up from below. */
 .dark-tail {
-  width: auto;
   margin: 0 var(--fd-tail-inset) var(--fd-tail-inset);
   border-radius: var(--fd-r-panel);
   overflow: hidden;
-  background: var(--background);
+  background: var(--fd-tail-glass);
+  box-shadow: var(--fd-tail-rim);
+  & [data-slot="section"] {
+    background-color: transparent;
+  }
 }
 /* Until the container reaches its max width it fills the panel, so its
    padding shrinks by the panel inset to keep the page edges aligned. */
@@ -276,6 +331,11 @@
     padding-inline: calc(var(--gutter) - var(--fd-tail-inset));
   }
 }
+
+:where(h1, h2, h3, h4, h5, h6) {
+  font-weight: var(--font-weight-semibold);
+}
+
 /* Long text: the legal pages. */
 .site-prose {
   max-width: var(--fd-measure);
@@ -283,17 +343,19 @@
   font-size: var(--text-copy);
   line-height: 1.75;
 }
-.site-prose h2 {
+.site-prose :is(h1, h2) {
   font-weight: var(--font-weight-semibold);
   text-wrap: balance;
+}
+.site-prose h2 {
   color: var(--foreground);
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   letter-spacing: var(--tracking-tight);
   line-height: 1.2;
 }
-.site-prose :is(h3, h4, strong) {
+.site-prose :is(h3, h4) {
   color: var(--foreground);
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
 }
 .site-prose a {
   color: var(--foreground);
@@ -301,19 +363,20 @@
 }
 @media (width >= 40rem) {
   .site-prose h2 {
-    font-size: 2rem;
+    font-size: 1.75rem;
   }
 }
 
-/* A centred section head: title and description. */
-.section-head {
+/* A centred head: the page heads and the videos' head. */
+.section-head-center {
   margin-inline: auto;
   max-width: var(--fd-measure-wide);
   text-align: center;
 }
-.section-head
+.section-head-center
   > :is([data-slot="section-description"], [data-slot="typography-lead"]) {
-  margin-top: 1.25rem;
+  margin-top: 1rem;
+  text-wrap: balance;
 }
 
 @layer components {
@@ -335,137 +398,157 @@
 /* Typography: page and section titles at the brand sizes; leads and section
    descriptions at the lead size, with pretty line breaks. */
 [data-slot="typography-h1"] {
+  /* Long Dutch compounds break with a hyphen instead of widening the page
+     on phones; words under 12 letters stay whole. */
   hyphens: auto;
-  font-size: clamp(2.25rem, 1.2rem + 3.6vw, 3.625rem);
+  hyphenate-limit-chars: 12 5 5;
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 3rem);
   line-height: 1.08;
 }
 [data-slot="typography-h1"][data-size="lg"] {
-  /* The hero title has no long compounds; a break in "developer" reads
-     worse than a shorter line. */
+  /* A break in "developer" reads worse than a shorter line. */
   hyphens: manual;
-  font-size: clamp(2.5rem, 1.2rem + 4.4vw, 4rem);
-  line-height: 1;
+  font-size: clamp(1.875rem, 10vw - 0.375rem, 2.125rem);
+  line-height: 1.05;
 }
+/* Section titles 28 to 36px, one clear step below the hero's 56px; leads
+   18px and section descriptions 17px. */
 [data-slot="section-title"] {
-  font-size: clamp(2rem, 1.2rem + 2.5vw, 3rem);
-  line-height: 1.06;
+  font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.25rem);
+  line-height: 1.1;
 }
 :is([data-slot="typography-lead"], [data-slot="section-description"]) {
   color: var(--muted-foreground);
-  font-size: 1.1875rem;
-  line-height: 1.65;
+  font-size: 1.0625rem;
+  line-height: 1.6;
   text-wrap: pretty;
 }
 @media (width >= 40rem) {
-  :is([data-slot="typography-lead"], [data-slot="section-description"]) {
-    font-size: 1.25rem;
+  [data-slot="typography-h1"] {
+    hyphens: manual;
+  }
+  [data-slot="typography-h1"][data-size="lg"] {
+    font-size: clamp(2.25rem, 1.2rem + 3.6vw, 3.5rem);
+  }
+  [data-slot="typography-lead"] {
+    font-size: 1.125rem;
   }
 }
 
 /* Buttons: the registry Button with its own variants and sizes, with the
-   button radius. The default and outline variants are lifted faces (see
-   below). Their heights are 36, 40 and 44px (sm, default, lg) and 36 or
-   40px square (icon, icon-lg). */
+   button radius and 6px between its icon and words. */
 [data-slot="button"] {
+  gap: 0.375rem;
   border-radius: var(--fd-r-button);
 }
+/* The default and outline variants are glass faces: default is the
+   primary action, outline the white button. The app's buttons, shadcn's
+   nova sizes: 28, 32 and 36px high (sm, default, lg) with 14px words at
+   500, and 32 or 36px square (icon, icon-lg). */
 [data-slot="button"]:is([data-variant="default"], [data-variant="outline"]) {
   border: 0;
-  background: var(--fd-control-face);
+  background-color: var(--fd-control-face);
   color: var(--foreground);
+  font-size: var(--text-ui);
+  font-weight: 500;
   &[data-size="sm"] {
-    height: 2.25rem;
-    padding-inline: 1rem;
-    font-size: var(--text-sm);
+    height: 1.75rem;
+    padding-inline: 0.625rem;
     line-height: var(--text-sm--line-height);
   }
   &[data-size="default"] {
-    height: 2.5rem;
-    padding-inline: 1.125rem;
-    font-size: var(--text-ui);
+    height: 2rem;
+    padding-inline: 0.75rem;
     line-height: inherit;
   }
   &[data-size="lg"] {
-    height: 2.75rem;
-    padding-inline: 1.375rem;
-    font-size: var(--text-ui);
+    height: 2.25rem;
+    padding-inline: 1rem;
     line-height: inherit;
   }
   &[data-size="icon"] {
+    width: 2rem;
+    height: 2rem;
+  }
+  &[data-size="icon-lg"] {
     width: 2.25rem;
     height: 2.25rem;
   }
-  &[data-size="icon-lg"] {
-    width: 2.5rem;
+}
+/* Ghost buttons, the footer's links: flat, 40px on a phone for a thumb
+   and 32px from 40rem, in the text size and colour around them, filling
+   quietly on hover and keyboard focus. */
+[data-slot="button"][data-variant="ghost"] {
+  border: 0;
+  transition-property: color, background-color;
+  &[data-size="sm"] {
     height: 2.5rem;
+    padding-inline: 0.75rem;
+    color: inherit;
+    font: inherit;
+    @media (width >= 40rem) {
+      height: 2rem;
+    }
+  }
+  &:is(:hover, :focus-visible) {
+    background: var(--muted);
+    color: var(--foreground);
   }
 }
 
-/* Lifted faces: the default and outline buttons stand on the floor shadow
-   of a 3D block. They can be clicked, so their edge is 2px. Hover lifts the
-   face 1px and grows the shadow, active presses it back. A Button drawn as
-   a span inside a link, such as the play button of a video, lifts with its
-   link. :where() keeps the specificity at zero, so the colour rules below
-   win. */
-:where(
-  [data-slot="button"]:is([data-variant="default"], [data-variant="outline"])
+/* Glass faces stay in place, as the app's: hover and pressing darken the
+   face, never move it or change the shadow. The face is drawn once over
+   the whole box of a 1px transparent border, the rim and the fine edge as
+   shadows under the hairline one. A Button drawn as a span inside a link,
+   such as the play button of a video, turns primary with its link. */
+[data-slot="button"]:is([data-variant="default"], [data-variant="outline"]) {
+  --k-face: var(--fd-control-face);
+  --k-opacity: var(--fd-glass-opacity);
+  --k-rim: var(--fd-glass-rim);
+  --k-glass-edge: var(--fd-glass-edge);
+  --k-lift: var(--fd-glass-lift);
+  border: 1px solid transparent;
+  background: linear-gradient(
+      color-mix(in oklab, var(--k-face) var(--k-opacity), transparent) 0 0
+    )
+    border-box;
+  box-shadow: var(--k-rim), var(--k-glass-edge), var(--k-lift);
+  /* The registry's press nudge is undone. */
+  translate: none;
+  transition-property: background-color, color;
+  backdrop-filter: var(--fd-glass-blur);
+  &:is(:hover, :active) {
+    --k-face: var(--fd-control-face-press);
+  }
+  &[data-size="sm"] {
+    --k-lift: var(--fd-glass-lift-press);
+  }
+}
+:is(
+  [data-slot="button"][data-variant="default"],
+  a:is(:hover, :focus-visible) span[data-slot="button"][data-variant]
 ) {
-  --k-edge: var(--fd-control-edge);
-  --k-shade: var(--fd-block-shadow);
-  box-shadow:
-    inset 0 0 0 2px var(--k-edge),
-    0 2px 4px -2px var(--k-shade),
-    0 10px 20px -10px var(--k-shade);
-  transition:
-    translate var(--fd-duration-control) ease,
-    box-shadow var(--fd-duration-control) ease,
-    background-color var(--fd-duration-control) ease,
-    color var(--fd-duration-control) ease;
-  &:hover,
-  a:hover & {
-    translate: 0 -1px;
-    box-shadow:
-      inset 0 0 0 2px var(--k-edge),
-      0 3px 6px -2px var(--k-shade),
-      0 14px 26px -10px var(--k-shade);
-  }
-  &:active,
-  a:active & {
-    translate: 0 1px;
-    box-shadow:
-      inset 0 0 0 2px var(--k-edge),
-      0 1px 2px -1px var(--k-shade);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    translate: none !important;
-  }
-}
-
-/* Faces: an outline face has a 2px edge at 3:1 or better; the default
-   (primary) has none and a floor shadow tinted with the accent. A button
-   inside a link turns primary when the link is hovered or focused. */
-[data-slot="button"][data-variant="outline"]:hover {
-  --k-edge: var(--fd-control-edge-hover);
-}
-[data-slot="button"][data-variant="default"],
-a:is(:hover, :focus-visible) span[data-slot="button"][data-variant] {
-  --k-edge: transparent;
-  --k-shade: var(--fd-primary-shadow);
-  background: var(--primary);
+  --k-face: var(--primary);
+  --k-opacity: var(--fd-glass-primary-opacity);
+  --k-rim: var(--fd-glass-primary-rim);
+  --k-glass-edge: var(--fd-glass-primary-edge);
+  --k-lift: var(--fd-glass-primary-lift);
   color: var(--primary-foreground);
-}
-[data-slot="button"][data-variant="default"]:is(:hover, :active) {
-  background: var(--fd-primary-hover);
+  &:is(:hover, :active) {
+    --k-face: var(--fd-primary-hover);
+  }
 }
 
-/* The header takes the page colour. The logo is Sil's face in the avatar
-   shape. */
+/* The header takes the page colour and covers the page as it scrolls
+   beneath it. The logo is Sil's face, round as an avatar. */
 [data-slot="header"] {
   background: var(--background);
 }
 [data-slot="logo-image"] {
   width: 1.875rem;
   height: 1.875rem;
-  border-radius: var(--fd-r-avatar);
+  border-radius: 50%;
+  corner-shape: round;
   object-fit: cover;
+  box-shadow: var(--fd-avatar-shadow);
 }

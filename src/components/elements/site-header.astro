@@ -25,7 +25,6 @@ const { logo, button } = Astro.props
       <Button
         as="a"
         href={button.href}
-        size="sm"
         aria-current={Astro.url.pathname === button.href ? "page" : undefined}
       >
         {button.label}
