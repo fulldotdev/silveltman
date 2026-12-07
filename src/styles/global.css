@@ -7,6 +7,38 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Geist's fallbacks for Linux, which astro.config.ts names after Astro's own
+   for the other platforms. Sized in Chromium so the text of the home and
+   contact pages runs as wide as in Geist, with Geist's ascent and descent.
+   Liberation Sans and Arimo share Arial's metrics, so Arial measured them. */
+@font-face {
+  font-family: "Geist fallback: Liberation Sans";
+  src: local("Liberation Sans");
+  font-weight: 400 600;
+  size-adjust: 102.6165%;
+  ascent-override: 97.9375%;
+  descent-override: 28.7479%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist fallback: Arimo";
+  src: local("Arimo");
+  font-weight: 400 600;
+  size-adjust: 102.6165%;
+  ascent-override: 97.9375%;
+  descent-override: 28.7479%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist fallback: DejaVu Sans";
+  src: local("DejaVu Sans");
+  font-weight: 400 600;
+  size-adjust: 90.2765%;
+  ascent-override: 111.3247%;
+  descent-override: 32.6774%;
+  line-gap-override: 0%;
+}
+
 @theme inline {
   --font-heading: var(--font-sans);
   /* No monospace font: what `font-mono` sets is Geist too. */
@@ -433,6 +465,12 @@ main > [data-slot="section"]:nth-child(even of :not(script, style, template)) {
   [data-slot="typography-lead"] {
     font-size: 1.125rem;
   }
+}
+
+/* Video: a panel, as the portrait, without the registry's border. */
+[data-slot="video"] {
+  border: 0;
+  border-radius: var(--fd-r-panel);
 }
 
 /* Buttons: the registry Button with its own variants and sizes, with the

@@ -10,7 +10,8 @@ export default defineConfig({
   // analytics domain check all derive from it.
   site: "https://silveltman.nl",
   trailingSlash: "always",
-  build: { format: "directory" },
+  // The stylesheet in each page, so it does not hold up the first paint.
+  build: { format: "directory", inlineStylesheets: "always" },
   devToolbar: { enabled: false },
   // Each locale has its own pages folder and globals file. The default
   // locale lives at the root; others under /<locale>/. Pages are independent
@@ -35,6 +36,16 @@ export default defineConfig({
       name: "Geist",
       cssVariable: "--font-sans",
       featureSettings: '"ss02" 1, "ss03" 1, "ss06" 1, "ss08" 1',
+      // Fallbacks sized to Geist, so lines barely move when Geist swaps in:
+      // Astro's for macOS, Windows, Android and iOS (its list for system-ui),
+      // then global.css's for Linux. Not font-display optional: that kept the
+      // system font on a first visit, as the inlined stylesheet paints first.
+      fallbacks: [
+        "Geist fallback: Liberation Sans",
+        "Geist fallback: Arimo",
+        "Geist fallback: DejaVu Sans",
+        "system-ui",
+      ],
       options: {
         variants: [
           {
@@ -74,6 +85,9 @@ export default defineConfig({
     checkBuild(),
   ],
   vite: {
+    // Scripts as files, never inline, for the Content-Security-Policy in
+    // netlify.toml.
+    build: { assetsInlineLimit: 0 },
     plugins: [tailwindcss(), netlifyDev({ edgeFunctions: { enabled: false } })],
   },
 })

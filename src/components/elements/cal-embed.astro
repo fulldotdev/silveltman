@@ -59,16 +59,25 @@ const calLink = new URL(url).pathname.replace(/^\/|\/$/g, "")
   />
 </div>
 
-<script is:inline>
+<script>
+  // A bundled script, not an inline one, so the Content-Security-Policy in
+  // netlify.toml allows scripts only from this site and Cal.com.
+  type CalApi = ((...args: unknown[]) => void) & {
+    q?: unknown[][]
+    ns?: Record<string, CalApi>
+    loaded?: boolean
+  }
+  const calWindow = window as unknown as Window & { Cal?: CalApi }
+
   // The loader of Cal.com's Embed Snippet Generator
   // (cal.com/help/embedding/adding-embed), with rest parameters.
-  ;(function (C, A, L) {
-    const p = (a, ar) => a.q.push(ar)
+  ;((C, A, L) => {
+    const p = (a: CalApi, ar: unknown[]) => a.q?.push(ar)
     const d = C.document
     C.Cal =
       C.Cal ||
-      function (...ar) {
-        const cal = C.Cal
+      ((...ar: unknown[]) => {
+        const cal = C.Cal as CalApi
         if (!cal.loaded) {
           cal.ns = {}
           cal.q = cal.q || []
@@ -76,63 +85,67 @@ const calLink = new URL(url).pathname.replace(/^\/|\/$/g, "")
           cal.loaded = true
         }
         if (ar[0] === L) {
-          const api = (...args) => p(api, args)
+          const api = ((...args: unknown[]) => p(api, args)) as CalApi
           const namespace = ar[1]
           api.q = api.q || []
           if (typeof namespace === "string") {
-            cal.ns[namespace] = cal.ns[namespace] || api
-            p(cal.ns[namespace], ar)
+            const ns = (cal.ns ??= {})
+            ns[namespace] = ns[namespace] || api
+            p(ns[namespace], ar)
             p(cal, ["initNamespace", namespace])
           } else p(cal, ar)
           return
         }
         p(cal, ar)
-      }
-  })(window, "https://app.cal.com/embed/embed.js", "init")
+      })
+  })(calWindow, "https://app.cal.com/embed/embed.js", "init")
+  const Cal = calWindow.Cal as CalApi
 
-  const box = document.querySelector("[data-cal-embed]")
-  const setState = (state) => (box.dataset.state = state)
-  setState("loading")
+  const box = document.querySelector<HTMLElement>("[data-cal-embed]")
+  if (box) {
+    const setState = (state: string) => (box.dataset.state = state)
+    setState("loading")
 
-  Cal("init", { origin: "https://app.cal.com" })
-  document
-    .querySelector('script[src="https://app.cal.com/embed/embed.js"]')
-    .addEventListener("error", () => setState("failed"))
-  new MutationObserver((_, observer) => {
-    const iframe = box.querySelector("iframe")
-    if (!iframe) return
-    iframe.setAttribute("scrolling", "no")
-    observer.disconnect()
-  }).observe(box, { childList: true, subtree: true })
-  Cal("inline", {
-    elementOrSelector: box,
-    calLink: box.dataset.calEmbed,
-    config: {
-      layout: "month_view",
-      "cal.embed.pageType": "user.event.booking.slots",
-      // The skeleton's theme. Without it, the skeleton follows the visitor's
-      // system and turns dark beside the light booking.
-      theme: "light",
-    },
-  })
-  Cal("ui", { theme: "light", layout: "month_view" })
+    Cal("init", { origin: "https://app.cal.com" })
+    document
+      .querySelector('script[src="https://app.cal.com/embed/embed.js"]')
+      ?.addEventListener("error", () => setState("failed"))
+    new MutationObserver((_, observer) => {
+      const iframe = box.querySelector("iframe")
+      if (!iframe) return
+      iframe.setAttribute("scrolling", "no")
+      observer.disconnect()
+    }).observe(box, { childList: true, subtree: true })
+    Cal("inline", {
+      elementOrSelector: box,
+      calLink: box.dataset.calEmbed,
+      config: {
+        layout: "month_view",
+        "cal.embed.pageType": "user.event.booking.slots",
+        // The skeleton's theme. Without it, the skeleton follows the
+        // visitor's system and turns dark beside the light booking.
+        theme: "light",
+      },
+    })
+    Cal("ui", { theme: "light", layout: "month_view" })
 
-  // Cal.com shows its frame at linkReady. When Cal.com fails, or the frame is
-  // not there after 10 seconds, the link shows instead. Only a slow frame
-  // still takes over: Cal.com keeps a failed one hidden.
-  let calFailed = false
-  Cal("on", {
-    action: "linkReady",
-    callback: () => calFailed || setState("ready"),
-  })
-  Cal("on", {
-    action: "linkFailed",
-    callback: () => {
-      calFailed = true
-      setState("failed")
-    },
-  })
-  setTimeout(() => {
-    if (box.dataset.state === "loading") setState("failed")
-  }, 10000)
+    // Cal.com shows its frame at linkReady. When Cal.com fails, or the frame
+    // is not there after 10 seconds, the link shows instead. Only a slow
+    // frame still takes over: Cal.com keeps a failed one hidden.
+    let calFailed = false
+    Cal("on", {
+      action: "linkReady",
+      callback: () => calFailed || setState("ready"),
+    })
+    Cal("on", {
+      action: "linkFailed",
+      callback: () => {
+        calFailed = true
+        setState("failed")
+      },
+    })
+    setTimeout(() => {
+      if (box.dataset.state === "loading") setState("failed")
+    }, 10000)
+  }
 </script>

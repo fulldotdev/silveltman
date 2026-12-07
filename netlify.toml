@@ -45,8 +45,11 @@ for = "/*"
 [headers.values]
 X-Content-Type-Options = "nosniff"
 Referrer-Policy = "strict-origin-when-cross-origin"
+Cross-Origin-Opener-Policy = "same-origin"
 # The Fulldev CMS shows the site beside its assistant, so it may frame it.
-Content-Security-Policy = "frame-ancestors 'self' https://cms.full.dev https://app.full.dev"
+# Scripts come only from the site's own files and Cal.com's embed, never
+# inline: astro.config.ts keeps Astro's scripts out of the pages.
+Content-Security-Policy = "frame-ancestors 'self' https://cms.full.dev https://app.full.dev; script-src 'self' https://app.cal.com; object-src 'none'; base-uri 'self'"
 
 [[headers]]
 for = "/_astro/*"
