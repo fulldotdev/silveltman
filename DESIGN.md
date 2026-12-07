@@ -18,7 +18,7 @@ How silveltman.nl looks and reads. Follow it for every section, component or cop
 ## The page
 
 - Hero: centred title, lead and two actions (contact, the videos), with the studio portrait below it at 20rem wide, 4:5.
-- Videos: every Short and every reel that is only on Instagram, newest first, as 9:16 frames with a play button and the title below; four per row from `lg`, three from `sm`, two on phones, with a centred last row. A click on a Short swaps the frame for YouTube's player; a reel opens on Instagram.
+- Videos: every Short and every reel that is only on Instagram, newest first, as 9:16 frames with a play button in the centre and the title below; four per row from `lg`, three from `sm`, two on phones, with a centred last row. A Short is the registry `Video` with its frame as poster, so a click swaps the frame for YouTube's player; a reel opens on Instagram.
 - Footer: the dark end, centred, as above.
 - `/contact/`: a centred head, the contact buttons, then the Cal.com booking inline (`cal-embed.astro`, as on full.dev's contact page), at most 896px wide, without a box or a heading of its own: Cal.com shows the meeting itself. It loads the way Cal.com does: Cal.com's own skeleton at once in the space the booking takes, then the calendar with the times sliding in (owner decision, 12 October 2026). A spinner shows only until that skeleton is there. From 809px wide the footer stays put; narrower, the booking grows below the fold. The frame never shows a scrollbar, also not while Cal.com moves. A direct link to the calendar shows when Cal.com fails or is blocked.
 - `/meeting/`: Cal.com's own booking page in a frame across the viewport, without header and footer, as full.dev/meeting/.
@@ -34,7 +34,7 @@ How silveltman.nl looks and reads. Follow it for every section, component or cop
 
 ## Library gaps
 
-- The registry `Video` embeds YouTube's player at load. Fourteen players would load YouTube on every visit, so `video-tile.astro` shows the frame and loads the player on click, from youtube-nocookie.com.
+- The registry `Video` plays only YouTube, so `video-tile.astro` links a reel's frame to Instagram itself. Its border gives way to the panel's radius in `global.css`.
 - Simple Icons and Lucide have no LinkedIn logo, so `site-footer.astro` draws it inline.
 - The registry header and footer blocks have navigation and page columns this site does not need, so `site-header.astro` and `site-footer.astro` are the site's own.
 - The registry `header` item installs `sheet` and `dialog` for its mobile menu. This header has no menu, so remove both, and `@data-slot/dialog`, after `update-site.mjs` adds them back.

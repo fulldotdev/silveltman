@@ -435,6 +435,12 @@ main > [data-slot="section"]:nth-child(even of :not(script, style, template)) {
   }
 }
 
+/* Video: a panel, as the portrait, without the registry's border. */
+[data-slot="video"] {
+  border: 0;
+  border-radius: var(--fd-r-panel);
+}
+
 /* Buttons: the registry Button with its own variants and sizes, with the
    button radius and 6px between its icon and words. */
 [data-slot="button"] {
