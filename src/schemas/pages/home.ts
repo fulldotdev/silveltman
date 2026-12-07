@@ -20,12 +20,14 @@ export const homeSchema = (ctx: SchemaContext) =>
         title: z.string(),
         description: z.string(),
         button: linkSchema,
-        // YouTube Shorts and Instagram reels, newest first. The thumbnail is
-        // the video's own frame.
+        // YouTube Shorts and Instagram reels, newest first. The date is the
+        // day it was first posted and the thumbnail the video's own frame;
+        // both go to search engines as the video's structured data.
         items: z
           .object({
             title: z.string(),
             href: z.url(),
+            date: z.coerce.date(),
             thumbnail: ctx.image(),
           })
           .array(),
