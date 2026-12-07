@@ -36,10 +36,11 @@ export default defineConfig({
       name: "Geist",
       cssVariable: "--font-sans",
       featureSettings: '"ss02" 1, "ss03" 1, "ss06" 1, "ss08" 1',
-      // Preloaded, so it is nearly always there for the first paint. When it
-      // is not, the page keeps the system font instead of shifting its lines
-      // when Geist arrives, on platforms without a fallback sized to it.
-      display: "optional",
+      // Fallbacks sized to Geist from the system fonts of macOS, Windows,
+      // Android and iOS (Astro's list for system-ui), so lines barely move
+      // when Geist swaps in. Not font-display optional: that kept the system
+      // font on a first visit, as the inlined stylesheet paints first.
+      fallbacks: ["system-ui"],
       options: {
         variants: [
           {
