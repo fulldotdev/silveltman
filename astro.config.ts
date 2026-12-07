@@ -36,11 +36,16 @@ export default defineConfig({
       name: "Geist",
       cssVariable: "--font-sans",
       featureSettings: '"ss02" 1, "ss03" 1, "ss06" 1, "ss08" 1',
-      // Fallbacks sized to Geist from the system fonts of macOS, Windows,
-      // Android and iOS (Astro's list for system-ui), so lines barely move
-      // when Geist swaps in. Not font-display optional: that kept the system
-      // font on a first visit, as the inlined stylesheet paints first.
-      fallbacks: ["system-ui"],
+      // Fallbacks sized to Geist, so lines barely move when Geist swaps in:
+      // Astro's for macOS, Windows, Android and iOS (its list for system-ui),
+      // then global.css's for Linux. Not font-display optional: that kept the
+      // system font on a first visit, as the inlined stylesheet paints first.
+      fallbacks: [
+        "Geist fallback: Liberation Sans",
+        "Geist fallback: Arimo",
+        "Geist fallback: DejaVu Sans",
+        "system-ui",
+      ],
       options: {
         variants: [
           {

@@ -3,7 +3,11 @@ import type { ContactSchema } from "@/schemas/pages/contact"
 import Base from "@/layouts/base.astro"
 import { Button } from "@/components/ui/button"
 import { Icon } from "@/components/ui/icon"
-import { Section, SectionContainer } from "@/components/ui/section"
+import {
+  Section,
+  SectionContainer,
+  SectionTitle,
+} from "@/components/ui/section"
 import { TypographyH1, TypographyLead } from "@/components/ui/typography"
 import CalEmbed from "@/components/elements/cal-embed.astro"
 
@@ -12,7 +16,8 @@ type Props = {
 }
 
 const { page } = Astro.props
-const { options, booking } = page
+const { options, booking, details } = page
+const isExternal = (href: string) => href.startsWith("http")
 ---
 
 <Base page={page}>
@@ -28,8 +33,8 @@ const { options, booking } = page
             <Button
               as="a"
               href={option.href}
-              target={option.href.startsWith("http") ? "_blank" : undefined}
-              rel={option.href.startsWith("http") ? "noreferrer" : undefined}
+              target={isExternal(option.href) ? "_blank" : undefined}
+              rel={isExternal(option.href) ? "noreferrer" : undefined}
               variant="outline"
               size="lg"
             >
@@ -45,6 +50,31 @@ const { options, booking } = page
         loadingLabel={booking.loadingLabel}
         class="mt-14"
       />
+    </SectionContainer>
+  </Section>
+  <Section>
+    <SectionContainer class="flex flex-col">
+      <div class="section-head-center">
+        <SectionTitle>{details.title}</SectionTitle>
+      </div>
+      <ul class="mt-12 grid gap-10 text-center sm:grid-cols-3 sm:gap-8">
+        {details.items.map((item) => (
+          <li class="flex flex-col items-center gap-2">
+            <h3 class="font-semibold text-balance">{item.title}</h3>
+            <p class="text-muted-foreground text-pretty">{item.description}</p>
+            {item.link && (
+              <a
+                href={item.link.href}
+                target={isExternal(item.link.href) ? "_blank" : undefined}
+                rel={isExternal(item.link.href) ? "noreferrer" : undefined}
+                class="mt-1 font-medium underline underline-offset-4"
+              >
+                {item.link.label}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
     </SectionContainer>
   </Section>
   <link
