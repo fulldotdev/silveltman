@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "fix": "knip --fix && vp install --lockfile-only && node scripts/images.ts && eslint . --fix && oxfmt",
-    "check": "oxfmt --check && astro sync && oxlint && eslint . --max-warnings 0 && knip && node scripts/images.ts --check && tsc --noEmit --noCheck && astro check --minimumFailingSeverity hint",
+    "fix": "knip --fix && vp install --lockfile-only && node scripts/images.ts && astro sync && eslint . --fix && vp check --fix",
+    "check": "astro sync && vp check && eslint . --max-warnings 0 && knip && node scripts/images.ts --check && tsc --noEmit --noCheck && astro check --minimumFailingSeverity hint",
     "images": "node scripts/images.ts",
     "ui:add": "shadcn add",
     "a11y": "vp run build && playwright install chromium --only-shell && node scripts/a11y.mjs"
@@ -29,12 +29,10 @@
     "eslint-plugin-astro": "^3.2.1",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "knip": "^6.39.0",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
-    "oxlint-tsgolint": "7.0.2009",
     "playwright": "1.64.0",
     "schema-dts": "^2.0.0",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vite-plus": "catalog:"
   },
   "dependencies": {
     "@lexingtonthemes/seo": "^0.4.0",
