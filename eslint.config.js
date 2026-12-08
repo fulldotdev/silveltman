@@ -6,7 +6,7 @@ import site from "./eslint.site.js"
 
 // ESLint lints the markup of .astro files, which Oxlint cannot read: the
 // Astro and accessibility rules of eslint-plugin-astro and the design rules
-// of DESIGN.md. Oxlint lints all code, see .oxlintrc.jsonc. fulldotdev/ui
+// of DESIGN.md. Vite+ lints all code, see vite.config.ts. fulldotdev/ui
 // uses the same configs, so installed Fulldev UI copies pass them unchanged.
 // The template owns this file; the site's own exceptions are in
 // eslint.site.js, appended last.

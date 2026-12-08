@@ -7,7 +7,7 @@ Sil Veltman's personal one-page site, a static, content-driven Astro site built 
 Run scripts with `vp run <script>`; Netlify runs them with pnpm.
 
 - `dev` serves the site with the redirects and headers of `netlify.toml`; those of `src/content/redirects.json` apply from `build` on.
-- `fix` fixes formatting and lint; run it before you commit. `check`: formatting, types, lint, knip and the source image check, read-only.
+- `fix` fixes formatting and lint; run it before you commit. `check`, read-only: Vite+ checks the formatting and lint of all code (`vite.config.ts`), ESLint the `.astro` markup (`eslint.config.js`), then knip, the source image check, `tsc` `tsconfig.json` and `astro check` the types.
 - `build` compiles to `dist`, then checks its redirects and runs `fulldev-check`: static HTML, links, SEO and sitemap checks. There are no tests: the site's logic is its build, which checks itself.
 - `images` converts source photos in `src` to the standard below and updates their references. Run it after adding photos.
 - `a11y` builds and scans every page with axe in headless Chromium.
