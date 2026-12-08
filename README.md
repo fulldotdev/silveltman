@@ -6,7 +6,7 @@ The personal website of Sil Veltman at [silveltman.nl](https://silveltman.nl): a
 
 ```sh
 vp run dev        # local server
-vp run check      # format, types, ESLint, knip, photos
+vp run check      # Oxfmt, Oxlint, ESLint, knip, photos, types
 vp run build      # build, then check redirects, HTML, links and SEO
 vp run fix        # format and lint fixes, before a commit
 vp run a11y       # build and scan every page with axe

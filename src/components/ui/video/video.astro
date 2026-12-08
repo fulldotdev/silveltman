@@ -50,7 +50,7 @@ const getEmbedSrc = (value?: string) => {
 const embedSrc = getEmbedSrc(src)
 const isShort = src?.includes("/shorts/")
 const frameClass = cn(
-  "rounded-lg border bg-muted w-full",
+  "w-full rounded-lg border bg-muted",
   isShort ? "aspect-9/16 max-w-xs" : "aspect-video",
   className
 )

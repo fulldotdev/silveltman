@@ -1,17 +1,9 @@
 // This site's lint exceptions, appended last to eslint.config.js. The site
 // owns this file: give each exception its file and reason, and record it in
 // DESIGN.md too. Options set here replace the template's for that file, so
-// repeat what the rule allows there.
-const restyle = (allow) => [
-  "error",
-  {
-    allow: ["layout", "spacing", ...allow],
-    message:
-      '"{{className}}" is not allowed on <{{component}}>: Fulldev UI components get layout and spacing classes only. Use a variant or size, or fix the item in fulldotdev/ui.',
-  },
-]
-
-export default [
+// repeat what the rule allows there; noRestyle() adds classes to what
+// shadcn/no-restyle allows.
+export default ({ noRestyle }) => [
   {
     // Cal.com stacks the booking up to a 768px frame, about 85vw + 50rem
     // high, and the space is held until the frame shows. The spinner takes
@@ -22,7 +14,7 @@ export default [
         "error",
         { allow: ["data-[state=loading]:min-h-[calc(85vw+50rem)]"] },
       ],
-      "shadcn/no-restyle": restyle(["text-muted-foreground"]),
+      "shadcn/no-restyle": noRestyle(["text-muted-foreground"]),
     },
   },
   {
@@ -51,7 +43,7 @@ export default [
         "error",
         { allow: ["max-w-[calc(var(--fd-measure)+2*var(--gutter))]"] },
       ],
-      "shadcn/no-restyle": restyle(["site-prose"]),
+      "shadcn/no-restyle": noRestyle(["site-prose"]),
     },
   },
 ]

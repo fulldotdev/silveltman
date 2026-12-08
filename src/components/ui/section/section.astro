@@ -6,18 +6,21 @@ import { cn } from "@/lib/utils"
 
 type Props = HTMLAttributes<"section"> & VariantProps<typeof variants>
 
-const variants = cva("gap-16 py-[var(--section-padding,--spacing(16))] relative flex scroll-mt-12 flex-col", {
-  variants: {
-    variant: {
-      default: "w-full bg-background",
-      floating:
-        "my-16 rounded-xl border bg-background shadow-md mx-auto w-[calc(100%-2*var(--gutter,--spacing(4)))] max-w-[calc(var(--container,var(--container-7xl))-2*var(--gutter,--spacing(4)))] overflow-hidden",
+const variants = cva(
+  "relative flex scroll-mt-12 flex-col gap-16 py-[var(--section-padding,--spacing(16))]",
+  {
+    variants: {
+      variant: {
+        default: "w-full bg-background",
+        floating:
+          "mx-auto my-16 w-[calc(100%-2*var(--gutter,--spacing(4)))] max-w-[calc(var(--container,var(--container-7xl))-2*var(--gutter,--spacing(4)))] overflow-hidden rounded-xl border bg-background shadow-md",
+      },
     },
-  },
-  defaultVariants: {
-    variant: "default",
-  },
-})
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+)
 
 const {
   class: className,
