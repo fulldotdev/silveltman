@@ -6,12 +6,12 @@ import { cn } from "@/lib/utils"
 
 type Props = HTMLAttributes<"header"> & VariantProps<typeof variants>
 
-const variants = cva("py-2 relative z-50 flex w-full items-center gap-4", {
+const variants = cva("relative z-50 flex w-full items-center gap-4 py-2", {
   variants: {
     variant: {
       default: "",
       floating:
-        "my-2 rounded-lg border bg-background shadow-sm mx-auto w-[calc(100%-2*var(--gutter,--spacing(4)))] max-w-[calc(var(--container,var(--container-7xl))-2*var(--gutter,--spacing(4)))] overflow-hidden",
+        "mx-auto my-2 w-[calc(100%-2*var(--gutter,--spacing(4)))] max-w-[calc(var(--container,var(--container-7xl))-2*var(--gutter,--spacing(4)))] overflow-hidden rounded-lg border bg-background shadow-sm",
     },
   },
   defaultVariants: {

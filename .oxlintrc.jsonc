@@ -1,0 +1,78 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // Oxlint lints all code, also the frontmatter and scripts of .astro files;
+  // ESLint lints their markup, see eslint.config.js. Its type-aware rules
+  // skip .astro files, so promises in .astro frontmatter go unchecked.
+  "options": {
+    "typeAware": true,
+    "denyWarnings": true,
+    "reportUnusedDisableDirectives": "error",
+    // eslint-disable comments are for the ESLint rules on .astro markup.
+    "respectEslintDisableDirectives": false,
+  },
+  "plugins": ["typescript", "unicorn", "oxc"],
+  "env": { "browser": true, "node": true },
+  "categories": { "correctness": "error" },
+  "rules": {
+    "typescript/no-floating-promises": [
+      "error",
+      {
+        // node:test runs top-level tests itself.
+        "allowForKnownSafeCalls": [
+          { "from": "package", "package": "node:test", "name": ["test"] },
+        ],
+      },
+    ],
+    "typescript/no-misused-promises": "error",
+  },
+  "overrides": [
+    {
+      // Node runs the scripts without Astro's @/ alias resolver, so only
+      // src uses it.
+      "files": ["src/**"],
+      "rules": {
+        // A site installs whole components, so tools such as knip can only tell
+        // which ones it uses when components import each other through index.ts.
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/components/ui/[^/]+/",
+                "message": "Import another component through its index, and a file of the same component with ./",
+              },
+              {
+                "regex": "(^|/)\\.\\./",
+                "message": "Import through @/ instead of ../, and another component through its index",
+              },
+            ],
+          },
+        ],
+      },
+    },
+    {
+      "files": ["src/components/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/components/ui/[^/]+/",
+                "message": "Import another component through its index, and a file of the same component with ./",
+              },
+              {
+                "regex": "(^|/)\\.\\./",
+                "message": "Import through @/ instead of ../, and another component through its index",
+              },
+              {
+                "regex": "^(astro:content|@/content\\.config|@/lib/content|@/schemas/)",
+                "message": "Layouts load content and translations. Components receive plain props.",
+              },
+            ],
+          },
+        ],
+      },
+    },
+  ],
+}

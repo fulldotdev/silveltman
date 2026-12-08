@@ -17,7 +17,11 @@ const sizeClass =
 <h4
   data-slot="typography-h4"
   data-size={size}
-  class={cn("font-semibold tracking-tight font-heading scroll-m-20", sizeClass, className)}
+  class={cn(
+    "scroll-m-20 font-heading font-semibold tracking-tight",
+    sizeClass,
+    className
+  )}
   {...props}
 >
   <slot />

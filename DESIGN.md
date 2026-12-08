@@ -26,7 +26,7 @@ How silveltman.nl looks and reads. Follow it for every section, component or cop
 
 ## Lint
 
-`vp run check` runs the template's `@shadcn/lint` rules on site code, outside `src/components/ui`: theme colours and scale values only, classes instead of style attributes, static class strings, and only layout and spacing classes on Fulldev UI components. Each exception is also in `eslint.site.js`, with its file and reason:
+`vp run check` runs the template's `@shadcn/lint` rules on the `.astro` files of site code, outside `src/components/ui`: theme colours and scale values only, classes instead of style attributes, static class strings, and only layout and spacing classes on Fulldev UI components. Each exception is also in `eslint.site.js`, with its file and reason:
 
 - `cal-embed.astro`: `min-h-[calc(85vw+50rem)]` while the booking loads, the height Cal.com stacks it to up to a 768px frame; and `text-muted-foreground` on `Spinner`, which has no colour variant.
 - `home.astro`: the video widths, a share of the row less the gaps (two, three or four per row), so the last row can be centred.

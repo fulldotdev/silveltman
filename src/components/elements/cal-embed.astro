@@ -54,7 +54,7 @@ const calLink = new URL(url).pathname.replace(/^\/|\/$/g, "")
     {linkLabel}
   </a>
   <Spinner
-    class="text-muted-foreground absolute inset-x-0 top-24 mx-auto hidden size-6 group-data-[state=loading]:block group-has-[cal-inline]:hidden!"
+    class="absolute inset-x-0 top-24 mx-auto hidden size-6 text-muted-foreground group-has-[cal-inline]:hidden! group-data-[state=loading]:block"
     aria-label={loadingLabel}
   />
 </div>

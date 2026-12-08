@@ -61,7 +61,7 @@ const isExternal = (href: string) => href.startsWith("http")
         {details.items.map((item) => (
           <li class="flex flex-col items-center gap-2">
             <h3 class="font-semibold text-balance">{item.title}</h3>
-            <p class="text-muted-foreground text-pretty">{item.description}</p>
+            <p class="text-pretty text-muted-foreground">{item.description}</p>
             {item.link && (
               <a
                 href={item.link.href}
