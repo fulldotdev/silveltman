@@ -44,13 +44,20 @@ const anyRules =
   /\b(no-explicit-any|ban-ts-comment|no-restricted-properties|no-restricted-syntax|no-any-comments)\b/
 
 // Why a comment switches TypeScript off, if it does: a @ts- directive, any in
-// a JSDoc type, or a disable comment for the any rules or for all rules.
+// a JSDoc type with or without braces, or a disable comment for the any rules
+// or for all rules.
 // Oxlint checks none of these in .js files, .astro markup and scripts, or its
 // own disable comments.
 function anyComment(text) {
   if (/@ts-(ignore|expect-error|nocheck)\b/.test(text))
     return "Fix the type instead of switching TypeScript off."
-  if (text.startsWith("*") && /\bany\b/.test(jsdocTypes(text)))
+  if (
+    text.startsWith("*") &&
+    (/\bany\b/.test(jsdocTypes(text)) ||
+      /@(?:type|param|returns?|typedef|property|prop|arg|argument|satisfies|this)\s+any\b/.test(
+        text
+      ))
+  )
     return "Use a real type instead of any."
   const disable =
     /^\s*(?:oxlint|eslint)-disable(?:-next-line|-line)?(.*)$/s.exec(text)
@@ -70,6 +77,27 @@ const noAnyComments = {
           const message = anyComment(comment.value)
           if (message) context.report({ loc: comment.loc, message })
         }
+      },
+    }
+  },
+}
+
+// Astro.props is any unless the component declares its Props.
+const typedAstroProps = {
+  meta: { type: "problem", schema: [] },
+  create(context) {
+    const text = context.sourceCode.text
+    if (
+      !text.includes("Astro.props") ||
+      /\b(interface|type) Props\b/.test(text)
+    )
+      return {}
+    return {
+      Program(node) {
+        context.report({
+          node,
+          message: "Declare Props: Astro.props is any without it.",
+        })
       },
     }
   },
@@ -112,8 +140,19 @@ export default defineConfig([
   {
     // **/*.astro/* are the <script> tags of .astro files.
     files: ["**/*.{astro,js,mjs,cjs,ts,tsx,mts,cts}", "**/*.astro/*.{js,ts}"],
-    plugins: { local: { rules: { "no-any-comments": noAnyComments } } },
+    plugins: {
+      local: {
+        rules: {
+          "no-any-comments": noAnyComments,
+          "typed-astro-props": typedAstroProps,
+        },
+      },
+    },
     rules: { "local/no-any-comments": "error" },
+  },
+  {
+    files: ["**/*.astro"],
+    rules: { "local/typed-astro-props": "error" },
   },
   {
     // Design rules from @shadcn/lint for site code: theme colours and scale
