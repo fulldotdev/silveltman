@@ -101,8 +101,19 @@ export default defineConfig({
         },
       ],
       "typescript/no-misused-promises": "error",
+      // Fix the type instead of switching TypeScript off.
+      "typescript/no-explicit-any": "error",
+      "typescript/ban-ts-comment": [
+        "error",
+        { "ts-expect-error": true, "ts-ignore": true, "ts-nocheck": true },
+      ],
     },
     overrides: [
+      {
+        // TypeScript checks undefined names in .ts; ESLint did so for .js.
+        files: ["**/*.{js,mjs}"],
+        rules: { "no-undef": "error" },
+      },
       {
         files: ["src/**"],
         rules: {

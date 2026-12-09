@@ -26,11 +26,29 @@ function noRestyle(extra = []) {
   ]
 }
 
+// Oxlint cannot read .astro markup, so ESLint keeps any out of it.
+const noAny = {
+  selector: "TSAnyKeyword",
+  message: "Use a real type instead of any.",
+}
+
 export default defineConfig([
   globalIgnores(["dist", ".astro", ".netlify", ".dev"]),
   { linterOptions: { reportUnusedDisableDirectives: "error" } },
   ...astro.configs.recommended,
   ...astro.configs["jsx-a11y-recommended"],
+  {
+    // Oxlint cannot read .astro markup, so ESLint keeps any and TypeScript
+    // suppression comments out of it; see noAny.
+    files: ["**/*.astro"],
+    rules: {
+      "no-restricted-syntax": ["error", noAny],
+      "no-warning-comments": [
+        "error",
+        { terms: ["@ts-ignore", "@ts-expect-error", "@ts-nocheck"] },
+      ],
+    },
+  },
   {
     // Design rules from @shadcn/lint for site code: theme colours and scale
     // values only, styles as classes, and Fulldev UI components get only
@@ -53,8 +71,11 @@ export default defineConfig([
       "shadcn/no-arbitrary-values": "error",
       // shadcn/no-inline-styles reads style objects and <style> elements,
       // but not a plain string style attribute.
+      // A later no-restricted-syntax replaces the earlier one, so it repeats
+      // noAny.
       "no-restricted-syntax": [
         "error",
+        noAny,
         {
           selector: 'JSXAttribute[name.name="style"][value.type="Literal"]',
           message:
