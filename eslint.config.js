@@ -39,6 +39,32 @@ function jsdocTypes(text) {
   return types
 }
 
+// The types after JSDoc tags without braces, such as @type Array<any>: each
+// up to the first space outside brackets that no operator continues, such as
+// the space before a parameter's name and description.
+function unbracedTypes(text) {
+  const tag =
+    /@(?:type|param|returns?|typedef|property|prop|arg|argument|satisfies|this)\s+(?=[^\s{])/g
+  let types = ""
+  for (const match of text.matchAll(tag)) {
+    let depth = 0
+    let type = ""
+    for (const char of text.slice(match.index + match[0].length)) {
+      const closes = ">)]}".includes(char) && !type.endsWith("=")
+      if (depth === 0 && closes) break
+      if (depth === 0 && /\s/.test(char) && !/(?:[|&,:]|=>)\s*$/.test(type)) {
+        const rest = text.slice(match.index + match[0].length + type.length)
+        if (!/^[\s*]*(?:[|&]|=>)/.test(rest)) break
+      }
+      if ("<([{".includes(char)) depth++
+      if (closes) depth--
+      type += char
+    }
+    types += `${type} `
+  }
+  return types
+}
+
 // The rules that keep any out, which no disable comment may switch off.
 const anyRules =
   /\b(no-explicit-any|ban-ts-comment|no-restricted-properties|no-restricted-syntax|no-any-comments)\b/
@@ -53,10 +79,7 @@ function anyComment(text) {
     return "Fix the type instead of switching TypeScript off."
   if (
     text.startsWith("*") &&
-    (/\bany\b/.test(jsdocTypes(text)) ||
-      /@(?:type|param|returns?|typedef|property|prop|arg|argument|satisfies|this)\s+any\b/.test(
-        text
-      ))
+    /\bany\b/.test(jsdocTypes(text) + unbracedTypes(text))
   )
     return "Use a real type instead of any."
   const disable =
@@ -82,22 +105,41 @@ const noAnyComments = {
   },
 }
 
-// Astro.props is any unless the component declares its Props.
+// Astro.props is any unless the component declares or imports its Props. Any
+// use of Astro besides reading another property by name, such as Astro.url,
+// can read props: Astro["props"], const { props } = Astro, or f(Astro).
 const typedAstroProps = {
   meta: { type: "problem", schema: [] },
   create(context) {
-    const text = context.sourceCode.text
-    if (
-      !text.includes("Astro.props") ||
-      /\b(interface|type) Props\b/.test(text)
-    )
-      return {}
+    let hasProps = false
+    const declaresProps = () => {
+      hasProps = true
+    }
     return {
-      Program(node) {
-        context.report({
-          node,
-          message: "Declare Props: Astro.props is any without it.",
-        })
+      ":matches(Program, ExportNamedDeclaration) > :matches(TSInterfaceDeclaration, TSTypeAliasDeclaration)[id.name='Props']":
+        declaresProps,
+      "ImportSpecifier[local.name='Props']": declaresProps,
+      "Program:exit"() {
+        if (hasProps) return
+        const { globalScope } = context.sourceCode.scopeManager
+        const references =
+          globalScope.set.get("Astro")?.references ??
+          globalScope.through.filter((r) => r.identifier.name === "Astro")
+        for (const identifier of new Set(references.map((r) => r.identifier))) {
+          const { parent } = identifier
+          const property =
+            (parent.type === "MemberExpression" && !parent.computed) ||
+            parent.type === "JSXMemberExpression"
+              ? parent.property
+              : parent.type === "TSQualifiedName"
+                ? parent.right
+                : undefined
+          if (property && property.name !== "props") continue
+          context.report({
+            node: identifier,
+            message: "Declare Props: Astro.props is any without it.",
+          })
+        }
       },
     }
   },
