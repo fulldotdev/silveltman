@@ -16,7 +16,7 @@ import { TypographyH1, TypographyLead } from "@/components/ui/typography"
 import VideoTile from "@/components/elements/video-tile.astro"
 
 type Props = {
-  page: HomeSchema
+  page: HomeSchema & { type: "home" }
 }
 
 const { page } = Astro.props
