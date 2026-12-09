@@ -107,6 +107,15 @@ export default defineConfig({
         "error",
         { "ts-expect-error": true, "ts-ignore": true, "ts-nocheck": true },
       ],
+      // z.any() is any for a schema.
+      "no-restricted-properties": [
+        "error",
+        {
+          object: "z",
+          property: "any",
+          message: "Use a real schema or z.unknown().",
+        },
+      ],
     },
     overrides: [
       {
