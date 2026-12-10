@@ -39,30 +39,18 @@ function jsdocTypes(text) {
   return types
 }
 
-// The types after JSDoc tags without braces, such as @type Array<any>: each
-// up to the first space outside brackets that no operator continues, such as
-// the space before a parameter's name and description.
+// The lines of JSDoc tags whose type TypeScript reads without braces too, such
+// as @type readonly any[]. These tags take no description, so the whole line
+// is type. TypeScript ignores a @param or @returns type without braces.
 function unbracedTypes(text) {
-  const tag =
-    /@(?:type|param|returns?|typedef|property|prop|arg|argument|satisfies|this)\s+(?=[^\s{])/g
-  let types = ""
-  for (const match of text.matchAll(tag)) {
-    let depth = 0
-    let type = ""
-    for (const char of text.slice(match.index + match[0].length)) {
-      const closes = ">)]}".includes(char) && !type.endsWith("=")
-      if (depth === 0 && closes) break
-      if (depth === 0 && /\s/.test(char) && !/(?:[|&,:]|=>)\s*$/.test(type)) {
-        const rest = text.slice(match.index + match[0].length + type.length)
-        if (!/^[\s*]*(?:[|&]|=>)/.test(rest)) break
-      }
-      if ("<([{".includes(char)) depth++
-      if (closes) depth--
-      type += char
-    }
-    types += `${type} `
-  }
-  return types
+  const tags =
+    /@(?:type|this|satisfies|typedef|enum|extends|augments|implements)\b[^\n]*/g
+  return (text.match(tags) ?? []).join(" ")
+}
+
+// A type without its string literals, so Record<"any", number> is no any.
+function withoutStrings(types) {
+  return types.replace(/(["'`])(?:\\.|(?!\1).)*\1/g, "")
 }
 
 // The rules that keep any out, which no disable comment may switch off.
@@ -79,7 +67,7 @@ function anyComment(text) {
     return "Fix the type instead of switching TypeScript off."
   if (
     text.startsWith("*") &&
-    /\bany\b/.test(jsdocTypes(text) + unbracedTypes(text))
+    /\bany\b/.test(withoutStrings(jsdocTypes(text) + unbracedTypes(text)))
   )
     return "Use a real type instead of any."
   const disable =
@@ -118,7 +106,8 @@ const typedAstroProps = {
     return {
       ":matches(Program, ExportNamedDeclaration) > :matches(TSInterfaceDeclaration, TSTypeAliasDeclaration)[id.name='Props']":
         declaresProps,
-      "ImportSpecifier[local.name='Props']": declaresProps,
+      ":matches(ImportSpecifier, ImportDefaultSpecifier)[local.name='Props']":
+        declaresProps,
       "Program:exit"() {
         if (hasProps) return
         const { globalScope } = context.sourceCode.scopeManager
