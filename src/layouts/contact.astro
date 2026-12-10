@@ -12,7 +12,7 @@ import { TypographyH1, TypographyLead } from "@/components/ui/typography"
 import CalEmbed from "@/components/elements/cal-embed.astro"
 
 type Props = {
-  page: ContactSchema
+  page: ContactSchema & { type: "contact" }
 }
 
 const { page } = Astro.props

@@ -6,7 +6,7 @@ import type { MeetingSchema } from "@/schemas/pages/meeting"
 import Base from "@/layouts/base.astro"
 
 type Props = {
-  page: MeetingSchema
+  page: MeetingSchema & { type: "meeting" }
 }
 
 const { page } = Astro.props
