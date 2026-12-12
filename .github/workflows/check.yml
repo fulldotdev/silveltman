@@ -18,7 +18,7 @@ concurrency:
 jobs:
   check:
     name: Check
-    uses: fulldotdev/.github/.github/workflows/check.yml@3f6e99b0ee477017b0902c2697cfef934d440747
+    uses: fulldotdev/.github/.github/workflows/check.yml@3f6e99b0ee477017b0902c2697cfef934d440747 # main
     with:
       runner: blacksmith-2vcpu-ubuntu-2404
       command: vp run check
@@ -34,7 +34,7 @@ jobs:
       # Review stops waiting once the PR moved on.
       pull-requests: read
     steps:
-      - uses: fulldotdev/.github/.github/actions/review@f14dfa7a3d364c3e0fb7e598ce5840279b81192d
+      - uses: fulldotdev/.github/.github/actions/review@f14dfa7a3d364c3e0fb7e598ce5840279b81192d # main
         with:
           needs: ${{ toJSON(needs) }}
           netlify-checks: '["netlify/silveltman/deploy-preview"]'
