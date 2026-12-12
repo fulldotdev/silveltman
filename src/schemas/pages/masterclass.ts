@@ -5,6 +5,7 @@ import { baseSchema } from "@/schemas/pages/base"
 import { imageSchema } from "@/schemas/shared"
 
 const section = z.object({ title: z.string(), description: z.string() })
+const story = z.object({ title: z.string(), paragraphs: z.string().array() })
 
 export const masterclassSchema = (ctx: SchemaContext) =>
   baseSchema(ctx)
@@ -17,11 +18,7 @@ export const masterclassSchema = (ctx: SchemaContext) =>
         emailLabel: z.string(),
         message: z.string(),
       }),
-      story: z.object({
-        title: z.string(),
-        image: imageSchema(ctx),
-        paragraphs: z.string().array(),
-      }),
+      story: story.extend({ image: imageSchema(ctx) }),
       workday: section.extend({
         levels: z.string().array(),
         insight: z.string(),
@@ -48,7 +45,7 @@ export const masterclassSchema = (ctx: SchemaContext) =>
         title: z.string(),
         items: section.extend({ icon: z.string() }).array(),
       }),
-      why: section,
+      why: story,
       closing: section,
     })
     .strict()

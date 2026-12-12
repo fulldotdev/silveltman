@@ -2,13 +2,13 @@
 type: masterclass
 translationKey: ai-masterclass
 title: AI is een mindset
-description: Wat zou je bouwen als alles kon? In deze gratis 1-op-1 AI-masterclass met Sil Veltman kijk je met andere ogen naar je bedrijf en probeer je je eigen idee uit.
+description: Schuif twee uur bij me aan voor een gratis 1-op-1 AI-masterclass op locatie. Neem een idee mee dat je nu nog onmogelijk lijkt. We proberen het samen uit.
 seo:
   title: AI is een mindset | Gratis masterclass met Sil Veltman
   noindex: true
 label: Gratis AI-masterclass voor topondernemers
-lead: Wat zou je morgen met je bedrijf doen als je met hetzelfde team tien keer zoveel voor elkaar kreeg? Ik wil je in één uur laten zien hoeveel daarvan vandaag al kan.
-format: 1-op-1 met Sil Veltman · Online · 60 minuten
+lead: Wat zou je morgen met je bedrijf doen als je met hetzelfde team tien keer zoveel voor elkaar kreeg? Laten we samen uitproberen hoeveel daarvan vandaag al kan.
+format: 1-op-1 met Sil Veltman · Op locatie · 2 uur
 apply:
   label: Aanmelden via WhatsApp
   emailLabel: Liever mailen
@@ -19,7 +19,7 @@ story:
     src: ../../assets/sil-veltman-portret.webp
     alt: Sil Veltman
   paragraphs:
-    - Het was donker, ik zat op de fiets en ik kreeg het ene idee na het andere. Ik heb mezelf die avond vier spraakberichten gestuurd. In de eerste had ik het al over deze masterclass.
+    - Ik zat in het donker op de fiets en kreeg het ene idee na het andere. Ik heb mezelf die avond vier spraakberichten gestuurd. In het eerste had ik het al over deze masterclass.
     - De volgende dag vroeg ik mijn AI om die berichten erbij te pakken, er een plan van te maken en deze pagina te bouwen. Je kijkt nu naar het resultaat.
     - En dan denk ik dus meteen, als dit al kan met vier spraakberichten, wat kan ik dan in godsnaam met mijn héle bedrijf doen?
 workday:
@@ -29,7 +29,7 @@ workday:
     - Ik wil na dit gesprek een goede mail sturen. Kan AI die voor me schrijven?
     - Kan mijn AI na élk gesprek de afspraken uitwerken, het voorstel klaarzetten en bijhouden wat ik heb beloofd?
     - Hoe zou ik mijn bedrijf inrichten als we tien keer zoveel klanten dezelfde persoonlijke aandacht willen geven?
-  insight: Dat is de knop die ik bij je wil omzetten. Opeens ben je weer bezig met wat je als ondernemer wilt bereiken. En je kunt er vanmiddag al mee beginnen.
+  insight: Ik begon met een mailtje. Nu ben ik aan het bedenken hoe ik met hetzelfde team tien keer zoveel klanten kan helpen. Dat is de knop die ik bij je wil omzetten.
   demo: Bekijk hoe ik dit in de praktijk doe
   context: Ik vraag het in gewone taal aan mijn AI. Via Fulldev kan die bij de gesprekken, berichten en taken die ik kies. Hier zie je hoe dat eruitziet voor een fictieve bakkerij.
   enlarge: Scherm vergroten
@@ -61,7 +61,7 @@ workday:
           text: Beste Mark, voor 25 kerstpakketten met kerststol en speculaas kom ik op € 32,50 per stuk, samen € 812,50. Ik zoek nog uit of we aan jullie verzoek voor een notenvrij pakket kunnen voldoen. Op welke dag willen jullie de pakketten ontvangen?
           check: Je controleert de prijs en bespreekt de allergievraag met de bakker voordat je iets toezegt. Na het versturen kun je AI vragen je aan de opvolging te herinneren.
 session:
-  title: Neem je wildste plan mee
+  title: Twee uur samen aan tafel
   items:
     - title: Wat zou je doen als alles kon?
       description: Vertel me welk idee je al een jaar voor je uitschuift. Ook als je nu nog denkt dat je er tien mensen voor moet aannemen.
@@ -70,12 +70,14 @@ session:
       description: We bedenken samen hoe je het vandaag zou aanpakken als je helemaal opnieuw mocht beginnen. Wat kan AI al doen en welke keuzes wil je zelf maken?
       icon: lightbulb
     - title: Wat kunnen we nu al proberen?
-      description: We kiezen het spannendste deel van je plan en proberen dat meteen uit met je eigen AI. Je vertelt in je eigen woorden wat je wilt. Je hoeft niet te kunnen programmeren.
+      description: We pakken je laptop erbij en proberen het lastigste deel van je plan samen uit. Daarna doe je het zelf nog een keer. Je hoeft niet te kunnen programmeren.
       icon: play
 why:
   title: Waarom ik dit gratis doe
-  description: Ik ben Sil, oprichter van Fulldev. Ik wil aan tafel zitten met ondernemers die iets voor elkaar willen krijgen waar ik zelf nog nooit aan heb gedacht. Daar leer ik net zo veel van. En als je na dat uur meteen iemand wilt bellen die dit ook moet zien, dan is het voor mij geslaagd.
+  paragraphs:
+    - Volgende maand is alles weer anders. En als je het mij vraagt, is een maand voorlopen met AI nu een jaar voorlopen op je concurrentie. Dus ik moet net zo goed bijblijven als jij.
+    - Als ik alleen maar met Fulldev bezig ben, blijf ik ook in mijn eigen bubbel zitten. Jij stelt me waarschijnlijk in de eerste vijf minuten al een vraag waar ik zelf nooit op was gekomen. Daar leer ik van. En als je na die twee uur meteen iemand wilt bellen die dit ook moet zien, dan is het voor mij geslaagd.
 closing:
   title: Welk idee krijg jij niet uit je hoofd?
-  description: Stuur me een spraakbericht. Vertel me wat je wilt bouwen en waar je nu op vastloopt. Dan prikken we samen een moment.
+  description: Stuur me een spraakbericht. Vertel me wat je wilt doen en waar je nu op vastloopt. Dan spreken we samen af waar en wanneer we elkaar zien.
 ---

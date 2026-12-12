@@ -217,7 +217,9 @@ const email = `mailto:${contact.email}?subject=${encodeURIComponent(page.label)}
     <SectionContainer>
       <div class="section-head-center">
         <SectionTitle>{why.title}</SectionTitle>
-        <SectionDescription>{why.description}</SectionDescription>
+        {why.paragraphs.map((text) => (
+          <SectionDescription>{text}</SectionDescription>
+        ))}
       </div>
     </SectionContainer>
   </Section>
