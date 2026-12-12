@@ -1,4 +1,5 @@
 ---
+import type { ComponentProps } from "astro/types"
 import { Font, getImage } from "astro:assets"
 import type { Person, WebSite, WithContext } from "schema-dts"
 
@@ -22,11 +23,12 @@ import SiteHeader from "@/components/elements/site-header.astro"
 
 type Props = {
   page: BaseSchema
+  footerCta?: ComponentProps<typeof SiteFooter>["cta"]
   // Only the page itself, without the header and footer.
   bare?: boolean
 }
 
-const { page, bare } = Astro.props
+const { page, bare, footerCta } = Astro.props
 const locale = Astro.currentLocale ?? defaultLocale
 const global = await getGlobal(locale)
 
@@ -141,11 +143,7 @@ const jsonLd: WithContext<WebSite | Person>[] = [
           cta={
             Astro.url.pathname === global.footer.button.href
               ? undefined
-              : {
-                  title: global.footer.title,
-                  description: global.footer.description,
-                  button: global.footer.button,
-                }
+              : (footerCta ?? global.footer)
           }
           socials={global.footer.socials}
           legal={global.footer.legal}

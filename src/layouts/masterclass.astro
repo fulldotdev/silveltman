@@ -1,0 +1,239 @@
+---
+import { Picture } from "astro:assets"
+
+import type { MasterclassSchema } from "@/schemas/pages/masterclass"
+import { getGlobal } from "@/lib/content"
+import Base from "@/layouts/base.astro"
+import { Button } from "@/components/ui/button"
+import { Icon } from "@/components/ui/icon"
+import {
+  Section,
+  SectionContainer,
+  SectionDescription,
+  SectionTitle,
+} from "@/components/ui/section"
+import { TypographyH1, TypographyLead } from "@/components/ui/typography"
+import Waveform from "@/assets/spraakmemos.svg"
+
+type Props = {
+  page: MasterclassSchema & { type: "masterclass" }
+}
+
+const { page } = Astro.props
+const { apply, story, workday, session, why } = page
+const { contact } = await getGlobal(Astro.currentLocale)
+const message = encodeURIComponent(apply.message)
+const button = {
+  href: `https://wa.me/${contact.phone.replace(/\D/g, "")}?text=${message}`,
+  label: apply.label,
+}
+const email = `mailto:${contact.email}?subject=${encodeURIComponent(page.label)}&body=${message}`
+---
+
+<Base page={page} footerCta={{ ...page.closing, button }}>
+  <Section id="masterclass" class="pt-12! pb-16! sm:pt-20! sm:pb-24!">
+    <SectionContainer class="flex flex-col items-center text-center">
+      <p class="mb-5 text-sm font-medium text-balance text-primary">
+        {page.label}
+      </p>
+      <TypographyH1 size="lg">{page.title}</TypographyH1>
+      <TypographyLead class="mt-6 max-w-(--fd-measure-narrow)">
+        {page.lead}
+      </TypographyLead>
+      <p class="mt-6 text-sm font-medium text-balance">{page.format}</p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <Button as="a" href={button.href} size="lg">
+          <Icon name="message-circle" />
+          {button.label}
+        </Button>
+        <Button as="a" href={email} size="lg" variant="outline">
+          <Icon name="mail" />
+          {apply.emailLabel}
+        </Button>
+      </div>
+    </SectionContainer>
+  </Section>
+  <Section>
+    <SectionContainer>
+      <div class="mx-auto flex max-w-4xl flex-col items-center gap-10 md:flex-row md:gap-16">
+        <div class="panel aspect-4/5 w-full max-w-64 shrink-0 bg-muted lg:max-w-80">
+          <Picture
+            src={story.image.src}
+            alt={story.image.alt}
+            formats={["avif"]}
+            fallbackFormat="webp"
+            pictureAttributes={{ class: "contents" }}
+            widths={[320, 480, 640, 960]}
+            sizes="(min-width: 64rem) 20rem, 16rem"
+            loading="eager"
+            class="size-full object-cover"
+          />
+        </div>
+        <div class="flex max-w-(--fd-measure-narrow) flex-col gap-5">
+          <Waveform class="w-44" aria-hidden="true" />
+          <SectionTitle>{story.title}</SectionTitle>
+          {story.paragraphs.map((text) => (
+            <p class="text-copy text-pretty text-muted-foreground">{text}</p>
+          ))}
+        </div>
+      </div>
+    </SectionContainer>
+  </Section>
+  <Section id="werkdag">
+    <SectionContainer>
+      <div class="section-head-center">
+        <SectionTitle>{workday.title}</SectionTitle>
+        <SectionDescription>{workday.description}</SectionDescription>
+      </div>
+      <ol class="mx-auto mt-12 max-w-3xl divide-y border-y">
+        {workday.levels.map((question, index) => (
+          <li class="flex items-baseline gap-5 py-6 sm:gap-9 sm:py-8">
+            <span
+              class="text-sm font-medium text-primary tabular-nums"
+              aria-hidden="true"
+            >
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <p class="text-xl font-medium tracking-tight text-pretty sm:text-2xl">
+              {question}
+            </p>
+          </li>
+        ))}
+      </ol>
+      <p class="mx-auto mt-9 max-w-(--fd-measure-narrow) text-center text-copy text-balance">
+        {workday.insight}
+      </p>
+      <details class="mt-8" id="praktijk">
+        <summary class="mx-auto flex w-fit cursor-pointer list-none items-center gap-2 text-center text-sm font-medium text-primary hover:underline">
+          {workday.demo}
+          <Icon name="chevron-down" class="size-4 shrink-0" />
+        </summary>
+        <p class="mx-auto mt-10 max-w-(--fd-measure) text-center text-copy text-balance text-muted-foreground">
+          {workday.context}
+        </p>
+        <div class="mx-auto mt-16 flex max-w-6xl flex-col gap-20">
+          {workday.steps.map((step, index) => (
+            <article class="grid items-start gap-8 lg:grid-cols-5 lg:gap-14">
+              <div class="flex flex-col gap-4 lg:col-span-2">
+                <p class="text-sm font-medium text-primary">{step.tool}</p>
+                <h3 class="text-2xl font-semibold tracking-tight text-balance">
+                  {step.title}
+                </h3>
+                <p class="text-copy text-pretty text-muted-foreground">
+                  {step.description}
+                </p>
+                <blockquote class="border-l pl-4 text-copy text-pretty">
+                  “{step.prompt}”
+                </blockquote>
+                <div class="divide-y border-y">
+                  {step.drafts.map((draft) => (
+                    <details class="group">
+                      <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-sm font-medium">
+                        {draft.label}
+                        <Icon
+                          name="chevron-down"
+                          class="size-4 shrink-0 group-open:rotate-180"
+                        />
+                      </summary>
+                      <p class="text-copy text-pretty">{draft.text}</p>
+                      <p class="mt-3 pb-5 text-sm text-pretty text-muted-foreground">
+                        {draft.check}
+                      </p>
+                    </details>
+                  ))}
+                </div>
+              </div>
+              <div class="flex flex-col items-center gap-4 lg:col-span-3">
+                <Picture
+                  src={step.image.src}
+                  alt={step.image.alt}
+                  formats={["avif"]}
+                  fallbackFormat="webp"
+                  widths={[640, 960, 1280]}
+                  sizes="(min-width: 64rem) 42rem, 100vw"
+                  class="panel h-auto w-full border"
+                />
+                <Button
+                  popovertarget={`screen-${index}`}
+                  variant="outline"
+                  aria-label={`${workday.enlarge} · ${step.tool}`}
+                >
+                  <Icon name="maximize-2" />
+                  {workday.enlarge}
+                </Button>
+                <div
+                  popover="auto"
+                  id={`screen-${index}`}
+                  class="masterclass-screen panel m-auto bg-card"
+                  role="dialog"
+                  aria-label={step.tool}
+                >
+                  <div class="sticky top-0 left-0 flex items-center justify-between gap-3 bg-card p-3">
+                    <p class="text-sm font-medium">{step.tool}</p>
+                    <Button
+                      popovertarget={`screen-${index}`}
+                      popovertargetaction="hide"
+                      variant="outline"
+                    >
+                      {workday.close}
+                      <Icon name="x" />
+                    </Button>
+                  </div>
+                  <img
+                    src={step.image.src.src}
+                    alt={step.image.alt}
+                    width={step.image.src.width}
+                    height={step.image.src.height}
+                    loading="lazy"
+                    class="h-auto w-full min-w-3xl"
+                  />
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </details>
+    </SectionContainer>
+  </Section>
+  <Section>
+    <SectionContainer>
+      <div class="section-head-center">
+        <SectionTitle>{session.title}</SectionTitle>
+      </div>
+      <ol class="mx-auto mt-12 grid max-w-5xl gap-10 sm:grid-cols-3">
+        {session.items.map((item) => (
+          <li class="flex flex-col items-start gap-3">
+            <Icon name={item.icon} class="mb-2 size-6" />
+            <h3 class="font-semibold text-balance">{item.title}</h3>
+            <p class="text-copy text-pretty text-muted-foreground">
+              {item.description}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </SectionContainer>
+  </Section>
+  <Section>
+    <SectionContainer>
+      <div class="section-head-center">
+        <SectionTitle>{why.title}</SectionTitle>
+        {why.paragraphs.map((text) => (
+          <SectionDescription>{text}</SectionDescription>
+        ))}
+      </div>
+    </SectionContainer>
+  </Section>
+</Base>
+
+<script>
+  // Start on the conversation or draft, with the navigation still reachable.
+  for (const screen of document.querySelectorAll<HTMLElement>(
+    ".masterclass-screen"
+  )) {
+    screen.addEventListener("toggle", () => {
+      if (screen.matches(":popover-open")) {
+        screen.scrollLeft = screen.scrollWidth * 0.4
+      }
+    })
+  }
+</script>
