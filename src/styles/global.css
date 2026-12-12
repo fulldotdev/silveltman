@@ -590,3 +590,25 @@ main > [data-slot="section"]:nth-child(even of :not(script, style, template)) {
   object-fit: cover;
   box-shadow: var(--fd-avatar-shadow);
 }
+
+/* The masterclass opens with a single short statement. */
+#masterclass [data-slot="typography-h1"] {
+  font-size: clamp(3rem, 16vw, 6rem);
+}
+
+#praktijk[open] > summary svg {
+  rotate: 180deg;
+}
+
+/* Keep the task and meeting text readable on small screens. The enlarged
+   screenshot scrolls within the popover and its close button stays in view. */
+.masterclass-screen[popover] {
+  width: min(80rem, 96vw);
+  max-height: 94dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background: var(--fd-brand-shadow-dark);
+  }
+}
