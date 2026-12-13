@@ -23,8 +23,9 @@ const { page } = Astro.props
 const { apply, story, workday, session, why } = page
 const { contact } = await getGlobal(Astro.currentLocale)
 const message = encodeURIComponent(apply.message)
+const whatsapp = `https://wa.me/${contact.phone.replace(/\D/g, "")}`
 const button = {
-  href: `https://wa.me/${contact.phone.replace(/\D/g, "")}?text=${message}`,
+  href: whatsapp,
   label: apply.label,
 }
 const email = `mailto:${contact.email}?subject=${encodeURIComponent(page.label)}&body=${message}`
@@ -42,7 +43,7 @@ const email = `mailto:${contact.email}?subject=${encodeURIComponent(page.label)}
       </TypographyLead>
       <p class="mt-6 text-sm font-medium text-balance">{page.format}</p>
       <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <Button as="a" href={button.href} size="lg">
+        <Button as="a" href={`${whatsapp}?text=${message}`} size="lg">
           <Icon name="message-circle" />
           {button.label}
         </Button>
