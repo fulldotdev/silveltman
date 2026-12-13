@@ -1,0 +1,137 @@
+---
+import { Picture } from "astro:assets"
+
+import type { MasterclassSchema } from "@/schemas/pages/masterclass"
+import { getGlobal } from "@/lib/content"
+import Base from "@/layouts/base.astro"
+import { Button } from "@/components/ui/button"
+import { Icon } from "@/components/ui/icon"
+import {
+  Section,
+  SectionContainer,
+  SectionDescription,
+  SectionTitle,
+} from "@/components/ui/section"
+import { TypographyH1, TypographyLead } from "@/components/ui/typography"
+import Waveform from "@/assets/spraakmemos.svg"
+
+type Props = {
+  page: MasterclassSchema & { type: "masterclass" }
+}
+
+const { page } = Astro.props
+const { apply, story, workday, session, why } = page
+const { contact } = await getGlobal(Astro.currentLocale)
+const message = encodeURIComponent(apply.message)
+const whatsapp = `https://wa.me/${contact.phone.replace(/\D/g, "")}`
+const button = {
+  href: whatsapp,
+  label: apply.label,
+}
+const email = `mailto:${contact.email}?subject=${encodeURIComponent(page.label)}&body=${message}`
+---
+
+<Base page={page} footerCta={{ ...page.closing, button }}>
+  <Section id="masterclass" class="pt-12! pb-16! sm:pt-20! sm:pb-24!">
+    <SectionContainer class="flex flex-col items-center text-center">
+      <p class="mb-5 text-sm font-medium text-balance text-primary">
+        {page.label}
+      </p>
+      <TypographyH1 size="lg">{page.title}</TypographyH1>
+      <TypographyLead class="mt-6 max-w-(--fd-measure-narrow)">
+        {page.lead}
+      </TypographyLead>
+      <p class="mt-6 text-sm font-medium text-balance">{page.format}</p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <Button as="a" href={`${whatsapp}?text=${message}`} size="lg">
+          <Icon name="message-circle" />
+          {button.label}
+        </Button>
+        <Button as="a" href={email} size="lg" variant="outline">
+          <Icon name="mail" />
+          {apply.emailLabel}
+        </Button>
+      </div>
+    </SectionContainer>
+  </Section>
+  <Section id="werkdag">
+    <SectionContainer>
+      <div class="section-head-center">
+        <SectionTitle>{workday.title}</SectionTitle>
+        <SectionDescription>{workday.description}</SectionDescription>
+      </div>
+      <ol class="mx-auto mt-12 max-w-3xl divide-y border-y">
+        {workday.levels.map((question, index) => (
+          <li class="flex items-baseline gap-5 py-6 sm:gap-9 sm:py-8">
+            <span
+              class="text-sm font-medium text-primary tabular-nums"
+              aria-hidden="true"
+            >
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <p class="text-xl font-medium tracking-tight text-pretty sm:text-2xl">
+              {question}
+            </p>
+          </li>
+        ))}
+      </ol>
+      <p class="mx-auto mt-9 max-w-(--fd-measure-narrow) text-center text-copy text-balance">
+        {workday.insight}
+      </p>
+    </SectionContainer>
+  </Section>
+  <Section>
+    <SectionContainer>
+      <div class="mx-auto flex max-w-4xl flex-col items-center gap-10 md:flex-row md:gap-16">
+        <div class="panel aspect-4/5 w-full max-w-64 shrink-0 bg-muted lg:max-w-80">
+          <Picture
+            src={story.image.src}
+            alt={story.image.alt}
+            formats={["avif"]}
+            fallbackFormat="webp"
+            pictureAttributes={{ class: "contents" }}
+            widths={[320, 480, 640, 960]}
+            sizes="(min-width: 64rem) 20rem, 16rem"
+            loading="lazy"
+            class="size-full object-cover"
+          />
+        </div>
+        <div class="flex max-w-(--fd-measure-narrow) flex-col gap-5">
+          <Waveform class="w-44" aria-hidden="true" />
+          <SectionTitle>{story.title}</SectionTitle>
+          {story.paragraphs.map((text) => (
+            <p class="text-copy text-pretty text-muted-foreground">{text}</p>
+          ))}
+        </div>
+      </div>
+    </SectionContainer>
+  </Section>
+  <Section>
+    <SectionContainer>
+      <div class="section-head-center">
+        <SectionTitle>{session.title}</SectionTitle>
+      </div>
+      <ol class="mx-auto mt-12 grid max-w-5xl gap-10 sm:grid-cols-3">
+        {session.items.map((item) => (
+          <li class="flex flex-col items-start gap-3">
+            <Icon name={item.icon} class="mb-2 size-6" />
+            <h3 class="font-semibold text-balance">{item.title}</h3>
+            <p class="text-copy text-pretty text-muted-foreground">
+              {item.description}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </SectionContainer>
+  </Section>
+  <Section>
+    <SectionContainer>
+      <div class="section-head-center">
+        <SectionTitle>{why.title}</SectionTitle>
+        {why.paragraphs.map((text) => (
+          <SectionDescription>{text}</SectionDescription>
+        ))}
+      </div>
+    </SectionContainer>
+  </Section>
+</Base>

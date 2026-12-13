@@ -590,3 +590,8 @@ main > [data-slot="section"]:nth-child(even of :not(script, style, template)) {
   object-fit: cover;
   box-shadow: var(--fd-avatar-shadow);
 }
+
+/* The masterclass opens with a single short statement. */
+#masterclass [data-slot="typography-h1"] {
+  font-size: clamp(3rem, 16vw, 6rem);
+}
