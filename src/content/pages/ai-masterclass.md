@@ -2,25 +2,25 @@
 type: masterclass
 translationKey: ai-masterclass
 title: AI is een mindset
-description: Wat zou je met je bedrijf doen als je met hetzelfde team tien keer zoveel voor elkaar kreeg? Gratis AI-masterclass voor CEO’s en ondernemers, twee uur op locatie.
+description: Hoe krijg je als ondernemer meer grip op je bedrijf én meer rust in je hoofd? In deze gratis AI-masterclass van twee uur gaan we samen aan de slag met jouw werk.
 seo:
   title: AI is een mindset | Gratis masterclass met Sil Veltman
   noindex: true
 label: Gratis AI-masterclass voor CEO’s en topondernemers
-lead: Stel dat je met je huidige team tien keer zoveel voor elkaar krijgt. Zou je dan nog steeds hetzelfde bedrijf bouwen?
+lead: Hoe lekker zou het zijn als je veel meer voor elkaar krijgt, precies weet wat er in je bedrijf speelt en ’s avonds met een rustig hoofd je laptop dichtklapt?
 format: 1-op-1 met Sil Veltman · Op locatie · 2 uur
 apply:
   label: Aanmelden via WhatsApp
   emailLabel: Liever mailen
-  message: "Hoi Sil, ik doe graag mee aan je AI-masterclass. Ik leid … en als alles kon, zou ik …"
+  message: "Hoi Sil, ik doe graag mee aan je AI-masterclass. Ik wil graag meer grip op …"
 workday:
-  title: Wat als je bij elk klantgesprek kon zijn?
-  description: Je zit de hele week met je MT, klanten en partners aan tafel. En dan nog hoor je maar een fractie van wat klanten je mensen vertellen. Stel dat je met AI de gesprekken van al je teams naast elkaar kon leggen. Dan zou ik dit willen weten.
+  title: Ben ik nou nog iets vergeten?
+  description: Je hebt de hele dag gesprekken gehad. En uitgerekend als je thuis op de bank zit, denk je aan dat voorstel dat je een klant hebt beloofd. Is dat nou al verstuurd? Ik wil mijn AI aan het eind van de dag drie dingen kunnen vragen.
   levels:
-    - Waar vragen klanten ons steeds om terwijl we het helemaal niet aanbieden?
-    - Hoe vaak krijgen de andere teams precies diezelfde vraag?
-    - Stel dat we er morgen een nieuw bedrijf voor beginnen. Welke tien klanten zou ik dan als eerste bellen?
-  insight: Je neemt een gesprek op omdat je een samenvatting wilt. Drie vragen later zit je te bedenken of je een nieuw bedrijf moet beginnen. Dat is de knop die ik bij je wil omzetten.
+    - Wat heb ik vandaag in mijn gesprekken, mails en appjes beloofd?
+    - Wat heeft mijn team al opgepakt en wie wacht er nog op mij?
+    - Wat kan ik vandaag al regelen zodat we volgende week voorlopen?
+  insight: Stel dat je op woensdag ziet dat het voorstel voor vrijdag alleen nog op jouw akkoord wacht. Je leest het door en het kan de deur uit. Je klant heeft het twee dagen eerder en jij hoeft er vanavond niet meer aan te denken.
 story:
   title: Deze pagina begon op de fiets
   image:
@@ -29,18 +29,18 @@ story:
   paragraphs:
     - Ik zat in het donker op de fiets en kreeg het ene idee na het andere. Ik heb mezelf die avond vier spraakberichten gestuurd. In het eerste had ik het al over deze masterclass.
     - De volgende dag vroeg ik mijn AI om die berichten erbij te pakken, er een plan van te maken en deze pagina te bouwen. Je kijkt nu naar het resultaat.
-    - En dan denk ik dus meteen, als dit al kan met vier spraakberichten, wat kan ik dan in godsnaam met mijn héle bedrijf doen?
+    - “Wanneer moet ik dat in godsnaam ook nog doen?” wordt ineens “Hoe ver kan ik hier morgen al mee zijn?” Dat is de knop die ik bij jou ook wil omzetten.
 session:
   title: Twee uur samen aan tafel
   items:
-    - title: Wat zou je doen als alles kon?
-      description: Vertel me welk plan je al een jaar voor je uitschuift. Ook als je nu nog denkt dat je er tien mensen voor moet aannemen.
+    - title: Wat blijft er in je hoofd zitten?
+      description: We lopen samen door je afgelopen week. Waar moest je zelf steeds achteraan? En waar wilde je eigenlijk mee aan de slag?
       icon: messages-square
-    - title: Kan het nog een niveau hoger?
-      description: Stel dat je dat morgen al voor elkaar hebt. Wat zou je dan met je bedrijf willen doen? Daar wil ik het met je over hebben.
+    - title: Wat wil je eerder weten?
+      description: We pakken één zo’n moment erbij. Wat had je toen al kunnen weten? En wat had AI alvast voor je kunnen uitzoeken of klaarzetten?
       icon: lightbulb
-    - title: Wat kunnen we nu al proberen?
-      description: We pakken je laptop erbij en proberen het lastigste deel van je plan samen uit. Daarna doe je het zelf nog een keer. Je hoeft niet te kunnen programmeren.
+    - title: Waar kom je nu wél aan toe?
+      description: Op je laptop proberen we dat samen uit. Jij controleert wat AI heeft voorbereid en beslist wat ermee gebeurt. Daarna pak je zelf een plan op dat al maanden ligt.
       icon: play
 why:
   title: Waarom ik dit gratis doe
@@ -48,6 +48,6 @@ why:
     - Ik ben er 100% van overtuigd dat ik jou ook na die twee uur waarde kan blijven bieden. En ik geloof er ook 100% in dat als ik dat doe, er vanzelf hele mooie kansen ontstaan voor ons allebei.
     - Misschien bel je me over een halfjaar en zeg je, “Sil, weet je nog waar we het toen over hadden? Waarom gaan we dat eigenlijk niet samen doen?” Dat vind ik veel interessanter dan je nu een factuur sturen voor die twee uur.
 closing:
-  title: Welk idee krijg jij niet uit je hoofd?
-  description: Stuur me een spraakbericht. Vertel me wat je wilt doen en waar je nu op vastloopt. Dan spreken we samen af waar en wanneer we elkaar zien.
+  title: Waar zou jij graag meer grip op hebben?
+  description: Stuur me een spraakbericht over wat je vandaag nog bezighoudt. Dan spreken we samen af waar en wanneer we elkaar zien.
 ---
