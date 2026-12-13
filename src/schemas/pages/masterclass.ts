@@ -22,24 +22,6 @@ export const masterclassSchema = (ctx: SchemaContext) =>
       workday: section.extend({
         levels: z.string().array(),
         insight: z.string(),
-        demo: z.string(),
-        context: z.string(),
-        enlarge: z.string(),
-        close: z.string(),
-        steps: section
-          .extend({
-            tool: z.string(),
-            image: imageSchema(ctx),
-            prompt: z.string(),
-            drafts: z
-              .object({
-                label: z.string(),
-                text: z.string(),
-                check: z.string(),
-              })
-              .array(),
-          })
-          .array(),
       }),
       session: z.object({
         title: z.string(),
