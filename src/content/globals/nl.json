@@ -39,8 +39,8 @@
     }
   },
   "footer": {
-    "title": "Koffie is mijn favoriete drank",
-    "description": "Zin om te praten over je website, webshop of webapp, of over bouwen met AI?",
+    "title": "Zullen we koffie drinken?",
+    "description": "Je bent welkom aan de Vismarkt in Groningen. Videobellen kan ook.",
     "button": {
       "label": "Contact opnemen",
       "href": "/contact/"

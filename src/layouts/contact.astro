@@ -21,13 +21,13 @@ const isExternal = (href: string) => href.startsWith("http")
 ---
 
 <Base page={page}>
-  <Section class="pt-16! sm:pt-24!">
+  <Section class="pt-12! sm:pt-20!">
     <SectionContainer class="flex flex-col items-center">
       <header class="section-head-center">
         <TypographyH1>{page.title}</TypographyH1>
         <TypographyLead>{page.lead}</TypographyLead>
       </header>
-      <ul class="mt-10 flex flex-wrap justify-center gap-3">
+      <ul class="mt-8 grid w-full max-w-64 gap-3 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center">
         {options.map((option) => (
           <li>
             <Button
@@ -36,6 +36,7 @@ const isExternal = (href: string) => href.startsWith("http")
               target={isExternal(option.href) ? "_blank" : undefined}
               rel={isExternal(option.href) ? "noreferrer" : undefined}
               variant="outline"
+              class="w-full"
               size="lg"
             >
               <Icon name={option.icon} />
@@ -48,20 +49,24 @@ const isExternal = (href: string) => href.startsWith("http")
         url={booking.url}
         linkLabel={booking.linkLabel}
         loadingLabel={booking.loadingLabel}
-        class="mt-14"
+        class="mt-10 sm:mt-12"
       />
     </SectionContainer>
   </Section>
-  <Section>
+  <Section class="py-16! sm:py-24!">
     <SectionContainer class="flex flex-col">
       <div class="section-head-center">
         <SectionTitle>{details.title}</SectionTitle>
       </div>
-      <ul class="mt-12 grid gap-10 text-center sm:grid-cols-3 sm:gap-8">
+      <ul class="mx-auto mt-10 grid max-w-5xl gap-10 text-center md:grid-cols-3 md:gap-8">
         {details.items.map((item) => (
           <li class="flex flex-col items-center gap-2">
-            <h3 class="font-semibold text-balance">{item.title}</h3>
-            <p class="text-pretty text-muted-foreground">{item.description}</p>
+            <h3 class="text-lg font-semibold tracking-tight text-balance">
+              {item.title}
+            </h3>
+            <p class="max-w-sm text-copy text-balance text-muted-foreground">
+              {item.description}
+            </p>
             {item.link && (
               <a
                 href={item.link.href}

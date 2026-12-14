@@ -595,3 +595,256 @@ main > [data-slot="section"]:nth-child(even of :not(script, style, template)) {
 #masterclass [data-slot="typography-h1"] {
   font-size: clamp(3rem, 16vw, 6rem);
 }
+
+/* Keep both actions aligned when they need separate rows. */
+@media (width < 24.25rem) {
+  .action-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem);
+    width: 100%;
+  }
+}
+@media (width < 22rem) {
+  [data-slot="header-container"] {
+    gap: 0.5rem;
+  }
+  [data-slot="logo-text"] {
+    font-size: var(--text-copy);
+  }
+  [data-slot="logo-image"] {
+    width: 1.625rem;
+    height: 1.625rem;
+  }
+}
+@media (width < 40rem) {
+  .portraits .panel {
+    border-radius: var(--fd-r-button);
+  }
+}
+
+/* The studio portrait stays centred between two stills from the recordings. */
+#intro {
+  overflow: clip;
+}
+#intro [data-slot="typography-h1"] {
+  font-size: clamp(2rem, 9.5vw, 4.75rem);
+}
+#intro [data-slot="typography-lead"] {
+  text-wrap: balance;
+}
+.portraits {
+  position: relative;
+  isolation: isolate;
+  width: min(39.5vw, 20rem);
+  margin-inline: auto;
+  & > div {
+    box-shadow:
+      0 0 0 4px var(--card),
+      0 1px 5px 4px rgb(22 18 12 / 6%),
+      0 12px 28px -8px rgb(22 18 12 / 14%);
+  }
+  & > div:not(:nth-child(2)) {
+    position: absolute;
+    top: 11%;
+    z-index: -1;
+    width: 80%;
+  }
+  & > div:first-child {
+    right: 93%;
+    rotate: -7deg;
+  }
+  & > div:last-child {
+    left: 93%;
+    rotate: 7deg;
+  }
+  @media (width < 54rem) {
+    & > div:not(:nth-child(2)) {
+      width: 74%;
+      top: 14%;
+    }
+    & > div:first-child {
+      right: 85%;
+    }
+    & > div:last-child {
+      left: 85%;
+    }
+  }
+}
+
+.recording {
+  --recording-gutter: clamp(0.875rem, 2vw, 1.5rem);
+  & [data-slot="video"] {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+  }
+  & [data-slot="video-poster"] [data-slot="button"] {
+    position: absolute;
+    inset: auto auto var(--recording-gutter) var(--recording-gutter);
+    translate: none;
+  }
+}
+.recording-action {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(2.5rem, 5vw, 3.75rem) var(--recording-gutter)
+    var(--recording-gutter) calc(var(--recording-gutter) + 3rem);
+  background: linear-gradient(
+    transparent,
+    rgb(0 0 0 / 80%) 69%,
+    rgb(0 0 0 / 86%)
+  );
+  color: white;
+  font-size: var(--text-copy);
+  font-weight: 500;
+  line-height: 2.25rem;
+  & span {
+    font-size: var(--text-ui);
+  }
+  @media (width < 25rem) {
+    font-size: var(--text-ui);
+    padding-left: calc(var(--recording-gutter) + 2.75rem);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .recording img {
+    transition: scale 0.5s var(--ease-settle);
+  }
+  .recording:has([data-slot="video-poster"]:hover) img,
+  .podcast-cover:has([data-slot="button"]:hover) img {
+    scale: 1.035;
+  }
+}
+:is(.panel, [data-slot="video"]):has(
+  > a:focus-visible,
+  > iframe:focus-visible
+) {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/* Podcast cover and seekable waveform from the episode audio. */
+.podcast-cover {
+  container-type: inline-size;
+  isolation: isolate;
+  color: var(--fd-brand-action-text);
+  background:
+    radial-gradient(ellipse at 18% 110%, var(--primary), transparent 68%),
+    var(--fd-brand-page-dark);
+}
+.cover-portrait {
+  position: absolute;
+  inset: 0 0 0 auto;
+  height: 100%;
+  width: 62%;
+  object-fit: cover;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    rgb(0 0 0 / 10%) 20%,
+    black 47%
+  );
+}
+.podcast-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(transparent 51%, rgb(0 0 0 / 88%) 100%);
+}
+.cover-copy {
+  position: absolute;
+  z-index: 1;
+  left: 5.5%;
+  top: 10%;
+  font-size: clamp(0.75rem, 3cqw, 1.25rem);
+  line-height: 1.2;
+  & span:first-child {
+    font-size: max(0.625rem, 2.2cqw);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  & svg {
+    width: 1.3em;
+    height: 1.3em;
+  }
+  & strong {
+    width: 44cqw;
+    margin-block: 3cqw 2cqw;
+    font-size: 8.5cqw;
+    line-height: 0.98;
+    letter-spacing: -0.043em;
+  }
+}
+.transport {
+  position: absolute;
+  inset: 0;
+  padding: var(--recording-gutter);
+  z-index: 2;
+  /* Extend the play target over the artwork, below the scrubber. */
+  & [data-slot="button"] {
+    --fd-glass-blur: none;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+    }
+  }
+}
+.podcast-cover:has(.transport :is(button, a):focus-visible),
+.timeline:focus-within {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.timeline {
+  height: 2.25rem;
+  &:has(input:disabled) {
+    pointer-events: none;
+  }
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      white var(--played, 0%),
+      rgb(255 255 255 / 54%) 0%
+    );
+    mask: url("../assets/videos/ai-in-de-praktijk.svg") center / 100% 80%
+      no-repeat;
+  }
+  & input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    opacity: 0;
+  }
+  &:focus-within {
+    outline-color: currentColor;
+  }
+}
+.podcast-cover:not([data-playing]) button svg:last-child,
+.podcast-cover[data-playing] button svg:first-child {
+  display: none;
+}
+
+/* Keep the entire collection accessible when scripts are unavailable. */
+#korte-videos:has([data-show-videos][aria-expanded="false"]:not([hidden])) {
+  & li:nth-child(n + 5) {
+    display: none;
+  }
+  @media (40rem <= width < 64rem) {
+    & li:is(:nth-child(5), :nth-child(6)) {
+      display: list-item;
+    }
+  }
+}
+[data-show-videos][aria-expanded="true"] svg {
+  rotate: 180deg;
+}

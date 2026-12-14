@@ -2,10 +2,10 @@
 type: contact
 translationKey: contact
 title: Contact
-description: Neem contact op met Sil Veltman via mail, telefoon of WhatsApp, of plan direct een videogesprek in zijn agenda.
+description: Bel, mail of app me, of plan een videogesprek in mijn agenda. Wil je langskomen bij Fulldev in Groningen? Maak dan even een afspraak.
 seo:
-  title: Contact | Sil Veltman
-lead: Mail, bel of app me, of plan direct een gesprek.
+  title: Contact met Sil Veltman | Fulldev Groningen
+lead: Mail, bel of app me. Liever videobellen? Kies een moment in mijn agenda.
 options:
   - label: sil@full.dev
     href: mailto:sil@full.dev
@@ -23,15 +23,15 @@ booking:
 details:
   title: Goed om te weten
   items:
-    - title: Antwoord binnen een werkdag
-      description: Mail of app je me, dan hoor je binnen een werkdag van me. Bellen kan ook. Wil je meteen een moment vastleggen? Kies dan hierboven een tijd in mijn agenda.
-    - title: Een website, webshop of app laten maken
-      description: Dat doe ik samen met mijn team bij Fulldev, het webdevelopmentbureau dat ik in Groningen heb opgericht. Op full.dev zie je wat we bouwen en voor wie.
+    - title: Reactietijd
+      description: Op je mail of WhatsApp-bericht reageer ik binnen één werkdag.
+    - title: Iets laten bouwen?
+      description: Bij Fulldev bouwen mijn team en ik websites, webshops en apps.
       link:
         label: Naar full.dev
         href: https://full.dev/
     - title: Langskomen
-      description: Je vindt me op het kantoor van Fulldev, aan de Vismarkt 5a in Groningen. Spreek dan wel eerst een moment af, via mail, WhatsApp of de agenda hierboven.
+      description: Je bent welkom op Vismarkt 5a in Groningen. Spreek van tevoren even met me af.
       link:
         label: Route plannen
         href: https://www.google.com/maps/search/?api=1&query=Vismarkt+5a+Groningen

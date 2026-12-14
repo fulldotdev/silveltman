@@ -1,0 +1,2927 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.280
+Welkom bij AI in de praktijk. Vandaag
+ben ik bij Sil Veltman van Fulldev.
+
+00:00:05.280 --> 00:00:12.120
+Hi Sil. Hi. We zitten hier aan de mooie
+Vismarkt in Groningen en we gaan het
+
+00:00:12.120 --> 00:00:16.967
+vandaag hebben over AI en wat het juist
+betekent voor jouw bedrijf. Let's
+
+00:00:16.967 --> 00:00:17.340
+go.
+
+00:00:17.340 --> 00:00:23.280
+En als eerste Fulldev en AI. Waar denk
+je aan als eerste bij die combinatie?
+
+00:00:23.280 --> 00:00:32.915
+De combinatie zit vooral in het AI
+verwerken in onze eigen workflow. Dus wij
+
+00:00:32.915 --> 00:00:34.980
+werken zelf heel
+
+00:00:34.980 --> 00:00:42.430
+veel met AI. Als ik ons werk vergelijk
+met een jaar geleden, dan is bijna
+
+00:00:42.430 --> 00:00:43.920
+niks van het
+
+00:00:43.920 --> 00:00:48.960
+uitvoerende werk hetzelfde. Het uitvoerende
+werk is denk ik echt 180 graden
+
+00:00:48.960 --> 00:00:49.800
+gedraaid. Ik
+
+00:00:49.800 --> 00:00:54.840
+vind het daarnaast ook echt super leuk
+dat dat zo is. Omdat het eigenlijk
+
+00:00:54.840 --> 00:00:55.200
+continu
+
+00:00:55.200 --> 00:00:58.217
+ontwikkelingen zijn, waardoor je in
+dezelfde tijd alleen maar meer en
+
+00:00:58.217 --> 00:00:59.040
+vettere dingen kan
+
+00:00:59.040 --> 00:01:06.480
+bouwen. Dus ja, daar denk
+ik voornamelijk aan. Ja.
+
+00:01:06.480 --> 00:01:10.040
+En je hebt het over
+werkzaamheden. Wat doet Fulldev?
+
+00:01:10.040 --> 00:01:15.807
+Fulldev maakt webapplicaties, websites,
+webshops. Dus eigenlijk alles op het
+
+00:01:15.807 --> 00:01:16.960
+web, webplatformen,
+
+00:01:16.960 --> 00:01:22.360
+voor andere bedrijven. Focus ligt
+voornamelijk op het en voor de bezoeker zo
+
+00:01:22.360 --> 00:01:25.160
+gebruiksvriendelijk en zo snel en zo
+mooi mogelijk te maken. Dus om het voor
+
+00:01:25.160 --> 00:01:25.360
+de
+
+00:01:25.360 --> 00:01:29.022
+bezoeker zo gemakkelijk mogelijk te
+maken. En tegelijkertijd ook datzelfde
+
+00:01:29.022 --> 00:01:30.120
+te doen voor
+
+00:01:30.120 --> 00:01:33.587
+de business owner en eventueel marketeer
+die in de website werkt. Dus wij
+
+00:01:33.587 --> 00:01:34.120
+focussen echt
+
+00:01:34.120 --> 00:01:38.820
+op het stukje design en het stukje
+techniek. En van design is het ook meer
+
+00:01:38.820 --> 00:01:39.760
+de logische kant
+
+00:01:39.760 --> 00:01:44.372
+van design. Dus hoe maak je alles mogelijk
+in zo weinig mogelijk klikken. En
+
+00:01:44.372 --> 00:01:45.360
+van de techniek,
+
+00:01:45.360 --> 00:01:48.517
+hoe maak je een website bijvoorbeeld
+zo snel mogelijk, maar ook zo goed
+
+00:01:48.517 --> 00:01:48.760
+mogelijk
+
+00:01:48.760 --> 00:01:53.745
+scanbaar voor mensen, maar ook zo goed
+mogelijk scanbaar voor AI's eigenlijk
+
+00:01:53.745 --> 00:01:54.160
+bijvoorbeeld
+
+00:01:54.160 --> 00:01:59.817
+voor Google. Zodat ook AI's een website
+goed begrijpen. Want tegelijkertijd
+
+00:01:59.817 --> 00:02:01.360
+waarop een mens
+
+00:02:01.360 --> 00:02:04.210
+eigenlijk een website bekijkt, tegenwoordig
+is het ook net zo belangrijk dat
+
+00:02:04.210 --> 00:02:05.160
+een AI een website
+
+00:02:05.160 --> 00:02:08.311
+je ziet steeds meer mensen die gaan
+in plaats van een Google, gaat
+
+00:02:08.311 --> 00:02:09.280
+natuurlijk een ChatGPT gebruiken.
+
+00:02:10.560 --> 00:02:15.748
+En het vette daaraan is, een ChatGPT
+kan misschien wel als bij één vraag,
+
+00:02:15.748 --> 00:02:16.860
+zoekt die bijvoorbeeld
+
+00:02:16.860 --> 00:02:21.524
+dertig websites bij één en dan gaat
+al die informatie vergelijken. En de
+
+00:02:21.524 --> 00:02:22.600
+inhoud van die
+
+00:02:22.600 --> 00:02:25.651
+informatie wordt dus steeds belangrijker
+en dat die op een goede manier
+
+00:02:25.651 --> 00:02:26.160
+wordt weergegeven,
+
+00:02:26.220 --> 00:02:30.353
+steeds belangrijker ten opzichte van
+bijvoorbeeld de ranking op Google. Wat
+
+00:02:30.353 --> 00:02:31.480
+eerst, nou eigenlijk,
+
+00:02:31.560 --> 00:02:36.947
+bij far de grootste factor was. Stel je
+had een positie 1, 2 en 3. Bezoekers
+
+00:02:36.947 --> 00:02:37.620
+gingen nooit
+
+00:02:37.620 --> 00:02:40.296
+meer dan die drie bekijken, weet je.
+Dus je komt daar ook heel moeilijk
+
+00:02:40.296 --> 00:02:41.060
+tussen als die bedrijven
+
+00:02:41.060 --> 00:02:43.308
+eenmaal zo hoog stonden. Maar tegenwoordig
+als je bijvoorbeeld de top 50
+
+00:02:43.308 --> 00:02:44.620
+pakt, hoef je maar in die top
+
+00:02:44.620 --> 00:02:48.955
+50 te zitten. En als die informatie van
+jou dan voor de AI gewoon het meest
+
+00:02:48.955 --> 00:02:50.580
+nice is, dan kan je daar
+
+00:02:50.580 --> 00:02:53.678
+best wel veel dingen uit halen. Dus daar
+liggen heel veel nieuwe kansen, als
+
+00:02:53.678 --> 00:02:54.120
+het ware.
+
+00:02:54.780 --> 00:02:58.123
+Oké. Zoals ik het goed begrijp, het
+bedrijf ligt vooral op techniek en
+
+00:02:58.123 --> 00:02:58.380
+design.
+
+00:02:58.380 --> 00:03:01.514
+En eigenlijk techniek biedt nu ook heel
+veel kansen voor de kleine spelers,
+
+00:03:01.514 --> 00:03:02.960
+om het zo maar te zeggen.
+
+00:03:03.100 --> 00:03:07.052
+Ja, klopt. En eigenlijk op twee
+verschillende manieren. Want één, je kan
+
+00:03:07.052 --> 00:03:08.040
+daar makkelijker tussen
+
+00:03:08.040 --> 00:03:10.698
+komen, bijvoorbeeld in een Google. Er
+zijn nog heel veel meer manieren. Maar
+
+00:03:10.698 --> 00:03:11.720
+een andere manier is ook
+
+00:03:11.720 --> 00:03:15.533
+voor de kleine spelers, is bijvoorbeeld
+een voorbeeld dat ik wel vaker noem,
+
+00:03:15.533 --> 00:03:17.000
+is een Adobe. Die heeft
+
+00:03:17.000 --> 00:03:20.854
+duizenden werknemers, ik weet niet
+eens hoeveel duizend. Maar er was een
+
+00:03:20.854 --> 00:03:22.460
+paar weken geleden een voorbeeld
+
+00:03:22.460 --> 00:03:25.433
+van een ondernemer, een jong gast, een
+developer, in zijn zolderkamer. Ik
+
+00:03:25.433 --> 00:03:26.920
+weet niet eens waar die zat.
+
+00:03:27.040 --> 00:03:31.251
+Maar het was een solo guy, die lekker
+aan het bouwen was. En die in twee
+
+00:03:31.251 --> 00:03:32.040
+weken met AI
+
+00:03:32.040 --> 00:03:36.178
+50% van de hele Adobe suite had nagebouwd.
+Nou ja, dat was natuurlijk iets
+
+00:03:36.178 --> 00:03:37.360
+wat er was voorheen
+
+00:03:37.360 --> 00:03:41.508
+nooit mogelijk. En dat is nu wel
+mogelijk. En er zitten zelfs een heleboel
+
+00:03:41.508 --> 00:03:42.100
+voordelen aan
+
+00:03:42.100 --> 00:03:46.476
+met een kleine team werken of in je
+eentje werken. Omdat er steeds meer tijd
+
+00:03:46.476 --> 00:03:47.060
+in gaat.
+
+00:03:47.240 --> 00:03:49.707
+Of er gaat niet per se meer tijd in
+zitten, maar het wordt een steeds
+
+00:03:49.707 --> 00:03:50.200
+grotere portie van
+
+00:03:50.200 --> 00:03:54.851
+je tijd. De processen die om werkzaamheden
+heen hangen, de communicatietijd,
+
+00:03:54.851 --> 00:03:56.120
+die is veel
+
+00:03:56.120 --> 00:03:59.577
+minder gedaald dan de uitvoerende
+werkzaamheden. En echt die grote
+
+00:03:59.577 --> 00:04:00.960
+bedrijven, die hadden daar
+
+00:04:00.960 --> 00:04:04.680
+super groot voordeel mee. Want die
+hadden gewoon zoveel budget dat ze
+
+00:04:04.680 --> 00:04:05.300
+duizenden developers
+
+00:04:05.300 --> 00:04:09.155
+bijvoorbeeld in dienst hadden. Maar
+die hele paradigm is zeg maar geshift.
+
+00:04:09.155 --> 00:04:10.440
+Dus daar liggen ook
+
+00:04:10.440 --> 00:04:14.177
+weer heel veel kansen op het
+bouwstukje. Dus niet alleen op het
+
+00:04:14.177 --> 00:04:14.800
+vindbaarstukje van
+
+00:04:14.800 --> 00:04:18.600
+het voorbeeld van Google, wat ik net
+noemde. Maar ook dat stukje, ja.
+
+00:04:19.620 --> 00:04:23.428
+En hoor ik je zeggen eigenlijk dat grote
+organisaties dus ook wel een grote
+
+00:04:23.428 --> 00:04:23.700
+uitdaging
+
+00:04:23.700 --> 00:04:26.960
+gaan krijgen richting de
+toekomst? Dat denk ik wel, ja.
+
+00:04:27.780 --> 00:04:29.360
+Heb je misschien een oplossing voor ze?
+
+00:04:31.700 --> 00:04:37.190
+Nou ja, ze hebben natuurlijk alsnog
+hele grote budgetten. En het verschil,
+
+00:04:37.190 --> 00:04:39.020
+dat kun je natuurlijk
+
+00:04:39.020 --> 00:04:41.560
+alsnog benutten, maar het zit er
+maar net in waar je het nu besteedt.
+
+00:04:41.780 --> 00:04:46.898
+Dus ja, je kan tegenwoordig als je één
+heel goed iemand hebt, als ik even
+
+00:04:46.898 --> 00:04:47.580
+pure focus
+
+00:04:47.580 --> 00:04:50.997
+op het stukje development. Dus dingen
+bouwen, en coderen, webapplicaties,
+
+00:04:50.997 --> 00:04:51.680
+websites, webshops.
+
+00:04:52.320 --> 00:04:58.279
+Dan kan je nu als één iemand die heel
+goed is in het aansturen van AI's, kun
+
+00:04:58.279 --> 00:04:58.980
+je veel
+
+00:04:58.980 --> 00:05:03.591
+meer doen dan iemand die daar gemiddeld
+in is. Dus die grote bedrijven
+
+00:05:03.591 --> 00:05:04.300
+hebben natuurlijk
+
+00:05:04.300 --> 00:05:11.119
+alsnog die grote budgetten. Dus dat
+is maar net waar je die inzet. Alleen
+
+00:05:11.119 --> 00:05:12.580
+die solo developers
+
+00:05:12.580 --> 00:05:17.422
+die zo'n heel team van AI's aansturen,
+daar ontstaan ook steeds meer kansen
+
+00:05:17.422 --> 00:05:18.540
+voor in de
+
+00:05:18.540 --> 00:05:21.480
+wereld door iets voor hunzelf te gaan
+doen. Dus bijvoorbeeld dat voorbeeld
+
+00:05:21.480 --> 00:05:22.460
+wat ik net noemde
+
+00:05:22.460 --> 00:05:26.230
+van Adobe, dat liggen zoveel kansen
+voor die kleine groep developers dat je
+
+00:05:26.230 --> 00:05:27.100
+die ook wel
+
+00:05:27.100 --> 00:05:31.799
+echt. Nou, die moet je wel flink wat
+bieden om bij jou te komen, zeg maar.
+
+00:05:31.799 --> 00:05:32.680
+Maar goed, die
+
+00:05:32.680 --> 00:05:36.860
+bedrijven hebben dat geld wel en
+tegelijkertijd kunnen ze misschien besparen
+
+00:05:36.860 --> 00:05:37.620
+op bepaalde
+
+00:05:37.620 --> 00:05:41.504
+werkzaamheden waar eerst heel veel
+manuren voor nodig was, wat nu niet meer
+
+00:05:41.504 --> 00:05:42.400
+nodig is. Dus
+
+00:05:42.400 --> 00:05:45.826
+ja, ik denk dat het meer een soort
+mindset, een soort kijk en een soort
+
+00:05:45.826 --> 00:05:46.740
+energie die in een
+
+00:05:46.740 --> 00:05:52.720
+bedrijf is, in een cultuur, omdat dat
+is dat grote bedrijven op zichzelf
+
+00:05:52.720 --> 00:05:54.100
+niet meer kunnen.
+
+00:05:54.100 --> 00:05:57.545
+Het heeft nog steeds beide voor- en
+nadelen. Het is natuurlijk moeilijk om
+
+00:05:57.545 --> 00:05:58.340
+als groot bedrijf
+
+00:05:58.340 --> 00:06:02.069
+te veranderen, ten opzichte van als je
+al een klein start-up-achtig bedrijf
+
+00:06:02.069 --> 00:06:02.380
+bent,
+
+00:06:02.380 --> 00:06:07.354
+dan zijn alle regels en processen al
+wat flexibeler en losser en dat werkt
+
+00:06:07.354 --> 00:06:08.420
+nou eenmaal gewoon
+
+00:06:08.420 --> 00:06:13.390
+heel goed samen met AI. Dus daarin
+moeten ze wel meer veranderen, maar aan
+
+00:06:13.390 --> 00:06:14.100
+de andere
+
+00:06:14.100 --> 00:06:17.559
+kant hebben ze ook zoveel meer middelen
+dat dat ook gewoon te doen moet
+
+00:06:17.559 --> 00:06:18.300
+zijn, denk ik,
+
+00:06:18.300 --> 00:06:22.540
+als ze het graag genoeg zouden willen
+en als ze dat op die manier zien.
+
+00:06:22.540 --> 00:06:27.775
+Ja, wat je zegt eigenlijk over dat mensen
+natuurlijk een stuk efficiënter nu
+
+00:06:27.775 --> 00:06:28.580
+kunnen werken,
+
+00:06:28.580 --> 00:06:31.571
+een stuk effectiever kunnen werken.
+Je probeert zelf ook mensen aan te
+
+00:06:31.571 --> 00:06:31.820
+nemen.
+
+00:06:31.820 --> 00:06:36.331
+Heeft AI invloed op het soort mensen
+nu wat je aanneemt en de werkzaamheden
+
+00:06:36.331 --> 00:06:37.620
+die zij dan moeten
+
+00:06:37.620 --> 00:06:38.580
+gaan uitvoeren?
+
+00:06:38.580 --> 00:06:46.047
+Ja, absoluut. Het verschilt wat voor
+rol. Als je iemand aanneemt op meer het
+
+00:06:46.047 --> 00:06:46.580
+menselijke
+
+00:06:46.580 --> 00:06:50.302
+stuk, het menselijk contact, nou dat
+is iets, daar is wel een deel in
+
+00:06:50.302 --> 00:06:51.100
+veranderd, maar daar
+
+00:06:51.100 --> 00:06:54.601
+is ook een heel groot deel gewoon nog
+hetzelfde, want mensen willen toch
+
+00:06:54.601 --> 00:06:55.140
+menselijk contact.
+
+00:06:55.140 --> 00:07:00.707
+Dus daar is het een stuk makkelijker,
+denk ik nog, om mensen aan te nemen.
+
+00:07:00.707 --> 00:07:01.820
+Op het stuk
+
+00:07:01.820 --> 00:07:06.598
+development is het nou eenmaal nu
+zo, als ik een medium developer zou
+
+00:07:06.598 --> 00:07:07.700
+aannemen, dan kan
+
+00:07:07.700 --> 00:07:14.168
+ik die zoveel met AI doet, het is
+helemaal niet onrealistisch dat ik
+
+00:07:14.168 --> 00:07:15.660
+letterlijk tien keer
+
+00:07:15.660 --> 00:07:19.484
+tot misschien wel vijftig keer zo
+effectief kan zijn. Hoe laag iemands
+
+00:07:19.484 --> 00:07:20.440
+uurtarief dan ook
+
+00:07:20.440 --> 00:07:24.236
+is, dan kan het eigenlijk nooit uit om
+zoiets uit te besteden. Vooral omdat
+
+00:07:24.236 --> 00:07:25.320
+als je een developer
+
+00:07:25.320 --> 00:07:28.952
+hebt die vijftig keer zo effectief
+is, het salaris zal vast niet
+
+00:07:28.952 --> 00:07:29.860
+vijftigduizend keer zo
+
+00:07:29.860 --> 00:07:33.668
+hoog liggen, weet je. Dus eigenlijk
+die kleine groep van echt de beste
+
+00:07:33.668 --> 00:07:34.840
+developers en ik denk
+
+00:07:34.840 --> 00:07:38.573
+de top 1% is daar niet eens genoeg
+voor, de top 0,1% niet eens. Misschien
+
+00:07:38.573 --> 00:07:39.320
+moet dat echt
+
+00:07:39.320 --> 00:07:43.965
+0,001% zijn. Ik heb de berekeningen niet
+gedaan, maar het wordt wel echt een
+
+00:07:43.965 --> 00:07:44.960
+hele kleine groep
+
+00:07:44.960 --> 00:07:52.038
+die extreem waardevol is en de groep
+waar je eigenlijk niet heel veel meer
+
+00:07:52.038 --> 00:07:54.060
+aan hebt, die wordt
+
+00:07:54.060 --> 00:07:58.990
+steeds groter. Omdat nu AI ook nog best
+nieuw is en er nu nog best wel een
+
+00:07:58.990 --> 00:08:00.440
+grote groep is die daar
+
+00:08:00.440 --> 00:08:05.177
+misschien niet zo erg in meegaat als
+dat ze zouden kunnen. Want ik wil er
+
+00:08:05.177 --> 00:08:06.440
+tegelijkertijd ook niet een
+
+00:08:06.440 --> 00:08:09.989
+soort van doomsday scenario van maken.
+Want die hele groep aan developers
+
+00:08:09.989 --> 00:08:10.580
+die misschien
+
+00:08:10.580 --> 00:08:15.709
+minder nuttig wordt omdat ze niet met
+AI werken als die er op een andere
+
+00:08:15.709 --> 00:08:17.760
+manier naar zullen kijken. Het zijn
+
+00:08:17.760 --> 00:08:20.940
+vaak super getalenteerde mensen die
+echt een passie hebben voor bouwen en
+
+00:08:20.940 --> 00:08:22.000
+die misschien een soort
+
+00:08:22.000 --> 00:08:26.284
+angst hebben van alles veranderd. Maar
+ik denk dat de ook grote groep van
+
+00:08:26.284 --> 00:08:28.120
+die mensen ook als ze eenmaal
+
+00:08:28.120 --> 00:08:31.416
+een beetje proeven van ook de dingen
+die AI juist mogelijk maakt en juist
+
+00:08:31.416 --> 00:08:33.300
+dat ze veel meer kunnen bouwen en veel
+
+00:08:33.300 --> 00:08:37.249
+vettere dingen kunnen doen. Dat de
+meeste van die mensen daar ook heel erg
+
+00:08:37.249 --> 00:08:38.660
+van kan profiteren en dus
+
+00:08:38.660 --> 00:08:42.244
+juist echt de kansen voor het oprapen
+liggen. Dus ik denk dat we door een
+
+00:08:42.244 --> 00:08:43.200
+soort shift gaan waarin
+
+00:08:43.200 --> 00:08:47.252
+mensen nou eenmaal niet altijd direct
+meegaan, maar die kansen liggen er
+
+00:08:47.252 --> 00:08:48.940
+sowieso voor die mensen. Dus
+
+00:08:48.940 --> 00:08:53.316
+het is niet zo dat ze allemaal de shaak
+zijn en dat het klaar is voor ze.
+
+00:08:53.316 --> 00:08:54.860
+Maar er liggen juist denk ik
+
+00:08:54.860 --> 00:09:00.100
+heel veel meer kansen voor als je
+iemand bent die daarin meegaat.
+
+00:09:00.480 --> 00:09:04.194
+Ja. En dan hebben we het over ervaren
+programmeurs. Ja. Maar stel dat we dit
+
+00:09:04.194 --> 00:09:05.680
+nou ook als wat breder trekken.
+
+00:09:05.840 --> 00:09:10.780
+Stel dat je een ervaren notaris
+bent of een ervaren monteur. Ja.
+
+00:09:11.580 --> 00:09:14.991
+Wat gaat het... Zou je het daar nou
+kunnen vertalen? Hoe zou je dat als
+
+00:09:14.991 --> 00:09:15.900
+werkgever zeg maar zien?
+
+00:09:16.740 --> 00:09:19.290
+Ja. Nou ja, monteur dat is weer een
+heel ander verhaal. Dat is veel meer
+
+00:09:19.290 --> 00:09:20.820
+fysiek. Ik denk dat dat ook niet zo heel
+
+00:09:20.820 --> 00:09:23.550
+lang gaat duren voordat we ook robots
+hebben en dat soort dingen. Dan gaat
+
+00:09:23.550 --> 00:09:24.720
+die hele wereld op z'n kop.
+
+00:09:25.420 --> 00:09:28.709
+Maar goed, dat is nu nog eventjes niet.
+Ik denk nu genoeg andere dingen om
+
+00:09:28.709 --> 00:09:31.340
+over te hebben. Dus laten we even
+focussen op die notarissen bijvoorbeeld.
+
+00:09:33.500 --> 00:09:37.100
+Notaris is misschien ook weer net wat
+anders, want je zit vaak fysiek. Maar
+
+00:09:37.100 --> 00:09:38.900
+stel je hebt een boekhoud,
+een administratiekantoor.
+
+00:09:39.300 --> 00:09:43.438
+Dat is toch wel heel veel digitaal.
+En ik ben geen expert in die wereld,
+
+00:09:43.438 --> 00:09:47.576
+maar ik kan me goed voorstellen dat
+heel veel dingen in die wereld ook wel
+
+00:09:47.576 --> 00:09:48.680
+heel erg gestandardiseerd zijn.
+
+00:09:49.300 --> 00:09:52.812
+En ik geloof wel heel erg in, als je
+iets kan standaardiseren, dan kun je
+
+00:09:52.812 --> 00:09:53.280
+het automatiseren.
+
+00:09:54.860 --> 00:09:58.287
+Dat betekent ook niet voor die
+administratiekantoren dat dat voor hun, dat
+
+00:09:58.287 --> 00:10:00.000
+ze allemaal screwed zijn, zeg maar.
+
+00:10:00.000 --> 00:10:04.490
+Want er zit altijd een combinatie van,
+het is de workflow van werken met AI.
+
+00:10:04.490 --> 00:10:08.083
+Dus als processen gestandardiseerd
+zijn en je kunt dat uitwerken, dan kan
+
+00:10:08.083 --> 00:10:09.280
+een AI dat doen.
+
+00:10:09.940 --> 00:10:13.910
+Maar in die hele administratiewereldje,
+er zijn ook continu, zijn er
+
+00:10:13.910 --> 00:10:17.880
+allemaal wetten die erbij komen en
+er zijn meer subjectieve dingen.
+
+00:10:18.060 --> 00:10:21.602
+En hun hebben de ervaringen van
+gesprekken die ze voeren met klanten. Dus
+
+00:10:21.602 --> 00:10:25.690
+hun hebben eigenlijk die data, al is
+het in hun hoofd of in hun gesprekken
+
+00:10:25.690 --> 00:10:26.780
+of wat dan ook,
+
+00:10:26.780 --> 00:10:31.030
+om die processen die eigenlijk
+gestandardiseerd zijn te herkennen. Ik zou
+
+00:10:31.030 --> 00:10:34.894
+dat niet herkennen, dus ik zou niet
+een AI-administratiekantoor kunnen
+
+00:10:34.894 --> 00:10:35.280
+bouwen.
+
+00:10:35.780 --> 00:10:41.898
+Maar iemand die, of een partij die
+zowel die insight info heeft van wat is
+
+00:10:41.898 --> 00:10:46.384
+het om een administratiekantoor te
+zijn, gecombineerd met de technische AI
+
+00:10:46.384 --> 00:10:47.200
+en automatiseringskennis,
+
+00:10:48.040 --> 00:10:51.791
+Ja, dat kan heel hard gaan. En dan kan
+je een administratiekantoor hebben
+
+00:10:51.791 --> 00:10:55.831
+die letterlijk in nog geen 10% van de
+tijd, uiteindelijk misschien 1% van de
+
+00:10:55.831 --> 00:10:56.120
+tijd,
+
+00:10:56.680 --> 00:10:59.305
+hetzelfde kan doen als dat andere
+administratiekantoor die alles nog met de
+
+00:10:59.305 --> 00:11:00.180
+hand doet, weet je.
+
+00:11:00.620 --> 00:11:04.914
+Dus ja, dan word je er gewoon hartstikke
+hard uitgeconcureerd. Maar ook daar
+
+00:11:04.914 --> 00:11:10.529
+geldt weer dat ik dat zie als van dan
+er liggen heel veel kansen als je erin
+
+00:11:10.529 --> 00:11:12.180
+meegaat, in plaats van risico's.
+
+00:11:12.740 --> 00:11:16.685
+Maar zeg je daar eigenlijk mee dat de
+senior collega eigenlijk juist ook
+
+00:11:16.685 --> 00:11:19.720
+moet gaan werken aan die processen
+en aan een standaardisering?
+
+00:11:22.080 --> 00:11:28.057
+Ik denk wel dat zo'n senior collega
+daarin, dat er in hun hoofd een knop om
+
+00:11:28.057 --> 00:11:33.660
+moet gaan, dat je ook gaat herkennen
+wat zijn de dingen die we vaak doen.
+
+00:11:34.600 --> 00:11:38.468
+Voorheen was je daar misschien niet
+echt mee bezig, omdat je moet het toch
+
+00:11:38.468 --> 00:11:42.060
+gaan uitvoeren. Dus je bent op een
+hele andere manier aan het nadenken.
+
+00:11:42.300 --> 00:11:47.651
+Maar er kan wel een soort knop omgaan
+van dit doe ik elke dag, dus dit kan
+
+00:11:47.651 --> 00:11:48.280
+ik automatiseren.
+
+00:11:48.420 --> 00:11:55.591
+Ik denk dat dat voor iedereen wel kan
+en dat dat ook voor iedereen wel heel
+
+00:11:55.591 --> 00:11:58.280
+waardevol en misschien onnodig gaat zijn.
+
+00:11:59.220 --> 00:12:04.497
+Nou ja, iedereen zeg ik, het is ook
+weer overdreven, maar iedereen in een
+
+00:12:04.497 --> 00:12:08.643
+bepaald werkveld, vooral voor nu het
+stukje, alle werkzaamheden die digitaal
+
+00:12:08.643 --> 00:12:09.020
+gebeuren.
+
+00:12:10.100 --> 00:12:11.560
+Ja, oké.
+
+00:12:11.800 --> 00:12:19.609
+En laten we van de ervaren collega's
+even door naar de ondernemer, naar de
+
+00:12:19.609 --> 00:12:21.840
+eigenaar van het bedrijf.
+
+00:12:22.540 --> 00:12:25.460
+Wat heeft AI veranderd aan de
+manier waarop jij je bedrijf bent?
+
+00:12:26.860 --> 00:12:32.319
+Het is bijna alle tijd die in, als we
+het even hebben over het stukje bouwen
+
+00:12:32.319 --> 00:12:37.095
+en dus niet over het stukje klantcontact
+en dat soort dingen, maar puur over
+
+00:12:37.095 --> 00:12:38.460
+het stukje dingen maken,
+
+00:12:39.040 --> 00:12:45.667
+is helemaal geswitcht van misschien
+80% uitvoerend, 20% systemen bouwen
+
+00:12:45.667 --> 00:12:48.980
+waarmee je dat uitvoerende doet.
+
+00:12:49.440 --> 00:12:51.820
+Dan lag in mijn geval die
+verhouding wat anders.
+
+00:12:51.820 --> 00:12:54.938
+Dus ik besteed daar sowieso denk ik
+al wel 40% van mijn tijd aan die
+
+00:12:54.938 --> 00:12:57.641
+systemen bouwen, omdat dat hetgeen is
+waar ik het meest energie van krijg,
+
+00:12:57.641 --> 00:12:58.680
+wat ik het leukste vind.
+
+00:12:59.060 --> 00:13:01.420
+Maar in heel veel gevallen is dat
+bijvoorbeeld ook een 90%, 10%.
+
+00:13:02.040 --> 00:13:06.780
+Dus 90% was gewoon het uitvoerende werk.
+
+00:13:07.680 --> 00:13:12.459
+In mijn geval is dat echt helemaal
+geshift van, in mijn geval dus 40%, maar
+
+00:13:12.459 --> 00:13:16.281
+in andere gevallen zou dat misschien
+10% zijn, naar echt compleet 180
+
+00:13:16.281 --> 00:13:16.600
+graden.
+
+00:13:16.600 --> 00:13:22.048
+Dus ik, in de meeste gevallen zou ik
+het nu adviseren als je in bijvoorbeeld
+
+00:13:22.048 --> 00:13:27.134
+de webdevelopment zit, om eerder 90%
+van je tijd aan het bouwen van systemen
+
+00:13:27.134 --> 00:13:27.860
+te besteden,
+
+00:13:28.360 --> 00:13:30.560
+dan 90% aan het uitvoerende.
+
+00:13:30.960 --> 00:13:34.339
+En dat betekent niet dat het bouwen van
+die systemen, dat dat heel makkelijk
+
+00:13:34.339 --> 00:13:34.580
+is.
+
+00:13:34.680 --> 00:13:38.283
+Ik heb ook al systemen gebouwd die mij
+honderden uren hebben gekost om te
+
+00:13:38.283 --> 00:13:38.540
+bouwen,
+
+00:13:39.020 --> 00:13:41.967
+maar daarmee kan ik nu wel iets wat me
+normaal een hele dag werk zou kosten,
+
+00:13:41.967 --> 00:13:43.440
+doe ik nu in een uurtje, weet je.
+
+00:13:45.240 --> 00:13:47.780
+Dus ja, zo is mijn werk vooral geshift.
+
+00:13:47.880 --> 00:13:51.040
+Dus het bouwen van systemen ten
+opzichte van uitvoerend werk.
+
+00:13:51.400 --> 00:13:55.139
+En hebben we het dan bij systemen dus
+ook over de processen en standaarden,
+
+00:13:55.139 --> 00:13:55.940
+dat soort zaken?
+
+00:13:56.060 --> 00:14:01.612
+Ja, dus als dingen vinden die
+gestandardiseerd zijn en die gaan in een
+
+00:14:01.612 --> 00:14:03.320
+standaard workflow gaan omschrijven.
+
+00:14:04.200 --> 00:14:06.740
+Nou ja, als het voor een AI
+duidelijk is, dan kan je het doen.
+
+00:14:07.260 --> 00:14:13.772
+Dus als ik op een gegeven moment merk
+van, hey, als ik een website naloop op
+
+00:14:13.772 --> 00:14:15.400
+allemaal dingen qua performance,
+
+00:14:15.600 --> 00:14:20.554
+qua SEO ranking, qua dat het goed
+indexeerbaar is door Google, dat zijn
+
+00:14:20.554 --> 00:14:22.840
+allemaal best wel
+feitelijke logische dingen.
+
+00:14:23.380 --> 00:14:26.120
+Er waren allemaal verschillende
+checks die ik daarvoor deed.
+
+00:14:26.120 --> 00:14:29.829
+En wat ik daar toen mee heb gedaan,
+is ik heb gewoon een heleboel tijd
+
+00:14:29.829 --> 00:14:31.560
+gestoken in het maken van een product,
+
+00:14:31.640 --> 00:14:36.418
+dat een soort, nou, voor de mensen
+die het kennen, je hebt een Google
+
+00:14:36.418 --> 00:14:37.100
+PageSpeed Scan,
+
+00:14:37.400 --> 00:14:40.680
+die meet op SEO, op accessibility,
+op performance en dat soort dingen.
+
+00:14:41.080 --> 00:14:42.720
+Die is ongeveer in een minuutje klaar.
+
+00:14:43.340 --> 00:14:46.751
+Nou, ik heb daar een scanning tool
+voor gemaakt, die dat voor websites
+
+00:14:46.751 --> 00:14:47.800
+waarmee werken in ongeveer.
+
+00:14:47.960 --> 00:14:50.218
+Nou ja, het verschilt een beetje hoe
+groot de website is, maar dat kan soms
+
+00:14:50.218 --> 00:14:50.820
+wel drie uren duren
+
+00:14:50.820 --> 00:14:53.880
+voordat die echt alles in die
+hele website heeft doorgenomen.
+
+00:14:54.460 --> 00:14:59.453
+En al die datapunten rollen daaruit
+en die AI is erop getraind om dat
+
+00:14:59.453 --> 00:15:00.880
+allemaal te gaan verwerken.
+
+00:15:01.000 --> 00:15:03.120
+Dus daar heb ik tientallen misschien
+wel honderd uren ingestoken,
+
+00:15:03.620 --> 00:15:07.539
+maar nu kan ik hetgene wat me misschien
+wel vier uren koste, doe ik nu
+
+00:15:07.539 --> 00:15:07.800
+gewoon,
+
+00:15:07.880 --> 00:15:10.080
+is het nu gewoon geautomatiseerd, hoef
+ik niet eens meer iets voor te doen.
+
+00:15:10.660 --> 00:15:11.580
+Eén minuut werk, zeg maar.
+
+00:15:12.380 --> 00:15:13.580
+Ja, mooi.
+
+00:15:13.760 --> 00:15:15.160
+Ja, heel vet.
+
+00:15:15.560 --> 00:15:21.864
+Ja, en is dat dan ook de AI toepassing
+binnen je eigen bedrijf waar je het
+
+00:15:21.864 --> 00:15:23.440
+meest trots op bent?
+
+00:15:28.420 --> 00:15:31.400
+Nou, ik denk dat het, nee, dat niet.
+
+00:15:31.940 --> 00:15:34.840
+Dit is één van de dingen
+en dit is één voorbeeld,
+
+00:15:34.960 --> 00:15:37.710
+maar ik zou waarschijnlijk zo nog wel
+twintig andere voorbeelden kunnen
+
+00:15:37.710 --> 00:15:37.960
+benoemen.
+
+00:15:37.960 --> 00:15:43.649
+Dus ik denk waar ik het meest trots
+op ben, is juist die mindset en die
+
+00:15:43.649 --> 00:15:44.360
+wisseling in
+
+00:15:44.360 --> 00:15:47.820
+wat doe ik op een dag van
+uitvoeren naar systemen bouwen.
+
+00:15:47.920 --> 00:15:52.300
+En dat ik daar best wel vroeg bij
+was en dat ik daar ook, nou ja,
+
+00:15:52.900 --> 00:15:55.460
+daar op een manier kijk dat ik daar
+heel veel energie van krijg en dat ik
+
+00:15:55.460 --> 00:15:56.100
+dat heel graag wil
+
+00:15:56.100 --> 00:15:57.200
+en dat ik dat heel vet vind.
+
+00:15:58.140 --> 00:16:01.440
+En dat, dat komt overal komt dat in door.
+
+00:16:01.560 --> 00:16:03.580
+Dus dat is niet alleen het
+bouwen van technische dingen,
+
+00:16:03.580 --> 00:16:05.980
+maar dat is ook in het communiceren.
+
+00:16:06.160 --> 00:16:10.360
+Dus ik laat AI nooit vanuit mijn naam
+dingen de buitenwereld insturen,
+
+00:16:10.600 --> 00:16:13.980
+maar ik laat AI mij wel helpen met
+bijvoorbeeld concept e-mails opsturen.
+
+00:16:14.460 --> 00:16:17.700
+En ik heb op een gegeven moment een
+heleboel sessies gehad met een AI
+
+00:16:17.700 --> 00:16:20.040
+waarop ik misschien wel twintig keer
+moest zeggen, nee, ik wil dit zo
+
+00:16:20.040 --> 00:16:21.120
+hebben, ik wil dit zo hebben.
+
+00:16:21.420 --> 00:16:24.640
+En dat is misschien over honderd of
+tweehonderd sessies is het gedaan.
+
+00:16:25.620 --> 00:16:29.220
+Maar op een gegeven moment komt er dan
+een punt dat er zoveel info in zit,
+
+00:16:29.320 --> 00:16:31.160
+zoveel feedback die jij
+aan die AI hebt gegeven,
+
+00:16:31.260 --> 00:16:33.560
+dat je in een nieuwe sessie met
+een AI gewoon kunt zeggen van,
+
+00:16:33.620 --> 00:16:36.600
+hé, zoek die honderd sessies op
+waarmee we dit hebben gedaan,
+
+00:16:37.020 --> 00:16:39.400
+haal de rode draad eruit,
+zet het in een skillfile,
+
+00:16:39.500 --> 00:16:42.700
+dus als een tekstfile waarin
+instructies worden gegeven aan een AI.
+
+00:16:43.160 --> 00:16:45.916
+En nu ben ik op een punt dat als ik
+zeg van, hé, schrijf een draft-email
+
+00:16:45.916 --> 00:16:46.260
+voor me,
+
+00:16:46.720 --> 00:16:50.140
+dat die het in 95% van de gevallen
+in één keer goed schrijft.
+
+00:16:50.180 --> 00:16:52.420
+En ik hoef het alleen maar door te
+lezen en ik druk op enter en hij
+
+00:16:52.420 --> 00:16:52.700
+verstuurt het,
+
+00:16:52.780 --> 00:16:55.440
+wat me misschien wel een
+paar uur per dag scheelt.
+
+00:16:56.660 --> 00:16:58.660
+Ja, je noemt het skillfile.
+
+00:16:59.420 --> 00:17:01.980
+Zou je iets meer kunnen
+toelichten wat een skillfile is?
+
+00:17:02.080 --> 00:17:06.915
+Ja, een skillfile, het is eigenlijk
+een standaard die er een beetje in is
+
+00:17:06.915 --> 00:17:07.260
+gerold,
+
+00:17:07.380 --> 00:17:09.620
+van er zijn op een gegeven moment een
+beetje meer in de beginfase van AI,
+
+00:17:09.700 --> 00:17:13.660
+waren er allemaal verschillende manieren
+waarop mensen instructies meegaven
+
+00:17:13.660 --> 00:17:14.540
+aan AI.
+
+00:17:15.280 --> 00:17:17.360
+Op een gegeven moment merkt
+de community dan van, hé,
+
+00:17:17.440 --> 00:17:19.840
+er is iets wat goed of minder goed werkt.
+
+00:17:20.380 --> 00:17:25.413
+En een skillfile is een soort open
+standaard van, hé, als je een document op
+
+00:17:25.413 --> 00:17:26.420
+deze manier structureert,
+
+00:17:27.060 --> 00:17:30.460
+dan is dat fijn uit te lezen door een AI.
+
+00:17:31.060 --> 00:17:35.260
+En omdat dat gestandardiseerd wordt,
+gaan ook alle AI-providers dat
+
+00:17:35.260 --> 00:17:35.680
+accepteren.
+
+00:17:36.120 --> 00:17:39.300
+Dus zowel een ChatGPT als een Claude,
+ze kunnen allemaal skill files lezen.
+
+00:17:39.860 --> 00:17:44.116
+En het is eigenlijk niks anders dan een
+tekstdocumentje met een titel en een
+
+00:17:44.116 --> 00:17:44.420
+description,
+
+00:17:44.940 --> 00:17:48.680
+zodat de AI weet van, hé, wanneer
+moet ik deze skill gebruiken?
+
+00:17:49.480 --> 00:17:51.140
+Dat herkent hij aan de
+titel en de description.
+
+00:17:51.600 --> 00:17:54.200
+Bijvoorbeeld een, ik heb dan een
+Customer Communication Skill,
+
+00:17:54.320 --> 00:17:57.176
+dat is dat voorbeeld wat ik net gaf,
+die bijvoorbeeld draft emails voor me
+
+00:17:57.176 --> 00:17:57.380
+opstelt.
+
+00:17:57.840 --> 00:18:00.260
+En daar staat, de title is
+Customer Communication.
+
+00:18:00.780 --> 00:18:04.860
+De description is, gebruik deze skill
+wanneer je een draft opstelt via
+
+00:18:04.860 --> 00:18:05.200
+email.
+
+00:18:05.720 --> 00:18:09.522
+Nou, elke keer als ik dan aan mijn
+AI vraag om een draft email op te
+
+00:18:09.522 --> 00:18:09.760
+stellen,
+
+00:18:09.760 --> 00:18:11.820
+dan weet hij dat hij die moet gaan lezen.
+
+00:18:12.360 --> 00:18:16.720
+En mijn AI heeft dus een arsenaal
+van bijvoorbeeld 20 skills.
+
+00:18:17.620 --> 00:18:20.660
+Hij kan zelf kiezen wanneer
+hij eentje gaat gebruiken.
+
+00:18:20.860 --> 00:18:23.560
+Dus het is niet zo dat elke
+vraag die ik aan mijn AI stel,
+
+00:18:23.640 --> 00:18:26.720
+dat hij die hele lijst aan instructies
+meekrijgt hoe stel je een draft op.
+
+00:18:27.240 --> 00:18:30.600
+Maar hij kan kiezen wat hij gebruikt
+op basis van of het nodig is.
+
+00:18:31.140 --> 00:18:34.440
+En dat is zo eigenlijk ook de
+systemen die je continu doorbouwt.
+
+00:18:34.440 --> 00:18:37.300
+Dus als je die skills
+steeds verder doorbouwt,
+
+00:18:37.740 --> 00:18:41.300
+dan wordt je AI eigenlijk steeds
+beter in wat je wil dat hij doet.
+
+00:18:41.600 --> 00:18:45.540
+Ja, mooi.
+
+00:18:45.640 --> 00:18:48.889
+Dus eigenlijk is dit ook weer een
+voorbeeld van het genereren van
+
+00:18:48.889 --> 00:18:49.160
+standaarden,
+
+00:18:50.040 --> 00:18:52.400
+uiteindelijk die je in
+een skill gaat vertalen,
+
+00:18:52.660 --> 00:18:55.940
+en uiteindelijk kan gebruiken in welke
+AI-profile je ook mag gebruiken.
+
+00:18:56.440 --> 00:19:03.311
+Ja, wat ik iedereen zou aanraden is
+zoveel mogelijk gaan werken vanuit een
+
+00:19:03.311 --> 00:19:03.840
+AI-interface.
+
+00:19:03.960 --> 00:19:07.980
+Dus alles wat je kunt doen handmatig,
+probeer het gewoon eens uit in AI.
+
+00:19:08.240 --> 00:19:10.940
+Misschien zit je eerst op een punt dat
+het iets meer tijd kost zelfs nog.
+
+00:19:11.500 --> 00:19:12.540
+In de meeste gevallen denk ik niet.
+
+00:19:13.340 --> 00:19:15.580
+Maar zelfs al kost het in eerste
+instantie iets meer tijd,
+
+00:19:15.800 --> 00:19:19.361
+dan leer je ermee omgaan en kom je al
+heel snel op een punt dat het vanuit
+
+00:19:19.361 --> 00:19:19.780
+een AI-werker
+
+00:19:19.780 --> 00:19:25.140
+je evenveel of minder tijd
+kost dan het handmatig doen.
+
+00:19:25.700 --> 00:19:29.100
+Maar zelfs al kost het je precies evenveel
+tijd, is dat nog de moeite waard.
+
+00:19:29.160 --> 00:19:32.600
+Want je creëert al die sessies, je
+creëert eigenlijk al die trainingsdata,
+
+00:19:33.040 --> 00:19:35.180
+en na een maand kun je dus
+gewoon tegen je AI zeggen,
+
+00:19:35.320 --> 00:19:36.800
+en dat hoef je ook niet
+uit te leggen hoe en wat.
+
+00:19:37.100 --> 00:19:37.900
+Hij begrijpt het wel gewoon.
+
+00:19:37.960 --> 00:19:41.461
+Je zegt gewoon tegen AI, kijk naar
+alle sessies die wij afgelopen maand
+
+00:19:41.461 --> 00:19:42.000
+hebben gehad,
+
+00:19:42.560 --> 00:19:46.178
+en maak een skillfile, zodat je dat in
+het vervolg gewoon in één keer goed
+
+00:19:46.178 --> 00:19:46.660
+kan doen.
+
+00:19:47.100 --> 00:19:49.940
+Want dat is wat je wil, en als je
+dat zo uitlegt, dan snapt hij dat.
+
+00:19:50.080 --> 00:19:53.120
+Daar zijn ze tegenwoordig slim
+genoeg voor en dan is het gefixt.
+
+00:19:53.840 --> 00:19:55.840
+Ja, mooi voorbeeld.
+
+00:19:57.560 --> 00:20:02.581
+Stel dat we, we hadden het net over
+strategie, we hadden het net over
+
+00:20:02.581 --> 00:20:02.940
+systemen.
+
+00:20:03.980 --> 00:20:07.700
+Kun je een percentage nog aanhangen
+aan wat je nu nog handmatig doet,
+
+00:20:07.860 --> 00:20:10.200
+ten opzichte van wat automatisch gebeurt?
+
+00:20:14.360 --> 00:20:14.880
+Automatisch?
+
+00:20:16.080 --> 00:20:20.620
+Ik doe, het is maar net,
+waar trek je die grens?
+
+00:20:21.300 --> 00:20:25.605
+Dus wat ik doe in AI-chats ten opzichte
+van in andere dashboards of dat
+
+00:20:25.605 --> 00:20:26.220
+soort dingen,
+
+00:20:26.680 --> 00:20:30.560
+alles wat op een laptop is, is
+ongeveer voor 99% vanuit een AI-chat.
+
+00:20:30.980 --> 00:20:36.060
+Dus ook al moet ik een formulier ergens
+indienen op een of andere website,
+
+00:20:36.480 --> 00:20:37.900
+dan zeg ik tegen mijn AI, doe dat.
+
+00:20:38.240 --> 00:20:40.893
+En als hij dan vragen voor mij heeft
+dat hij niet weet hoe hij bepaalde
+
+00:20:40.893 --> 00:20:41.600
+velden moet gaan invullen,
+
+00:20:41.600 --> 00:20:43.260
+dan zegt hij dat in mijn AI-chat.
+
+00:20:43.840 --> 00:20:47.590
+Dan reageer ik dat in die AI-chat
+en dan gaat hij dat in de browser
+
+00:20:47.590 --> 00:20:49.340
+aanklikken en invullen
+en dat soort dingen.
+
+00:20:49.800 --> 00:20:51.720
+Dus dat is echt wel 99%.
+
+00:20:51.720 --> 00:20:57.406
+Verder ben ik persoonlijk niet zo van
+dingen echt helemaal automatisch laten
+
+00:20:57.406 --> 00:20:57.880
+draaien.
+
+00:20:58.320 --> 00:21:04.090
+Dus ik heb maar één ding eigenlijk,
+twee, maar één interessant ding die
+
+00:21:04.090 --> 00:21:07.640
+continue basis gewoon echt
+zonder mijn input start.
+
+00:21:07.640 --> 00:21:12.420
+En dat is een triage skill die
+al mijn input kanalen checkt.
+
+00:21:12.480 --> 00:21:15.874
+Dus wat er binnenkomt via WhatsApp,
+wat er binnenkomt via mail, wat er
+
+00:21:15.874 --> 00:21:17.440
+binnenkomt via calendar,
+Slack, alle kanalen.
+
+00:21:18.060 --> 00:21:21.602
+En dat allemaal in mijn takenlijst
+zet, zodat die hele bult aan info voor
+
+00:21:21.602 --> 00:21:23.120
+mij gewoon een beetje hapbaar wordt.
+
+00:21:23.680 --> 00:21:25.440
+Dat is eentje die draait
+op continue basis.
+
+00:21:26.080 --> 00:21:30.080
+Maar de rest is eigenlijk allemaal
+op basis van een trigger door mij.
+
+00:21:30.240 --> 00:21:32.060
+Dus dat ik zeg, doe dit.
+
+00:21:32.940 --> 00:21:37.993
+Maar de hoeveelheid die die kan doen op
+basis van één stukje uitleg van mij,
+
+00:21:37.993 --> 00:21:39.340
+die wordt steeds groter.
+
+00:21:39.580 --> 00:21:43.833
+Dus een jaar geleden was het bijvoorbeeld
+gewoon, hé, zet hier een button
+
+00:21:43.833 --> 00:21:44.160
+neer.
+
+00:21:45.300 --> 00:21:50.305
+Nu is het zo van, hé, de hele
+checkoutpagina van een website, de hele
+
+00:21:50.305 --> 00:21:53.880
+productpagina van een website,
+die moet helemaal over de kop.
+
+00:21:54.320 --> 00:21:58.235
+Ik heb hier, hier en hier, heb ik drie
+gesprekken van een uur met een klant
+
+00:21:58.235 --> 00:21:58.480
+gehad.
+
+00:21:58.860 --> 00:22:00.560
+De hele transcript staan hier available.
+
+00:22:01.040 --> 00:22:05.461
+Ik wil dat je dat helemaal gaat
+doorlezen, een plan gaat maken van hoe je
+
+00:22:05.461 --> 00:22:06.640
+die productpage kunt verbeteren.
+
+00:22:07.080 --> 00:22:11.690
+Alle vragen die je hebt, wil ik dat je
+eerst online gaat opzoeken en pas bij
+
+00:22:11.690 --> 00:22:14.860
+mij gaat stellen op het
+moment dat ik echt nodig ben.
+
+00:22:15.300 --> 00:22:19.549
+Als ik nodig ben, vragen we dan allemaal
+vooraf, zodat je alle informatie in
+
+00:22:19.549 --> 00:22:20.460
+één keer hebt.
+
+00:22:20.820 --> 00:22:23.400
+En als je dat hebt, kun je het
+in één keer gaan uitbouwen.
+
+00:22:23.660 --> 00:22:26.626
+En dan wil ik dat je verschillende
+modellen gebruikt, dus het model van
+
+00:22:26.626 --> 00:22:29.592
+ChatGPT, het model van Claude, het
+model van Google en het model van
+
+00:22:29.592 --> 00:22:29.820
+Facebook,
+
+00:22:30.180 --> 00:22:34.287
+om allemaal feedback te geven op elkaar,
+zodat je verschillende invalshoeken
+
+00:22:34.287 --> 00:22:34.660
+krijgt.
+
+00:22:34.940 --> 00:22:40.092
+En ik wil dat je dat checkt op Chrome,
+op Firefox, op Safari, op een iPhone
+
+00:22:40.092 --> 00:22:41.380
+en op een Android-telefoon.
+
+00:22:41.720 --> 00:22:43.720
+En die feedback wil ik dat je
+ook weer op die hoop gooit.
+
+00:22:43.820 --> 00:22:46.588
+En pas als het allemaal gecheckt is en
+als de veiligheidschecks zijn gerund,
+
+00:22:46.588 --> 00:22:47.440
+et cetera, et cetera.
+
+00:22:47.820 --> 00:22:51.925
+Dan wil ik dat je bij mij komt met
+screenshots van before-after screenshots,
+
+00:22:51.925 --> 00:22:53.820
+met videoopnames en dat soort dingen.
+
+00:22:54.140 --> 00:22:58.064
+Zodat de kans bijna 100% is, misschien
+wel 100%, dat als je bij mij komt,
+
+00:22:58.064 --> 00:23:00.680
+dat ik gewoon in één knop
+het live kan zetten.
+
+00:23:00.860 --> 00:23:05.809
+En dit leg ik nu uit in, nou hoe lang
+heb ik hierover gepraat, iets van 30
+
+00:23:05.809 --> 00:23:06.100
+seconden.
+
+00:23:06.540 --> 00:23:10.336
+Maar ook dat, op een gegeven moment
+merkte ik van dat is een vraag die ik
+
+00:23:10.336 --> 00:23:11.760
+heel vaak aan mijn AI stel.
+
+00:23:12.280 --> 00:23:13.440
+Dus daar ga ik een skill van maken.
+
+00:23:13.580 --> 00:23:16.200
+Dus daar heb ik nu gewoon
+een soort van keyword voor.
+
+00:23:16.520 --> 00:23:19.420
+Dus ik zeg gewoon dat woord en
+dan gaat hij dit allemaal doen.
+
+00:23:19.980 --> 00:23:22.500
+En het mooie, ja is het geautomatiseerd.
+
+00:23:22.580 --> 00:23:23.160
+Hij doet heel veel automatisch.
+
+00:23:23.860 --> 00:23:25.160
+Het is wel vanuit een trigger van mij.
+
+00:23:26.160 --> 00:23:30.154
+Maar in plaats van dat hij een minuut
+bezig gaat voor mij, stel ik hem één
+
+00:23:30.154 --> 00:23:33.400
+vraag in tien seconden tijd en
+gaat hij twee uren voor me bezig.
+
+00:23:33.500 --> 00:23:37.517
+Zodat ik in die twee uren misschien wel
+tien of twintig andere van dat soort
+
+00:23:37.517 --> 00:23:38.320
+opdrachten kan runnen.
+
+00:23:38.480 --> 00:23:42.883
+Waardoor je eigenlijk heel veel kunt
+doen wat niet, ja het komt allemaal
+
+00:23:42.883 --> 00:23:43.560
+vanuit mij.
+
+00:23:43.700 --> 00:23:48.320
+Ik initieer het, maar ja dat gebeurt
+wel veel meer automatisch zeg maar.
+
+00:23:48.780 --> 00:23:53.697
+Ja, ik hoor dat je enthousiasme hebt
+over alles wat je hebt uitgelegd nu de
+
+00:23:53.697 --> 00:23:54.680
+afgelopen 25 minuten.
+
+00:23:56.160 --> 00:24:00.880
+Wat houdt ondernemers tegen om ook
+dat enthousiasme te hebben over AI?
+
+00:24:03.040 --> 00:24:11.113
+Ik denk dat het in veel gevallen, ja,
+in veel gevallen is het misschien een
+
+00:24:11.113 --> 00:24:14.880
+stukje angst of onzekerheid
+dat dingen veranderen.
+
+00:24:16.340 --> 00:24:17.960
+Want het is allemaal heel anders.
+
+00:24:19.280 --> 00:24:21.020
+Wat ze tegenhoudt, ja.
+
+00:24:26.160 --> 00:24:30.206
+Nieuwsgierigheid is wel iets wat er
+voor nodig is om dat enthousiasme te
+
+00:24:30.206 --> 00:24:31.140
+creëren denk ik.
+
+00:24:31.220 --> 00:24:36.640
+Ik denk als je nieuwsgierig bent dan
+word je er automatisch enthousiast van.
+
+00:24:37.160 --> 00:24:42.600
+Ik denk ook dat enthousiasme niet per
+se iets is wat je nodig hebt om ermee
+
+00:24:42.600 --> 00:24:44.300
+aan de slag te gaan.
+
+00:24:44.880 --> 00:24:49.266
+Maar dat je er gewoon mee aan de slag
+moet gaan door een bepaalde mindset te
+
+00:24:49.266 --> 00:24:49.540
+hebben.
+
+00:24:49.940 --> 00:24:50.680
+Ik ga dit gewoon doen.
+
+00:24:51.440 --> 00:24:54.640
+En dan ontstaat het enthousiasme
+juist omdat je ermee bezig gaat.
+
+00:24:54.760 --> 00:24:56.780
+En omdat je merkt van oh ik
+kan hier beter in worden.
+
+00:24:57.280 --> 00:24:59.340
+En mensen doen dit misschien
+allemaal nog niet.
+
+00:24:59.720 --> 00:25:02.200
+Ik kan het gaan zien als oh het is
+allemaal anders, het is allemaal eng.
+
+00:25:02.500 --> 00:25:04.280
+Maar ik kan het ook gaan
+zien als niemand doet dit.
+
+00:25:04.620 --> 00:25:05.320
+Ik doe het wel.
+
+00:25:05.460 --> 00:25:09.000
+Dus ik kan mijn waarde zo erg vergroten
+dat ik zoveel mensen kan helpen.
+
+00:25:09.080 --> 00:25:11.200
+Dat ik zoveel waarde kan creëren.
+
+00:25:11.300 --> 00:25:13.080
+En dat de kansen eigenlijk
+voor het oprapen liggen.
+
+00:25:13.420 --> 00:25:17.991
+En ik denk als je dat gaat zien,
+als je dat gaat ervaren, dat het
+
+00:25:17.991 --> 00:25:19.820
+enthousiasme echt in
+overvloed gewoon komt.
+
+00:25:20.360 --> 00:25:23.540
+En dat er eerdere avonden zullen zijn
+of dagen dat je op een gegeven moment
+
+00:25:23.540 --> 00:25:25.660
+denkt nou ik moet maar
+eens een keer op bed.
+
+00:25:25.660 --> 00:25:28.400
+Of ik moet maar eens een
+keer dit doen of dat doen.
+
+00:25:28.580 --> 00:25:31.540
+Dan dat je op zoek moet
+gaan naar enthousiasme.
+
+00:25:32.160 --> 00:25:34.520
+Dus ik denk het begint
+bij gewoon beginnen.
+
+00:25:34.840 --> 00:25:36.340
+Jezelf misschien wel
+pushen om te beginnen.
+
+00:25:36.740 --> 00:25:38.740
+En dat het enthousiasme
+daar eerder uit volgt.
+
+00:25:39.780 --> 00:25:42.100
+En als we het dan toch hebben over
+beginnen, hoe ben je zelf begonnen?
+
+00:25:43.760 --> 00:25:44.380
+Weet je dat nog?
+
+00:25:45.420 --> 00:25:47.160
+Met AI of met...
+
+00:25:47.160 --> 00:25:47.600
+Met AI.
+
+00:25:50.240 --> 00:25:56.435
+Ja, een soort van nieuwsgierigheid
+naar hoe kan ik hetgene wat ik doe nog
+
+00:25:56.435 --> 00:25:57.320
+beter doen.
+
+00:25:58.260 --> 00:26:01.490
+Dus bij mij was het zo, ik werkte in
+een code editor en daar schrijf je code
+
+00:26:01.490 --> 00:26:01.680
+in.
+
+00:26:01.820 --> 00:26:03.760
+En dan kwam er op een gegeven
+moment een autocomplete in.
+
+00:26:04.220 --> 00:26:05.640
+En dat kon je dan aan of uit zetten.
+
+00:26:06.160 --> 00:26:08.120
+En daar kon je wat mee
+gaan experimenteren.
+
+00:26:08.440 --> 00:26:13.932
+En dat is van natuur een stukje
+nieuwsgierigheid en de behoefte om dingen
+
+00:26:13.932 --> 00:26:15.200
+beter te maken.
+
+00:26:18.200 --> 00:26:19.460
+Ja, ik denk dat dat het is.
+
+00:26:19.540 --> 00:26:21.680
+Gewoon de nieuwsgierigheid
+naar dingen beter maken.
+
+00:26:23.600 --> 00:26:25.880
+En ik denk ook dat...
+
+00:26:25.880 --> 00:26:26.880
+Ja, als je dat zo...
+
+00:26:26.880 --> 00:26:29.933
+Ik hoor ook wel eens verhalen van
+mensen die kijken er op een wat andere
+
+00:26:29.933 --> 00:26:30.340
+manier naar.
+
+00:26:30.460 --> 00:26:34.260
+Dus die zijn bijvoorbeeld bang dat als
+ze daar iets in doen, stel ze werken
+
+00:26:34.260 --> 00:26:35.020
+voor hun werkgever,
+
+00:26:35.100 --> 00:26:37.440
+dat stel ze maken hun
+eigen werk te efficiënt,
+
+00:26:37.920 --> 00:26:39.720
+dat ze dan op een gegeven
+moment niet meer nodig zijn.
+
+00:26:39.820 --> 00:26:41.520
+En dat hun baas hun niet meer nodig heeft.
+
+00:26:41.860 --> 00:26:44.300
+En dat ze daarmee hunzelf, als
+het ware, aan de kant zetten.
+
+00:26:44.420 --> 00:26:47.520
+Maar ik denk dat dat echt
+een hele grote denkfout is.
+
+00:26:47.620 --> 00:26:52.437
+Want voor elke baas is het zoveel
+interessanter om een medewerker te hebben
+
+00:26:52.437 --> 00:26:54.660
+die twintig keer zo efficiënt is.
+
+00:26:54.800 --> 00:26:57.400
+Ik denk dat geen één baas
+daar nee zou zeggen.
+
+00:26:57.520 --> 00:26:59.800
+Want als jij degene bent
+die dat kan creëren,
+
+00:27:00.440 --> 00:27:02.600
+dan zou je dat in het hele
+bedrijf kunnen creëren.
+
+00:27:02.740 --> 00:27:06.293
+Dus dan zou die je alleen maar veel
+en veel meer verantwoordelijkheden en
+
+00:27:06.293 --> 00:27:07.660
+kansen en geld willen geven.
+
+00:27:08.140 --> 00:27:10.160
+En die zou jou nooit wegsturen.
+
+00:27:10.280 --> 00:27:11.120
+Het zou nooit gebeuren.
+
+00:27:12.440 --> 00:27:16.043
+Ja, buiten ondernemers dus ook nog
+even een goede tip voor werkenden die
+
+00:27:16.043 --> 00:27:16.320
+luisteren.
+
+00:27:16.800 --> 00:27:17.580
+Ja, absoluut.
+
+00:27:19.060 --> 00:27:21.880
+Is er ook iets waar je de
+mist in bent gegaan met AI?
+
+00:27:21.880 --> 00:27:24.580
+Dus iets waar je graag de luisteraar
+voor zou willen beschermen?
+
+00:27:25.800 --> 00:27:27.820
+Iets wat ze vooral niet
+zouden moeten proberen?
+
+00:27:30.540 --> 00:27:37.173
+Nou ja, ik zou nu dingen kunnen noemen
+die door de maanden en de jaren heen
+
+00:27:37.173 --> 00:27:39.660
+zijn gebleken dat ze niet werken.
+
+00:27:40.520 --> 00:27:43.540
+Ja, dat is een lastige vraag.
+
+00:27:43.800 --> 00:27:47.996
+Terwijl je bezig bent, terwijl je
+dingen probeert, kom je altijd dingen
+
+00:27:47.996 --> 00:27:53.240
+tegen waar je achteraf van zegt van
+hey, dit was het niet, dit werkte niet.
+
+00:27:53.660 --> 00:27:56.180
+Maar ik denk dat het
+eigenlijk nooit een fout is.
+
+00:27:56.300 --> 00:27:58.360
+Want je bent wel dingen aan het
+proberen en je leert daarvan.
+
+00:27:59.840 --> 00:28:06.215
+Dus ik zou zeggen dat de grootste
+fout is dat je juist niet dingen gaat
+
+00:28:06.215 --> 00:28:06.640
+proberen.
+
+00:28:06.720 --> 00:28:10.320
+Dus eigenlijk hoe meer fouten je maakt
+in het bouwen van dingen, hoe...
+
+00:28:10.320 --> 00:28:12.878
+Dat klinkt misschien gek, maar hoe beter
+het eigenlijk is, want je bent aan
+
+00:28:12.878 --> 00:28:14.340
+het leren en je bent aan het uitproberen.
+
+00:28:15.180 --> 00:28:18.273
+Zelfs de fouten die je maakt zijn
+uiteindelijk onderdeel van de lessen die
+
+00:28:18.273 --> 00:28:19.700
+je er weer uit kunt trekken.
+
+00:28:19.940 --> 00:28:24.076
+Ja, zeker. En er zit misschien een
+beetje een balans in als je op een
+
+00:28:24.076 --> 00:28:26.833
+gegeven moment echt dat enthousiasme
+hebt van nieuwe dingen ontwikkelen,
+
+00:28:26.833 --> 00:28:27.660
+dingen beter maken.
+
+00:28:27.740 --> 00:28:31.660
+Dan kan je daar soms iets te ver in
+gaan, vooral als je werkt met klanten.
+
+00:28:32.220 --> 00:28:35.487
+Bijvoorbeeld van wat mij wel vaker is
+overkomen is dat ik op de achtergrond
+
+00:28:35.487 --> 00:28:38.987
+dan bezig was met een systeem waarin
+ik de visie had van dit gaat zoveel
+
+00:28:38.987 --> 00:28:41.320
+beter worden, dit gaat zoveel
+fijner voor de klant worden.
+
+00:28:42.140 --> 00:28:45.077
+Ik ben, het is eigenlijk nog niet
+klaar, het is eigenlijk over drie weken
+
+00:28:45.077 --> 00:28:48.224
+klaar, maar ik ben nu weer een website
+bezig voor een klant en eigenlijk zou
+
+00:28:48.224 --> 00:28:51.370
+ik het zonde vinden om die website
+van die klant op die oude manier te
+
+00:28:51.370 --> 00:28:51.580
+bouwen.
+
+00:28:51.940 --> 00:28:54.989
+Want dan is het straks veel meer werk
+om hem over te zetten naar die nieuwe
+
+00:28:54.989 --> 00:28:55.180
+manier.
+
+00:28:55.800 --> 00:28:58.406
+Maar die nieuwe manier is nog net niet
+helemaal af, maar ik durf het wel
+
+00:28:58.406 --> 00:28:58.580
+aan.
+
+00:28:58.580 --> 00:29:00.420
+Dus ik zet die klant er alvast op.
+
+00:29:01.540 --> 00:29:06.296
+Vervolgens loopt de klant tegen wel wat
+problemen aan en misschien vinden ze
+
+00:29:06.296 --> 00:29:07.760
+dat niet zo fijn.
+
+00:29:07.900 --> 00:29:12.412
+Dus dat zou iets zijn waarvan ik zou
+zeggen vanuit mijn bird's eye view is
+
+00:29:12.412 --> 00:29:15.120
+het zelfs in die gevallen
+het altijd nog waard.
+
+00:29:15.280 --> 00:29:20.740
+Want vervolgens die problemen fixen
+is minder werk dan het helemaal weer
+
+00:29:20.740 --> 00:29:22.560
+overzetten van het systeem.
+
+00:29:23.760 --> 00:29:25.180
+Maar het verschilt natuurlijk
+heel erg per mens.
+
+00:29:25.180 --> 00:29:28.559
+Sommige mensen vinden die probleempje
+zo vervelend en die boeit die
+
+00:29:28.559 --> 00:29:29.480
+verbeteringen veel minder.
+
+00:29:30.040 --> 00:29:32.818
+Dus ik denk dat het daarin wel
+belangrijk is dat als je het voor iemand
+
+00:29:32.818 --> 00:29:34.300
+anders doet en niet voor
+je eigen processen,
+
+00:29:34.620 --> 00:29:36.180
+dat je dat wel goed met
+de klant communiceert.
+
+00:29:36.260 --> 00:29:39.760
+Van hey, vind je het goed om hier
+wat extra stappen in te zetten?
+
+00:29:39.900 --> 00:29:42.760
+Dus weten dat je misschien wat meer
+voorloopt en uiteindelijk meer
+
+00:29:42.760 --> 00:29:43.020
+profiteert.
+
+00:29:43.400 --> 00:29:45.180
+Maar misschien wel nog tegen
+wat fouten aan gaat lopen.
+
+00:29:46.180 --> 00:29:49.641
+Naar veel gevallen zou dat dan ja zijn,
+maar het is denk ik wel goed om te
+
+00:29:49.641 --> 00:29:51.880
+filteren dat dat voor sommige
+klanten niet is wat ze willen.
+
+00:29:51.880 --> 00:29:54.540
+Zodat je dat bij hun dus
+gewoon eventjes niet doet dan.
+
+00:29:54.900 --> 00:29:59.250
+Oké, dus zou je zeggen dat je ook naar
+elke klanten transparant bent, dat je
+
+00:29:59.250 --> 00:30:00.700
+AI gebruikt in je werkzaamheden?
+
+00:30:01.280 --> 00:30:03.100
+Ja, zeker.
+
+00:30:03.320 --> 00:30:06.974
+En ik probeer juist te laten zien aan
+mijn klanten, door met Fulldev te
+
+00:30:06.974 --> 00:30:08.540
+werken loop je voor op AI.
+
+00:30:08.980 --> 00:30:11.220
+Dus dat is ook weer een
+manier om er naar te kijken.
+
+00:30:11.220 --> 00:30:15.106
+Ik denk dat, ik zou natuurlijk kunnen
+zeggen, nee wij werken niet met AI en
+
+00:30:15.106 --> 00:30:16.920
+we kunnen nog niet met AI werken.
+
+00:30:17.340 --> 00:30:20.734
+Maar mijn ervaring is grotendeels dat
+de meeste bedrijven willen dingen met
+
+00:30:20.734 --> 00:30:21.300
+AI doen.
+
+00:30:21.860 --> 00:30:26.769
+En ik geloof er heel erg in dat
+bedrijven, mensen hebben bijvoorbeeld een
+
+00:30:26.769 --> 00:30:28.280
+bepaalde kennis van AI.
+
+00:30:28.460 --> 00:30:30.900
+Maar ze zitten er niet elke dag mee bezig.
+
+00:30:30.980 --> 00:30:31.580
+Ik doe dat wel.
+
+00:30:31.580 --> 00:30:36.821
+Dus op het moment dat ik een jaar
+voorloop in ontwikkelingen, dan wordt
+
+00:30:36.821 --> 00:30:39.240
+hoeveel je daarvan
+profiteert steeds groter.
+
+00:30:39.320 --> 00:30:42.440
+Want die ontwikkeling van AI die gaat
+exponentieel, dus die gaat zoals een
+
+00:30:42.440 --> 00:30:42.680
+grafiek.
+
+00:30:43.260 --> 00:30:46.042
+Nou, als je hier zit, dan is het
+verschil tussen die twee eigenlijk maar
+
+00:30:46.042 --> 00:30:46.440
+heel klein.
+
+00:30:46.780 --> 00:30:49.700
+Maar als het een jaar doortrekt, omdat
+die ontwikkeling steeds sneller gaat,
+
+00:30:49.700 --> 00:30:52.620
+wordt het verschil van een jaar
+voorlopen echt op de cutting edge.
+
+00:30:52.720 --> 00:30:53.720
+En die wordt steeds groter.
+
+00:30:54.480 --> 00:30:58.175
+Dus juist door te laten zien aan mijn
+klanten van, nee als je met ons werkt,
+
+00:30:58.175 --> 00:31:01.640
+dan kun je nog meer van AI profiteren
+omdat je je eentje zou kunnen doen.
+
+00:31:02.180 --> 00:31:05.420
+Dat is de grootste reden waar klanten
+op dit moment voor ons voor kiezen.
+
+00:31:06.120 --> 00:31:10.422
+En als ik dat niet zou doen, als ik
+dat achter zou houden, dan is het
+
+00:31:10.422 --> 00:31:13.380
+eigenlijk wachten tot ze weggaan
+en tot het allemaal stuk loopt.
+
+00:31:13.500 --> 00:31:16.575
+Want dan doe je alleen maar datgene
+wat een AI net zo goed kan doen en dan
+
+00:31:16.575 --> 00:31:17.660
+hebben ze uiteindelijk niet meer nodig.
+
+00:31:18.200 --> 00:31:21.160
+Dus eigenlijk alleen maar positieve
+signalen altijd van klanten?
+
+00:31:21.480 --> 00:31:24.720
+Ja, oké.
+
+00:31:24.800 --> 00:31:26.900
+Of tenminste alleen maar
+positieve signalen.
+
+00:31:28.160 --> 00:31:31.480
+Dat sommige mensen zijn
+wat huiverig voor AI.
+
+00:31:32.240 --> 00:31:33.440
+Die moeten gewoon niet bij ons zijn.
+
+00:31:34.500 --> 00:31:37.180
+Wij geloven heel erg in AI,
+in de ontwikkeling van AI.
+
+00:31:37.580 --> 00:31:39.400
+Het is hier, je kunt
+ervan vinden wat je wil.
+
+00:31:40.220 --> 00:31:43.867
+Ik denk in alles wat er is in de wereld
+kun je het slechte vinden, in alles
+
+00:31:43.867 --> 00:31:44.940
+kun je het goede vinden.
+
+00:31:45.280 --> 00:31:46.380
+Het is met net hoe je het gebruikt.
+
+00:31:46.860 --> 00:31:51.372
+En als wij voorlopen op AI en wij
+gebruiken het op goede manieren om dingen
+
+00:31:51.372 --> 00:31:54.080
+beter te maken voor de
+ondernemers, voor de bezoekers.
+
+00:31:54.580 --> 00:31:57.220
+Ja, dan is dat gewoon
+alleen maar positief.
+
+00:31:57.660 --> 00:32:00.540
+En dan is dat juist een hele
+positieve bijdrage, denk ik.
+
+00:32:00.540 --> 00:32:02.460
+Dus ik wil ook vooral met klanten werken.
+
+00:32:02.740 --> 00:32:04.920
+Eigenlijk, ik wil alleen maar met
+klanten werken die dat ook zo zien.
+
+00:32:06.600 --> 00:32:10.341
+En als we het dan hebben over een
+positieve bijdrage, wat is het mooiste
+
+00:32:10.341 --> 00:32:13.280
+voorbeeld van een klant die dankzij AI
+een bedrijfsprobleem heeft opgelost?
+
+00:32:16.460 --> 00:32:19.916
+Nou, het is eigenlijk gewoon een heleboel
+weggegooide tijd wat je niet meer
+
+00:32:19.916 --> 00:32:20.980
+hoeft weg te gooien.
+
+00:32:20.980 --> 00:32:26.452
+Dus niemand vindt het leuk als je
+bijvoorbeeld een website aanpast en je
+
+00:32:26.452 --> 00:32:30.240
+weet van oké, ik wil deze
+drie pagina's toevoegen.
+
+00:32:30.400 --> 00:32:34.059
+Want daarin willen wij iets vertellen
+aan onze bezoeker wat de bezoeker wil
+
+00:32:34.059 --> 00:32:34.340
+weten.
+
+00:32:34.980 --> 00:32:38.717
+Dan heb je dat idee soms best wel snel
+in je hoofd en dan moet je nog met je
+
+00:32:38.717 --> 00:32:40.880
+muis en je toetsenbord gaan
+klikken om dat allemaal te doen.
+
+00:32:41.000 --> 00:32:44.420
+Nou ja, dat is gewoon niet
+heel leuk om te doen.
+
+00:32:44.780 --> 00:32:46.880
+En ik denk dat dat met
+zoveel dingen het geval is.
+
+00:32:47.400 --> 00:32:51.618
+En als je dat allemaal kunt automatiseren
+door gewoon, of automatiseren en
+
+00:32:51.618 --> 00:32:55.837
+makkelijker kunt maken door gewoon een
+zin bijvoorbeeld in te spreken naar
+
+00:32:55.837 --> 00:32:56.540
+die AI.
+
+00:32:57.000 --> 00:32:58.320
+En dat die op de achtergrond alles doet.
+
+00:32:59.160 --> 00:33:02.505
+Ja, dat bespaart je gewoon een hoop
+tijd en die kan je aan veel leukere,
+
+00:33:02.505 --> 00:33:03.620
+mooiere en interessantere dingen besteden.
+
+00:33:04.440 --> 00:33:07.947
+Is dat een concreet voorbeeld wat jij
+hebt gebouwd als je kan inspreken om
+
+00:33:07.947 --> 00:33:09.200
+je website aan te passen?
+
+00:33:09.200 --> 00:33:12.840
+Ja, nou hoe wij werken is, wij werken
+met koppelingen met de tools die
+
+00:33:12.840 --> 00:33:13.620
+ondernemers al gebruiken.
+
+00:33:13.780 --> 00:33:15.820
+Dus we zien veel ondernemers
+gebruiken in ChatGPT, in Claude.
+
+00:33:16.260 --> 00:33:20.669
+En we zijn heel erg op de hoogte van
+dat klanten over het algemeen niet erop
+
+00:33:20.669 --> 00:33:23.700
+zitten te wachten om te veel
+te veranderen in hun workflow.
+
+00:33:24.520 --> 00:33:27.440
+Maar als je dingen makkelijker kan
+maken, dan is dat natuurlijk mooi.
+
+00:33:27.580 --> 00:33:30.852
+Dus als zij al in een ChatGPT of in een
+Claude werken, dan is het heel mooi
+
+00:33:30.852 --> 00:33:32.200
+om daar een koppeling in te leggen.
+
+00:33:32.320 --> 00:33:33.940
+Dus wij hebben daar een MCP voor gemaakt.
+
+00:33:34.120 --> 00:33:37.920
+Dat kan je ook als plugin installeren
+in je ChatGPT of in je Claude.
+
+00:33:38.420 --> 00:33:43.887
+En met die plugin kun je gewoon tegen
+je AI zeggen, op de plek waar je al
+
+00:33:43.887 --> 00:33:46.460
+met je AI werkt, maak bijvoorbeeld
+een offerteformulierpagina.
+
+00:33:46.800 --> 00:33:50.739
+Gebruik het format van onze contactpagina,
+maar zorg ervoor dat je hier wat
+
+00:33:50.739 --> 00:33:52.860
+meer van deze en deze velden hebt.
+
+00:33:52.960 --> 00:33:55.620
+Dat je er wat meer over de prijzen
+opzet, et cetera, et cetera.
+
+00:33:56.100 --> 00:33:59.729
+En die inspreektool, dus door iets te
+gaan zeggen in plaats van te typen,
+
+00:33:59.729 --> 00:34:02.580
+dat zit gewoon in een ChatGPT
+en in een Claude verwerkt.
+
+00:34:02.720 --> 00:34:05.520
+Dus het is en dat ze dan in de omgeving
+werken waar ze al bekend mee zijn.
+
+00:34:06.660 --> 00:34:08.800
+En we hoeven het niet te ontwikkelen.
+
+00:34:08.920 --> 00:34:12.940
+Dus het is gewoon veel goedkoper
+en goedkoper voor de klant.
+
+00:34:12.940 --> 00:34:17.200
+Ja, en hoor ik je MCP zeggen? Wat is dat?
+
+00:34:18.180 --> 00:34:22.900
+Een MCP is ook weer een van die, wat
+ik eigenlijk net zei over skill files.
+
+00:34:24.100 --> 00:34:28.140
+Een MCP is ook weer een
+standaard die is ontstaan.
+
+00:34:28.360 --> 00:34:33.399
+Dus ook in de beginfase van AI waren
+er allemaal verschillende manieren om
+
+00:34:33.399 --> 00:34:36.500
+met systemen, met applicaties
+en zo te communiceren.
+
+00:34:37.200 --> 00:34:41.120
+Dus het komt er eigenlijk op neer, het
+is een soort koppelstukje tussen een
+
+00:34:41.120 --> 00:34:42.240
+AI en een dashboard.
+
+00:34:42.440 --> 00:34:49.280
+Dus stel je hebt je administratie, je
+boekhoudpakket, nou wil je misschien
+
+00:34:49.280 --> 00:34:51.560
+een conceptfactuur kunnen klaarzetten.
+
+00:34:52.200 --> 00:34:55.025
+Nou ja, jij als mens gaat dat met je
+muis en je toetsenbord doen, maar het
+
+00:34:55.025 --> 00:34:57.850
+is natuurlijk niet heel efficiënt voor
+een AI om dat ook met een muis en een
+
+00:34:57.850 --> 00:34:58.380
+toetsenbord te doen.
+
+00:34:58.480 --> 00:35:00.949
+Dat zijn makkelijkere manieren, want
+het zijn gewoon twee computers die met
+
+00:35:00.949 --> 00:35:01.360
+elkaar praten.
+
+00:35:01.560 --> 00:35:07.944
+Dus een MCP is een soort taal die die
+AI-chat spreekt met een dashboard,
+
+00:35:07.944 --> 00:35:10.680
+zodat die acties kan gaan uitvoeren.
+
+00:35:10.680 --> 00:35:13.960
+Dus bijvoorbeeld een
+conceptfactuur klaarzetten.
+
+00:35:15.000 --> 00:35:15.400
+Oké.
+
+00:35:15.860 --> 00:35:20.361
+Sommige ondernemers denken dan ook
+dat met dit alles best wel een duur
+
+00:35:20.361 --> 00:35:21.400
+grapje kan worden.
+
+00:35:22.680 --> 00:35:26.580
+Heb je zelf een indicatie hoeveel
+je nu ongeveer aan AI uitgeeft?
+
+00:35:27.080 --> 00:35:32.660
+Ik geef nu ongeveer 1000 euro per
+maand uit aan AI-abonnementen.
+
+00:35:33.700 --> 00:35:38.788
+Dat is dus pro-abonnement bij Claude,
+ChatGPT, Google, Facebook en nog een
+
+00:35:38.788 --> 00:35:40.060
+paar kleine dingetjes.
+
+00:35:41.220 --> 00:35:45.720
+Maar dat is voor mij, ik ben
+hier, ik doe alles met AI.
+
+00:35:45.940 --> 00:35:49.620
+Dus 1000 euro, die heb ik al lang
+terugverdiend en dat is op twee manieren.
+
+00:35:49.620 --> 00:35:53.754
+Dat is ten eerste die abonnementen van
+een ChatGPT in een Claude, die zijn
+
+00:35:53.754 --> 00:35:54.640
+hartstikke hard gefund.
+
+00:35:55.380 --> 00:35:59.390
+Dus op het moment dat je 200 euro per
+maand uitbesteedt aan een abonnement,
+
+00:35:59.390 --> 00:36:03.687
+dan krijg je daar misschien wel voor,
+als je het goed benut, voor 8000 euro
+
+00:36:03.687 --> 00:36:04.260
+aan waarde.
+
+00:36:05.320 --> 00:36:08.000
+Dus ze investeren heel erg
+in die abonnementen nu nog.
+
+00:36:08.480 --> 00:36:11.336
+En dan kan je van vinden van, ja, dat
+is een risico, wat als ze dat later
+
+00:36:11.336 --> 00:36:12.680
+niet doen, ja, ze doen het nu wel.
+
+00:36:12.800 --> 00:36:14.140
+Dus ik zou zeggen,
+profiteer er lekker van.
+
+00:36:15.100 --> 00:36:21.154
+Plus, het scheelt mij in een week, ja,
+als ik hetgene wat ik nu in een week
+
+00:36:21.154 --> 00:36:26.140
+kan doen, dat kon ik eerst letterlijk
+nog niet eens in een jaar doen.
+
+00:36:27.020 --> 00:36:30.300
+Dus, nou ja, dit is 1000 euro, ja.
+
+00:36:30.660 --> 00:36:37.396
+Ik denk, als dat de manier is hoe
+je naar kijkt, dan, ja, er zit zo
+
+00:36:37.396 --> 00:36:39.080
+ongelooflijk veel waarde in.
+
+00:36:39.200 --> 00:36:43.160
+Een AI kan doen wat tien medewerkers
+kunnen doen, dan hebben we het over
+
+00:36:43.160 --> 00:36:45.140
+zoveel meer geld dan wat het kost.
+
+00:36:45.240 --> 00:36:47.080
+Het is echt een bizar groot verschil.
+
+00:36:47.280 --> 00:36:51.920
+Het zijn weinig investeringen die zo
+snel zichzelf terugverdienen, zeg maar.
+
+00:36:52.280 --> 00:36:56.093
+Ja, nou, ik heb hier staan hoe
+bepaal je of de investering zichzelf
+
+00:36:56.093 --> 00:36:59.907
+terugverdient, maar dat heb je nu
+duidelijk gemaakt dat dat zeker uit moet
+
+00:36:59.907 --> 00:37:00.200
+kunnen.
+
+00:37:00.780 --> 00:37:02.440
+Ja, ja, het is zo goedkoop.
+
+00:37:03.140 --> 00:37:06.580
+Het is, ja, daar zou ik niet
+eens over nadenken persoonlijk.
+
+00:37:06.660 --> 00:37:07.540
+Dat is het gewoon, ja.
+
+00:37:08.580 --> 00:37:10.600
+Ja, het zijn misschien
+uitzonderingen natuurlijk, hè.
+
+00:37:10.600 --> 00:37:12.660
+Ik begrijp het natuurlijk wel een
+beetje vanuit mijn eigen wereldje.
+
+00:37:13.880 --> 00:37:17.975
+Maar bijvoorbeeld in de webdevelopment
+wereld, als een developer nu geen
+
+00:37:17.975 --> 00:37:23.188
+abonnement heeft bij een AI-bedrijf,
+dan zou ik echt zeggen, waar ben je mee
+
+00:37:23.188 --> 00:37:23.560
+bezig?
+
+00:37:23.700 --> 00:37:26.787
+Dat is echt gewoon, je bent een dief
+van je eigen tijd en van je eigen
+
+00:37:26.787 --> 00:37:26.980
+portemonnee.
+
+00:37:28.940 --> 00:37:30.180
+Ja, helder.
+
+00:37:30.780 --> 00:37:34.773
+We hebben het natuurlijk ook gehad over
+processen, we hebben het gehad over
+
+00:37:34.773 --> 00:37:35.080
+standaardiseren.
+
+00:37:35.940 --> 00:37:40.750
+Daar heb je uiteindelijk ook in je
+eigen bedrijf eigenlijk aan ondervonden
+
+00:37:40.750 --> 00:37:45.560
+hoe het dan ook is om daarvan te
+profiteren, als zijnde AI-gebruiker.
+
+00:37:46.920 --> 00:37:50.653
+Stel, ik heb een bedrijf met 10
+medewerkers en ik gebruik AI op dit moment
+
+00:37:50.653 --> 00:37:51.400
+eigenlijk nog nauwelijks.
+
+00:37:51.900 --> 00:37:53.900
+Hoe zou je mij de komende
+30 dagen op weg helpen?
+
+00:37:56.620 --> 00:38:00.340
+Nou ja, verschillende partijen benaderen
+dit vanuit verschillende manieren.
+
+00:38:00.780 --> 00:38:04.740
+Er zitten best wel veel partijen
+tegenwoordig die benaderen het meer vanuit
+
+00:38:04.740 --> 00:38:05.400
+de opleidingskant.
+
+00:38:06.000 --> 00:38:11.740
+Mensen en ondernemers en medewerkers
+leren om met AI om te gaan.
+
+00:38:11.840 --> 00:38:15.693
+Ik denk dat het wel één deel is,
+maar dat is niet de kant waar wij op
+
+00:38:15.693 --> 00:38:15.920
+focussen.
+
+00:38:16.000 --> 00:38:21.824
+Dus wij focussen echt op het maken van
+producten die makkelijker zijn in het
+
+00:38:21.824 --> 00:38:22.240
+gebruik.
+
+00:38:22.800 --> 00:38:27.744
+Dus je kan vanuit bijvoorbeeld een
+ChatGPT of een Codex of een Claude kun je
+
+00:38:27.744 --> 00:38:31.040
+alles doen, maar je kunt ook daarin
+kant-en-klare dingen aanleveren.
+
+00:38:31.580 --> 00:38:36.113
+Dus bedrijven zouden hun eigen website
+kunnen maken in code, in een Claude
+
+00:38:36.113 --> 00:38:40.994
+en daarvan ook vanuit hun eigen cloud
+zouden ze die kunnen bewerken en dat
+
+00:38:40.994 --> 00:38:42.040
+soort dingen allemaal.
+
+00:38:42.840 --> 00:38:45.980
+Maar dat kost hun misschien,
+nou, honderd uur om te doen.
+
+00:38:46.700 --> 00:38:50.032
+En ons lukt dat misschien hetzelfde werk
+in tien uur, omdat wij daar de hele
+
+00:38:50.032 --> 00:38:50.920
+dag mee bezig zijn.
+
+00:38:51.300 --> 00:38:55.132
+En vervolgens leveren wij zo'n MCP,
+zo'n koppeling met hun AI, waarin ze
+
+00:38:55.132 --> 00:38:58.080
+hetzelfde eigenlijk kunnen doen
+wat ze zelf zouden kunnen doen.
+
+00:38:58.820 --> 00:39:01.445
+Alleen, de investering is gewoon
+anders. Dus wat dat betreft is het
+
+00:39:01.445 --> 00:39:02.320
+spelletje ook niet veranderd.
+
+00:39:02.400 --> 00:39:06.798
+Want dat is net als voorheen. Je
+schakelt een partij in of je neemt
+
+00:39:06.798 --> 00:39:11.509
+misschien iemand aan om iets te doen,
+omdat diegene dat de hele tijd doet en
+
+00:39:11.509 --> 00:39:13.080
+daar het beste in is.
+
+00:39:13.720 --> 00:39:17.370
+Ja, dat is niet anders met AI. Dus als
+je dingen wil bouwen met AI, dan zou
+
+00:39:17.370 --> 00:39:21.020
+ik zeggen ga je iemand vragen die de
+hele dag dingen met AI aan het doen is.
+
+00:39:21.060 --> 00:39:24.276
+Of huur iemand in of neem iemand aan
+die dat de hele dag gaat doen, want die
+
+00:39:24.276 --> 00:39:25.600
+wordt daar dan gewoon het beste in.
+
+00:39:25.780 --> 00:39:29.940
+En dat is natuurlijk gewoon hetzelfde
+spelletje als in elk stukje werk van
+
+00:39:29.940 --> 00:39:30.900
+bedrijven, denk ik.
+
+00:39:31.540 --> 00:39:35.498
+Dus zoek als eerste de specialist op
+in AI, zeg maar, die het meest op weg
+
+00:39:35.498 --> 00:39:36.240
+zou kunnen helpen.
+
+00:39:36.580 --> 00:39:42.958
+Ja, dat zou ik wel zeggen. En ja, ik
+zou wel zeggen zoek de specialist op of
+
+00:39:42.958 --> 00:39:45.960
+word zelf de specialist.
+Dat kan natuurlijk ook.
+
+00:39:46.420 --> 00:39:50.748
+Alle informatie staat online. Alles
+is te vinden. Daar heb je mij in
+
+00:39:50.748 --> 00:39:52.080
+principe niet bij nodig.
+
+00:39:52.080 --> 00:39:55.740
+Maar de vraag is van, stel je wil het
+zelf doen, dan kun je dat gaan doen.
+
+00:39:55.900 --> 00:39:59.651
+Maar dat is ook meer een stukje
+positionering, een stukje visie van je
+
+00:39:59.651 --> 00:39:59.940
+bedrijf.
+
+00:40:00.020 --> 00:40:02.400
+Wat wil je dat wij als
+bedrijf goed in gaan worden?
+
+00:40:02.680 --> 00:40:05.140
+Bijvoorbeeld het voorbeeld
+van een administratiekantoor.
+
+00:40:05.560 --> 00:40:09.239
+Wil je het administratiekantoor worden
+die ook echt een expert is in het
+
+00:40:09.239 --> 00:40:11.220
+bouwen van die systemen rond
+een administratiekantoor?
+
+00:40:11.740 --> 00:40:13.040
+Valt best wel wat over te zeggen, denk ik.
+
+00:40:13.080 --> 00:40:15.000
+Want dan heb je dat allemaal in-house.
+
+00:40:15.140 --> 00:40:17.640
+Kan je echt wel, kan wel echt
+een heel mooi iets worden.
+
+00:40:17.640 --> 00:40:20.327
+Maar misschien heb je als ondernemer
+wel zoiets van, ik wil dat helemaal
+
+00:40:20.327 --> 00:40:20.740
+niet doen.
+
+00:40:20.840 --> 00:40:21.540
+Ik vind dat helemaal niet leuk.
+
+00:40:21.640 --> 00:40:23.820
+En ik vind het veel leuker om daarin
+de samenwerking op te zoeken.
+
+00:40:25.200 --> 00:40:25.840
+Ja, helder.
+
+00:40:26.460 --> 00:40:28.760
+Oké. Nou, ik denk dat dat is voor vandaag.
+
+00:40:29.040 --> 00:40:29.180
+Oké.
+
+00:40:29.180 --> 00:40:30.300
+Ik wil je heel erg bedanken voor je tijd.
+
+00:40:30.480 --> 00:40:31.000
+Dank je wel.
+
+00:40:31.620 --> 00:40:32.180
+Ja, geen probleem.
+
+00:40:32.300 --> 00:40:32.920
+Jij ook bedankt.

@@ -42,7 +42,7 @@ const email = `mailto:${contact.email}?subject=${encodeURIComponent(page.label)}
         {page.lead}
       </TypographyLead>
       <p class="mt-6 text-sm font-medium text-balance">{page.format}</p>
-      <div class="mt-7 flex flex-wrap justify-center gap-3">
+      <div class="mt-7 grid w-full max-w-64 gap-3 sm:flex sm:max-w-none sm:justify-center">
         <Button as="a" href={`${whatsapp}?text=${message}`} size="lg">
           <Icon name="message-circle" />
           {button.label}
@@ -54,7 +54,7 @@ const email = `mailto:${contact.email}?subject=${encodeURIComponent(page.label)}
       </div>
     </SectionContainer>
   </Section>
-  <Section id="werkdag">
+  <Section id="werkdag" class="py-16! sm:py-24!">
     <SectionContainer>
       <div class="section-head-center">
         <SectionTitle>{workday.title}</SectionTitle>
@@ -80,7 +80,7 @@ const email = `mailto:${contact.email}?subject=${encodeURIComponent(page.label)}
       </p>
     </SectionContainer>
   </Section>
-  <Section>
+  <Section class="py-16! sm:py-24!">
     <SectionContainer>
       <div class="mx-auto flex max-w-4xl flex-col items-center gap-10 md:flex-row md:gap-16">
         <div class="panel aspect-4/5 w-full max-w-64 shrink-0 bg-muted lg:max-w-80">
@@ -106,16 +106,18 @@ const email = `mailto:${contact.email}?subject=${encodeURIComponent(page.label)}
       </div>
     </SectionContainer>
   </Section>
-  <Section>
+  <Section class="py-16! sm:py-24!">
     <SectionContainer>
       <div class="section-head-center">
         <SectionTitle>{session.title}</SectionTitle>
       </div>
-      <ol class="mx-auto mt-12 grid max-w-5xl gap-10 sm:grid-cols-3">
+      <ol class="mx-auto mt-10 grid max-w-5xl gap-9 md:grid-cols-3">
         {session.items.map((item) => (
           <li class="flex flex-col items-start gap-3">
-            <Icon name={item.icon} class="mb-2 size-6" />
-            <h3 class="font-semibold text-balance">{item.title}</h3>
+            <Icon name={item.icon} class="mb-1 size-6" />
+            <h3 class="text-lg font-semibold tracking-tight text-balance">
+              {item.title}
+            </h3>
             <p class="text-copy text-pretty text-muted-foreground">
               {item.description}
             </p>
@@ -124,7 +126,7 @@ const email = `mailto:${contact.email}?subject=${encodeURIComponent(page.label)}
       </ol>
     </SectionContainer>
   </Section>
-  <Section>
+  <Section class="py-16! sm:py-24!">
     <SectionContainer>
       <div class="section-head-center">
         <SectionTitle>{why.title}</SectionTitle>
