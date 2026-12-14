@@ -1,6 +1,9 @@
 ---
 import { getImage, Picture } from "astro:assets"
-import type { VideoObject, WithContext } from "schema-dts"
+import ArrowDown from "@lucide/astro/icons/arrow-down"
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right"
+import ChevronDown from "@lucide/astro/icons/chevron-down"
+import type { AudioObject, VideoObject, WithContext } from "schema-dts"
 
 import type { HomeSchema } from "@/schemas/pages/home"
 import { getYoutubeId } from "@/lib/video"
@@ -9,10 +12,10 @@ import { Button } from "@/components/ui/button"
 import {
   Section,
   SectionContainer,
-  SectionDescription,
   SectionTitle,
 } from "@/components/ui/section"
 import { TypographyH1, TypographyLead } from "@/components/ui/typography"
+import Recording from "@/components/elements/recording.astro"
 import VideoTile from "@/components/elements/video-tile.astro"
 
 type Props = {
@@ -21,17 +24,39 @@ type Props = {
 
 const { page } = Astro.props
 const { hero, videos } = page
+const { talk, podcast } = videos
 
-// Each video for search engines, with its frame and first posting date; a
-// Short also with the player the page plays it in.
+function isoDuration(duration: string) {
+  const [minutes, seconds] = duration.split(":").map(Number)
+  return `PT${minutes}M${seconds}S`
+}
+
+const audioData: WithContext<AudioObject> = {
+  "@context": "https://schema.org",
+  "@type": "AudioObject",
+  name: `${podcast.show} ${podcast.host} | ${podcast.title}`,
+  description: podcast.details,
+  inLanguage: "nl",
+  encodingFormat: "audio/mpeg",
+  duration: isoDuration(podcast.duration),
+  contentUrl: new URL(podcast.src, Astro.site).href,
+  url: new URL("/#podcast", Astro.site).href,
+}
+
+// Each video with its first posting date and, for YouTube, its inline player.
 const videoData: WithContext<VideoObject>[] = await Promise.all(
-  videos.items.map(async (video) => {
+  [talk, ...videos.items].map(async (video) => {
     const thumbnail = await getImage({ src: video.thumbnail, width: 720 })
     const id = getYoutubeId(video.href)
     return {
       "@context": "https://schema.org",
       "@type": "VideoObject",
       name: video.title,
+      ...(video === talk && {
+        description: talk.details,
+        duration: isoDuration(talk.duration),
+        inLanguage: "en",
+      }),
       thumbnailUrl: new URL(thumbnail.src, Astro.site).href,
       uploadDate: video.date.toISOString(),
       url: video.href,
@@ -45,17 +70,18 @@ const videoData: WithContext<VideoObject>[] = await Promise.all(
   <script
     slot="head"
     type="application/ld+json"
-    set:html={JSON.stringify(videoData).replaceAll("<", "\\u003c")}
+    set:html={JSON.stringify([...videoData, audioData]).replaceAll(
+      "<",
+      "\\u003c"
+    )}
   />
-  <Section class="pt-16! sm:pt-24!">
+  <Section id="intro" class="pt-12! pb-16! sm:pt-16! sm:pb-24!">
     <SectionContainer class="flex flex-col items-center text-center">
-      <TypographyH1 size="lg" class="max-w-(--fd-measure)">
-        {hero.title}
-      </TypographyH1>
-      <TypographyLead class="mt-6 max-w-(--fd-measure-narrow)">
+      <TypographyH1 size="lg">{hero.title}</TypographyH1>
+      <TypographyLead class="mt-5 max-w-(--fd-measure-narrow)">
         {hero.description}
       </TypographyLead>
-      <div class="mt-9 flex flex-wrap justify-center gap-3">
+      <div class="action-pair mt-8 flex flex-wrap justify-center gap-3">
         {hero.buttons.map((button, index) => (
           <Button
             as="a"
@@ -64,50 +90,141 @@ const videoData: WithContext<VideoObject>[] = await Promise.all(
             variant={index === 0 ? "default" : "outline"}
           >
             {button.label}
+            {button.href.includes("#") && <ArrowDown aria-hidden="true" />}
           </Button>
         ))}
       </div>
-      <div class="panel mt-16 aspect-4/5 w-full max-w-80 bg-muted sm:mt-20">
-        <Picture
-          src={hero.image.src}
-          alt={hero.image.alt}
-          formats={["avif"]}
-          fallbackFormat="webp"
-          pictureAttributes={{ class: "contents" }}
-          widths={[320, 480, 640, 960]}
-          sizes="20rem"
-          loading="eager"
-          fetchpriority="high"
-          class="size-full object-cover"
-        />
+      <div class="portraits mt-12 sm:mt-16">
+        {[hero.stage, hero.image.src, hero.conversation].map((src, index) => (
+          <div class="panel aspect-4/5 bg-muted">
+            <Picture
+              src={src}
+              alt={index === 1 ? hero.image.alt : ""}
+              formats={["avif"]}
+              fallbackFormat="webp"
+              pictureAttributes={{ class: "contents" }}
+              widths={[180, 240, 320, 448, 640, 960].filter(
+                (w) => w <= src.width
+              )}
+              sizes={index === 1 ? "min(50vw, 25rem)" : "min(32vw, 16rem)"}
+              loading="eager"
+              fetchpriority={index === 1 ? "high" : "auto"}
+              class="size-full object-cover"
+            />
+          </div>
+        ))}
       </div>
     </SectionContainer>
   </Section>
 
-  <Section id={videos.id}>
-    <SectionContainer class="flex flex-col">
+  <Section id={videos.id} class="py-16! sm:py-24!">
+    <SectionContainer>
       <div class="section-head-center">
         <SectionTitle>{videos.title}</SectionTitle>
-        <SectionDescription>{videos.description}</SectionDescription>
       </div>
-      {/* A centred last row, so any number of videos sits evenly. */}
-      <ul class="mt-16 flex flex-wrap justify-center gap-x-5 gap-y-8">
+      <div class="mt-9 grid gap-x-6 gap-y-10 md:mt-12 md:grid-cols-2">
+        <Recording id="aigrunn" recording={talk} />
+        <Recording id="podcast" recording={podcast} />
+      </div>
+    </SectionContainer>
+  </Section>
+
+  <Section id="korte-videos" class="py-16! sm:py-24!">
+    <SectionContainer class="flex flex-col">
+      <div class="section-head-center">
+        <SectionTitle>{videos.shortsTitle}</SectionTitle>
+      </div>
+      <ul
+        id="video-list"
+        class="mt-9 flex flex-wrap justify-center gap-x-5 gap-y-8 md:mt-12"
+      >
         {videos.items.map((video) => (
           <li class="w-[calc((100%-1.25rem)/2)] sm:w-[calc((100%-2.5rem)/3)] lg:w-[calc((100%-3.75rem)/4)]">
             <VideoTile {...video} />
           </li>
         ))}
       </ul>
-      <Button
-        as="a"
-        href={videos.button.href}
-        target="_blank"
-        rel="noreferrer"
-        variant="outline"
-        class="mt-12 self-center"
-      >
-        {videos.button.label}
-      </Button>
+      <div class="action-pair mt-10 flex flex-wrap justify-center gap-3">
+        <Button
+          hidden
+          aria-controls="video-list"
+          aria-expanded="false"
+          size="lg"
+          data-show-videos
+        >
+          <span>{videos.more}</span>
+          <span hidden>{videos.less}</span>
+          <ChevronDown aria-hidden="true" />
+        </Button>
+        <Button
+          as="a"
+          href={videos.button.href}
+          target="_blank"
+          rel="noreferrer"
+          variant="outline"
+          size="lg"
+        >
+          {videos.button.label}
+          <ArrowUpRight aria-hidden="true" />
+        </Button>
+      </div>
     </SectionContainer>
   </Section>
 </Base>
+
+<script>
+  // Keep the original poster so a hidden video never plays behind another one.
+  const audio = document.querySelector<HTMLAudioElement>("#podcast audio")
+  let active: { frame: HTMLElement; link: HTMLAnchorElement } | undefined
+  function restorePoster() {
+    if (active) {
+      active.frame.querySelector("iframe")?.replaceWith(active.link)
+      active = undefined
+    }
+  }
+  audio?.addEventListener("play", restorePoster)
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        !(event.target instanceof Element)
+      )
+        return
+      const link = event.target.closest<HTMLAnchorElement>(
+        "[data-slot=video-poster]"
+      )
+      if (!link?.parentElement) return
+      audio?.pause()
+      restorePoster()
+      active = { frame: link.parentElement, link }
+    },
+    true
+  )
+
+  const toggle = document.querySelector<HTMLButtonElement>("[data-show-videos]")
+  const list = document.querySelector("#video-list")
+  if (toggle && list && list.children.length > 4) {
+    toggle.hidden = false
+    const labels = toggle.querySelectorAll("span")
+    toggle.addEventListener("click", () => {
+      const expand = toggle.getAttribute("aria-expanded") === "false"
+      const next = Array.from(list.children)
+        .find((item) => item.getClientRects().length === 0)
+        ?.querySelector("a")
+      toggle.setAttribute("aria-expanded", String(expand))
+      labels[0].hidden = expand
+      labels[1].hidden = !expand
+      if (expand) {
+        next?.focus({ preventScroll: true })
+        next?.scrollIntoView({ block: "nearest" })
+      } else {
+        if (active && !active.frame.getClientRects().length) restorePoster()
+        document.querySelector("#korte-videos")?.scrollIntoView()
+      }
+    })
+  }
+</script>

@@ -1,6 +1,7 @@
 ---
 import type { PageLayoutSchema } from "@/schemas/pages/page"
 import Base from "@/layouts/base.astro"
+import { Button } from "@/components/ui/button"
 import { Section, SectionContainer } from "@/components/ui/section"
 import { Typography, TypographyH1 } from "@/components/ui/typography"
 
@@ -12,12 +13,19 @@ const { page } = Astro.props
 ---
 
 <Base page={page}>
-  <Section class="pt-16! sm:pt-24!">
+  <Section class="pt-12! sm:pt-20!">
     <SectionContainer class="max-w-[calc(var(--fd-measure)+2*var(--gutter))]">
-      <TypographyH1>{page.title}</TypographyH1>
-      <Typography as="article" class="site-prose mt-8">
-        <slot />
-      </Typography>
+      <div class:list={[page.button && "text-center"]}>
+        <TypographyH1>{page.title}</TypographyH1>
+        <Typography as="article" class="site-prose mt-6">
+          <slot />
+        </Typography>
+        {page.button && (
+          <Button as="a" href={page.button.href} size="lg" class="mt-8">
+            {page.button.label}
+          </Button>
+        )}
+      </div>
     </SectionContainer>
   </Section>
 </Base>
