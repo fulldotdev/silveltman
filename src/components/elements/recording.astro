@@ -35,7 +35,11 @@ const { thumbnail, title, action, duration, details } = recording
         loading="lazy"
         class="absolute inset-0 size-full object-cover"
       />
-      <Video src={recording.href} title={title} playLabel={action}>
+      <Video
+        src={recording.href}
+        title={title}
+        playLabel={`${action} ${duration}`}
+      >
         <span class="recording-action" aria-hidden="true">
           {action} <span class="tabular-nums">{duration}</span>
         </span>
