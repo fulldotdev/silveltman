@@ -243,8 +243,8 @@ importers:
         specifier: ^0.9.12
         version: 0.9.12(@typescript/typescript6@6.0.2)
       '@astrojs/compiler-rs':
-        specifier: ^0.5.3
-        version: 0.5.3
+        specifier: ^0.6.0
+        version: 0.6.0(@typescript-eslint/types@8.76.0)
       '@axe-core/playwright':
         specifier: 4.14.1
         version: 4.14.1(playwright-core@1.66.1)
@@ -292,7 +292,7 @@ importers:
         version: typescript@7.1.2
       vite-plus:
         specifier: 'catalog:'
-        version: 1.11.1(@astrojs/compiler-rs@0.5.3)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(esbuild@0.28.1)(jiti@2.7.0)(playwright@1.66.1)(yaml@2.9.1)
+        version: 1.11.1(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.76.0))(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(esbuild@0.28.1)(jiti@2.7.0)(playwright@1.66.1)(yaml@2.9.1)
 
 packages:
 
@@ -11744,11 +11744,11 @@ snapshots:
       '@oxc-resolver/binding-win32-arm64-msvc': 11.25.0
       '@oxc-resolver/binding-win32-x64-msvc': 11.25.0
 
-  oxfmt@0.83.0(@astrojs/compiler-rs@0.5.3)(vite-plus@1.11.1(@astrojs/compiler-rs@0.5.3)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(esbuild@0.28.1)(jiti@2.7.0)(playwright@1.66.1)(yaml@2.9.1)):
+  oxfmt@0.83.0(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.76.0))(vite-plus@1.11.1(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.76.0))(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(esbuild@0.28.1)(jiti@2.7.0)(playwright@1.66.1)(yaml@2.9.1)):
     dependencies:
       tinypool: 2.2.0
     optionalDependencies:
-      '@astrojs/compiler-rs': 0.5.3
+      '@astrojs/compiler-rs': 0.6.0(@typescript-eslint/types@8.76.0)
       '@oxfmt/binding-android-arm-eabi': 0.83.0
       '@oxfmt/binding-android-arm64': 0.83.0
       '@oxfmt/binding-darwin-arm64': 0.83.0
@@ -11768,9 +11768,9 @@ snapshots:
       '@oxfmt/binding-win32-arm64-msvc': 0.83.0
       '@oxfmt/binding-win32-ia32-msvc': 0.83.0
       '@oxfmt/binding-win32-x64-msvc': 0.83.0
-      vite-plus: 1.11.1(@astrojs/compiler-rs@0.5.3)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(esbuild@0.28.1)(jiti@2.7.0)(playwright@1.66.1)(yaml@2.9.1)
+      vite-plus: 1.11.1(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.76.0))(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(esbuild@0.28.1)(jiti@2.7.0)(playwright@1.66.1)(yaml@2.9.1)
 
-  oxlint@1.98.0(vite-plus@1.11.1(@astrojs/compiler-rs@0.5.3)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(esbuild@0.28.1)(jiti@2.7.0)(playwright@1.66.1)(yaml@2.9.1)):
+  oxlint@1.98.0(vite-plus@1.11.1(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.76.0))(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(esbuild@0.28.1)(jiti@2.7.0)(playwright@1.66.1)(yaml@2.9.1)):
     optionalDependencies:
       '@oxlint/binding-android-arm-eabi': 1.98.0
       '@oxlint/binding-android-arm64': 1.98.0
@@ -11791,7 +11791,7 @@ snapshots:
       '@oxlint/binding-win32-arm64-msvc': 1.98.0
       '@oxlint/binding-win32-ia32-msvc': 1.98.0
       '@oxlint/binding-win32-x64-msvc': 1.98.0
-      vite-plus: 1.11.1(@astrojs/compiler-rs@0.5.3)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(esbuild@0.28.1)(jiti@2.7.0)(playwright@1.66.1)(yaml@2.9.1)
+      vite-plus: 1.11.1(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.76.0))(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(esbuild@0.28.1)(jiti@2.7.0)(playwright@1.66.1)(yaml@2.9.1)
 
   p-event@6.0.1:
     dependencies:
@@ -12926,7 +12926,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  vite-plus@1.11.1(@astrojs/compiler-rs@0.5.3)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(esbuild@0.28.1)(jiti@2.7.0)(playwright@1.66.1)(yaml@2.9.1):
+  vite-plus@1.11.1(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.76.0))(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(esbuild@0.28.1)(jiti@2.7.0)(playwright@1.66.1)(yaml@2.9.1):
     dependencies:
       '@oxc-project/runtime': 0.163.0
       '@oxc-project/types': 0.163.0
@@ -12938,8 +12938,8 @@ snapshots:
       '@vitest/snapshot': 5.1.2
       '@vitest/spy': 5.1.2
       '@vitest/utils': 5.1.2
-      oxfmt: 0.83.0(@astrojs/compiler-rs@0.5.3)(vite-plus@1.11.1(@astrojs/compiler-rs@0.5.3)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(esbuild@0.28.1)(jiti@2.7.0)(playwright@1.66.1)(yaml@2.9.1))
-      oxlint: 1.98.0(vite-plus@1.11.1(@astrojs/compiler-rs@0.5.3)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(esbuild@0.28.1)(jiti@2.7.0)(playwright@1.66.1)(yaml@2.9.1))
+      oxfmt: 0.83.0(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.76.0))(vite-plus@1.11.1(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.76.0))(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(esbuild@0.28.1)(jiti@2.7.0)(playwright@1.66.1)(yaml@2.9.1))
+      oxlint: 1.98.0(vite-plus@1.11.1(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.76.0))(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(esbuild@0.28.1)(jiti@2.7.0)(playwright@1.66.1)(yaml@2.9.1))
       tsrs: 7.1.0-rc.5
       vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1)'
       vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))
